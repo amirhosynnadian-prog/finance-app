@@ -152,6 +152,49 @@
   }
   button:hover{border-color:var(--bad);color:var(--bad)}
   .note{text-align:center;color:var(--muted);font-size:13px;margin-top:12px}
+
+  /* انتخاب ماه و سال (متن‌ها همان فونت و اندازهٔ قبلی) */
+  html{-webkit-text-size-adjust:100%}
+  .hero::before,.hero::after{pointer-events:none}
+  .period{gap:8px;margin-top:8px;z-index:2}
+  .period .chip{width:auto;display:inline-flex;align-items:center;gap:8px;padding:2px 14px 2px 12px;border:1px solid rgba(255,255,255,.38);border-radius:99px;background:rgba(255,255,255,.14);color:#fff;font:400 15px/1.7 var(--fn);cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .2s,border-color .2s}
+  .period .chip::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg) translateY(-2px);opacity:.8}
+  .period .chip:hover{background:rgba(255,255,255,.24);color:#fff;border-color:rgba(255,255,255,.6)}
+  .period .chip.on,.period .chip.on:hover{background:#fff;color:#0b5d57;border-color:#fff}
+  .period .chip.shake{animation:shake .5s}
+  @keyframes shake{0%,100%{transform:none}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+  .sheet-bg{position:fixed;inset:0;z-index:50;background:rgba(8,20,19,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .2s}
+  .sheet-bg[hidden]{display:none}
+  .sheet-bg.show{opacity:1}
+  .sheet{width:100%;max-width:520px;background:var(--card);color:var(--text);border-radius:26px 26px 0 0;padding:10px 18px calc(20px + env(safe-area-inset-bottom));transform:translateY(40px);transition:transform .25s ease;box-shadow:0 -10px 40px rgba(0,0,0,.2)}
+  .sheet-bg.show .sheet{transform:none}
+  .grab{width:42px;height:4px;border-radius:9px;background:var(--field-b);margin:0 auto 10px}
+  .sh{font-size:15px;color:var(--muted);margin:10px 2px 8px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .sheet .pk{width:auto;padding:9px 2px;border:1.5px solid var(--field-b);border-radius:13px;background:var(--field);color:var(--text);font:400 15px/1.7 var(--fn)}
+  .sheet .pk:hover{border-color:var(--brand2);color:var(--text)}
+  .sheet .pk.sel,.sheet .pk.sel:hover{background:linear-gradient(135deg,var(--brand),var(--brand2));border-color:transparent;color:#fff}
+  /* پیام خطا */
+  .toast{position:fixed;top:calc(14px + env(safe-area-inset-top));left:50%;z-index:60;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 28px);padding:11px 18px 11px 16px;border-radius:16px;background:linear-gradient(135deg,#b91c1c,#ef4444);color:#fff;font-family:var(--ft);font-size:15px;box-shadow:0 12px 32px rgba(185,28,28,.35);transform:translate(-50%,-140%);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),opacity .25s}
+  .toast.show{transform:translate(-50%,0);opacity:1}
+  .toast .ti{width:30px;height:30px;border-radius:10px;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:none}
+  .toast svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .inputs.locked input{opacity:.75;cursor:not-allowed}
+  /* واکنش‌گرایی: گوشی ← تبلت ← لپ‌تاپ ← مانیتور */
+  .layout{display:block}
+  @media (max-width:359px){.hero{padding-left:16px;padding-right:16px}.hero h1{font-size:23px}}
+  @media (min-width:720px){
+    .wrap{max-width:880px;padding:0 28px 48px}
+    .hero{margin:calc(14px + env(safe-area-inset-top)) 0 22px;padding:30px 34px 40px;border-radius:28px}
+    .hero h1{font-size:30px}
+    .layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:20px;align-items:start}
+    .side{position:sticky;top:20px}
+    .dock{display:none}
+    .card{padding:20px}
+    .card h2{font-size:19px}
+  }
+  @media (min-width:1100px){.wrap{max-width:1180px;padding:0 36px 56px}.layout{gap:28px}}
+  @media (min-width:1700px){.wrap{max-width:1440px}.layout{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}}
 </style>
 </head>
 <body>
@@ -159,11 +202,14 @@
   <header class="hero">
     <h1>دستیار مالی ماهانه</h1>
     <div class="period">
-      <select id="selMonth" aria-label="ماه"></select>
-      <select id="selYear" aria-label="سال"></select>
+      <button type="button" class="chip" id="chipM" aria-haspopup="dialog">ماه</button>
+      <button type="button" class="chip" id="chipY" aria-haspopup="dialog">سال</button>
+      <select id="selMonth" hidden autocomplete="off" aria-label="ماه"></select>
+      <select id="selYear" hidden autocomplete="off" aria-label="سال"></select>
     </div>
   </header>
 
+  <div class="layout"><div class="inputs">
   <section class="card c-inc">
     <h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h12v4"/><path d="M3 7v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-3"/><path d="M21 9h-4a2 2 0 0 0 0 4h4z"/></svg></span>درآمد کل ماه</h2>
     <div class="row"><div class="amtwrap"><input class="amt" inputmode="numeric" id="salary" placeholder="حقوق ماهانه"></div></div>
@@ -189,6 +235,7 @@
     <div id="es"></div>
   </section>
 
+  </div><aside class="side">
   <section class="card summary">
     <h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>خلاصه ماه</h2>
     <div class="bar" aria-hidden="true">
@@ -211,12 +258,15 @@
 
   <button id="reset">پاک کردن همه مقادیر</button>
   <div class="note">اطلاعات فقط روی همین دستگاه ذخیره می‌شود و برنامه بدون اینترنت کار می‌کند.</div>
+</aside></div>
 </div>
 
 <div class="dock" id="dock">
   <div class="in"><span class="lbl">قابل استفاده</span><span class="amt2"><span id="dUsable">۰</span><small>تومان</small></span></div>
 </div>
 
+<div class="toast" id="toast" role="alert" aria-live="assertive"><span class="ti"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span><span>لطفا ماه و سال مورد نظر را انتخاب کنید</span></div>
+<div class="sheet-bg" id="sheetBg" hidden><div class="sheet" role="dialog" aria-label="انتخاب ماه و سال"><div class="grab"></div><div class="sh">ماه</div><div class="grid" id="gridM"></div><div class="sh">سال</div><div class="grid" id="gridY"></div></div></div>
 <script>
 (function(){
   var KEY='fin-assistant-v1';
@@ -313,61 +363,126 @@
   MONTHS.forEach(function(m,i){opt(selM,String(i+1),m)});
   opt(selY,'','سال');
   for(var y=1405;y<=1420;y++){opt(selY,String(y),new Intl.NumberFormat('fa-IR',{useGrouping:false}).format(y))}
-  var KEY2='fin-assistant-v2';
-  var curKey=null;
-  function pk(){return (selM.value&&selY.value)?selY.value+'-'+selM.value:'draft'}
-  function readAll(){
-    try{var d=JSON.parse(localStorage.getItem(KEY2)||'null');if(d&&d.periods)return d}catch(e){}
-    return {sel:{m:'',y:''},periods:{}};
+  var KEY2='fin-assistant-v2', IDBN='fin-assistant-db';
+  var curKey=null, IDB=null, asked=0;
+  function pk(){return (selM.value&&selY.value)?selY.value+'-'+selM.value:null}
+  function parse(t){try{var d=JSON.parse(t||'null');if(d&&d.periods)return d}catch(e){}return null}
+  function cnt(d){return d?Object.keys(d.periods).length:0}
+  function readAll(){var t=null;try{t=localStorage.getItem(KEY2)}catch(e){}return parse(t)||{sel:{m:'',y:''},periods:{}}}
+  /* نوشتن همزمان در دو حافظهٔ مستقل (localStorage + IndexedDB) */
+  function writeAll(d){
+    d.ts=Date.now();d.sel={m:'',y:''};
+    var t=JSON.stringify(d);
+    try{localStorage.setItem(KEY2,t)}catch(e){}
+    if(IDB){try{IDB.transaction('kv','readwrite').objectStore('kv').put(t,'data')}catch(e){}}
   }
-  function writeAll(d){try{localStorage.setItem(KEY2,JSON.stringify(d))}catch(e){}}
+  /* درخواست حافظهٔ پایدار تا مرورگر هنگام کمبود حافظه دادهٔ برنامه را پاک نکند */
+  function persist(){try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}}
+  /* اگر یکی از دو حافظه خالی یا قدیمی شد، از دیگری بازیابی می‌شود */
+  function recover(){
+    try{
+      var r=indexedDB.open(IDBN,1);
+      r.onupgradeneeded=function(){r.result.createObjectStore('kv')};
+      r.onsuccess=function(){
+        IDB=r.result;
+        var q=IDB.transaction('kv').objectStore('kv').get('data');
+        q.onsuccess=function(){
+          var a=readAll(), b=parse(q.result), nA=cnt(a), nB=cnt(b);
+          var p=(nA===0&&nB>0)?b:(nB===0&&nA>0)?a:((b&&(b.ts||0)>(a.ts||0))?b:a);
+          if(!cnt(p))return;
+          writeAll(p);
+          if(p===b&&curKey){fill(p.periods[curKey]||null);update()}
+        };
+      };
+    }catch(e){}
+  }
   function snapshot(){var o={};fields.forEach(function(f){o[f.id]=f.value});return o}
   function fill(o){fields.forEach(function(f){f.value=(o&&o[f.id]!==undefined)?o[f.id]:''})}
 
-  /* ذخیره: مقادیر فعلی زیر کلید همین ماه و سال */
   function save(){
     if(curKey===null)return;
-    var d=readAll();
-    d.sel={m:selM.value,y:selY.value};
-    d.periods[curKey]=snapshot();
+    var d=readAll(), s=snapshot();
+    var has=Object.keys(s).some(function(k){return s[k]!==''});
+    if(!has&&!d.periods[curKey])return;
+    d.periods[curKey]=s;
     writeAll(d);
+    if(!asked){asked=1;persist()}
   }
 
-  /* تغییر ماه یا سال: مقادیر ذخیره‌شده همان ماه نمایش داده می‌شود */
+  /* پیام خطا + لرزش دکمه‌های ماه و سال */
+  var toast=$('toast'), tt=0, chipM=$('chipM'), chipY=$('chipY');
+  function showErr(){
+    toast.classList.add('show');clearTimeout(tt);
+    tt=setTimeout(function(){toast.classList.remove('show')},3200);
+    [chipM,chipY].forEach(function(c){c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake')});
+  }
+  function lock(){
+    var on=curKey===null;
+    fields.forEach(function(f){f.readOnly=on});
+    document.querySelector('.inputs').classList.toggle('locked',on);
+  }
+  document.addEventListener('focusin',function(e){
+    if(curKey===null&&e.target.matches&&e.target.matches('.inputs input')){e.target.blur();showErr()}
+  },true);
+
+  /* انتخابگر ماه و سال */
+  var bg=$('sheetBg'), gM=$('gridM'), gY=$('gridY');
+  function mk(g,sel){
+    Array.prototype.slice.call(sel.options,1).forEach(function(o){
+      var b=document.createElement('button');b.type='button';b.className='pk';b.textContent=o.textContent;b.dataset.v=o.value;
+      b.addEventListener('click',function(){
+        sel.value=o.value;sel.dispatchEvent(new Event('change'));
+        if(selM.value&&selY.value)closeSheet();
+      });
+      g.appendChild(b);
+    });
+  }
+  function refresh(){
+    chipM.textContent=selM.value?selM.options[selM.selectedIndex].textContent:'ماه';
+    chipY.textContent=selY.value?selY.options[selY.selectedIndex].textContent:'سال';
+    chipM.classList.toggle('on',!!selM.value);chipY.classList.toggle('on',!!selY.value);
+    Array.prototype.forEach.call(bg.querySelectorAll('.pk'),function(b){
+      b.classList.toggle('sel',b.dataset.v===(b.parentNode===gM?selM:selY).value);
+    });
+  }
+  function openSheet(){bg.hidden=false;void bg.offsetWidth;bg.classList.add('show')}
+  function closeSheet(){bg.classList.remove('show');setTimeout(function(){if(!bg.classList.contains('show'))bg.hidden=true},220)}
+  chipM.addEventListener('click',openSheet);chipY.addEventListener('click',openSheet);
+  bg.addEventListener('click',function(e){if(e.target===bg)closeSheet()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!bg.hidden)closeSheet()});
+
+  /* تغییر ماه یا سال: فقط وقتی هر دو انتخاب شده‌اند اطلاعات همان ماه نمایش داده می‌شود */
   function switchPeriod(){
-    var d=readAll(), prev=curKey;
     curKey=pk();
-    if(d.periods[curKey]){fill(d.periods[curKey])}
-    else if(prev!=='draft'){fill(null)}
-    update();
+    var d=readAll();
+    fill(curKey&&d.periods[curKey]?d.periods[curKey]:null);
+    lock();refresh();update();
   }
   selM.addEventListener('change',switchPeriod);
   selY.addEventListener('change',switchPeriod);
 
+  /* ورود به برنامه: هیچ ماه و سالی انتخاب‌شده نیست و فیلدها خالی‌اند */
   function load(){
-    var d=null;
-    try{d=JSON.parse(localStorage.getItem(KEY2)||'null')}catch(e){}
-    if(!d||!d.periods){
-      d={sel:{m:'',y:''},periods:{}};
+    var d=readAll();
+    if(!cnt(d)){
       try{
         var o=JSON.parse(localStorage.getItem(KEY)||'null');
-        if(o){
+        if(o&&o.selMonth&&o.selYear){
           if(o.essential&&!o.es1a)o.es1a=o.essential;
-          d.sel={m:o.selMonth||'',y:o.selYear||''};
-          d.periods[(d.sel.m&&d.sel.y)?d.sel.y+'-'+d.sel.m:'draft']=o;
+          d.periods[o.selYear+'-'+o.selMonth]=o;writeAll(d);
         }
       }catch(e){}
     }
-    selM.value=d.sel.m||'';selY.value=d.sel.y||'';
-    curKey=pk();
-    fill(d.periods[curKey]);
-    writeAll(d);
+    selM.value='';selY.value='';curKey=null;fill(null);
+    lock();refresh();persist();recover();
   }
 
   $('reset').addEventListener('click',function(){
+    if(curKey===null){showErr();return}
     if(confirm('مقادیر همین ماه پاک شود؟ (ماه‌های دیگر پاک نمی‌شوند)')){fields.forEach(function(f){f.value=''});update();}
   });
 
+  mk(gM,selM);mk(gY,selY);
   load();update();
 })();
 </script>
