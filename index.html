@@ -195,12 +195,259 @@
   }
   @media (min-width:1100px){.wrap{max-width:1180px;padding:0 36px 56px}.layout{gap:28px}}
   @media (min-width:1700px){.wrap{max-width:1440px}.layout{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}}
+
+  /* ================= افزوده‌های نسخه ۳ ================= */
+  :root{--c-oth:#7c8f8c;--c-debt:#ef4444}
+
+  /* سربرگ: دکمه مخفی‌کردن مبالغ */
+  .hero-top{display:flex;align-items:flex-start;gap:10px;position:relative;z-index:2}
+  .hero-top h1{flex:1;min-width:0}
+  .hero-act{display:flex;gap:6px}
+  .hc{width:40px;height:40px;border-radius:13px;border:1px solid rgba(255,255,255,.38);background:rgba(255,255,255,.14);
+      color:#fff;display:grid;place-items:center;padding:0;flex:none;cursor:pointer;
+      backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .2s,border-color .2s}
+  .hc:hover{background:rgba(255,255,255,.26);border-color:rgba(255,255,255,.7);color:#fff}
+  .hc svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .hc.on,.hc.on:hover{background:#fff;color:#0b5d57;border-color:#fff}
+
+  /* حریم خصوصی */
+  body.pv input.amt,body.pv .legend .v,body.pv .usable b,body.pv .dock .amt2,body.pv .card h2 .sum b,
+  body.pv .trow .v,body.pv .ring b,body.pv .dayline .dl-v,body.pv .dock .sub b{filter:blur(7px)}
+  body.pv input.amt:focus{filter:none}
+
+  /* تب‌ها */
+  .tabs{display:flex;gap:4px;padding:5px;margin:0 0 14px;background:var(--card);border:1px solid var(--line);
+        border-radius:16px;box-shadow:var(--shadow);position:relative;z-index:2}
+  .tabs .tab{width:auto;flex:1;border:0;background:transparent;border-radius:12px;padding:9px 2px;font-size:14px;color:var(--muted)}
+  .tabs .tab:hover{border:0;color:var(--brand)}
+  .tabs .tab.on,.tabs .tab.on:hover{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-weight:700}
+  .pane{display:none}
+  .pane.on{display:block}
+
+  /* ردیف‌ها و دکمه‌های ردیف */
+  .rowact{flex:none;width:34px;height:44px;padding:0;border-radius:12px;border:1.5px solid var(--field-b);
+          background:var(--field);color:var(--muted);display:grid;place-items:center;transition:all .15s}
+  .rowact:hover{border-color:var(--bad);color:var(--bad)}
+  .rowact svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+  .rowact.capbtn svg{width:17px;height:17px;stroke-width:1.8}
+  .rowact.capbtn.has,.rowact.capbtn:hover{border-color:var(--c-es);color:var(--c-es)}
+  .rowadd{margin-top:6px}
+  .ghost{width:100%;border:1.5px dashed var(--field-b);border-radius:13px;padding:9px;font-size:14px;color:var(--muted);background:transparent}
+  .ghost:hover{border-color:var(--brand2);color:var(--brand2)}
+  .row.capopen{flex-wrap:wrap}
+  .cap{flex:1 0 100%;display:flex;align-items:center;gap:8px;margin-top:2px}
+  .cap[hidden]{display:none}
+  .cap .amtwrap{flex:0 0 44%}
+  .capbar{flex:1;height:8px;border-radius:99px;background:var(--field);border:1px solid var(--field-b);overflow:hidden}
+  .capbar i{display:block;height:100%;background:var(--ok);width:0;transition:width .25s}
+  .capbar.over i{background:var(--bad)}
+  .capx{flex:1;display:flex;align-items:center;gap:8px;min-width:0}
+  .capp{font-size:11px;color:var(--muted);white-space:nowrap}
+  .warn{margin-top:10px;font-size:13px;line-height:1.6;padding:9px 11px;border-radius:12px;background:#fff1f1;color:#b91c1c;border:1px solid #fecaca}
+  .warn[hidden]{display:none}
+  @media (prefers-color-scheme:dark){.warn{background:#2a1518;color:#fca5a5;border-color:#5b2327}}
+  .c-oth{--accent:var(--c-oth)}
+  .c-health{--accent:var(--c-inc)}
+  .c-bkt{--accent:var(--c-inv)}
+  .c-trend{--accent:var(--brand2)}
+  .c-set{--accent:var(--brand)}
+
+  /* خلاصه: سهم روزانه */
+  .dayline{display:flex;align-items:center;gap:8px;margin-top:10px;padding:9px 12px;border-radius:14px;
+           background:rgba(255,255,255,.14);font-size:13px}
+  .dayline[hidden]{display:none}
+  .dayline .dl-l{opacity:.9}
+  .dayline .dl-v{margin-right:auto;font-family:var(--fn);font-weight:700;font-size:16px}
+  .dayline .dl-v small{font-size:11px;font-weight:400;opacity:.8;margin-right:3px}
+  .dayline .dl-d{font-size:12px;opacity:.78}
+
+  /* سلامت مالی */
+  .hs{display:flex;align-items:center;gap:14px}
+  .ring{width:84px;height:84px;flex:none;position:relative}
+  .ring svg{width:84px;height:84px;transform:rotate(-90deg)}
+  .ring circle{fill:none;stroke-width:8}
+  .ring .bgc{stroke:var(--field-b)}
+  .ring .fgc{stroke:var(--ok);stroke-linecap:round;transition:stroke-dashoffset .5s,stroke .3s}
+  .ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--fn);font-size:23px;font-weight:700}
+  .hs .hx{flex:1;min-width:0}
+  .hs .hx .st{font-size:17px;font-weight:700}
+  .hs .hx .lbl{font-size:13px;color:var(--muted)}
+  .hb .r{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:12.5px;color:var(--muted)}
+  .hb .r span{flex:0 0 84px}
+  .hb .r .tr{flex:1;height:7px;border-radius:99px;background:var(--field);overflow:hidden}
+  .hb .r .tr i{display:block;height:100%;border-radius:99px;background:var(--brand2);transition:width .3s}
+  .hb .r b{font-family:var(--fn);font-size:12px;color:var(--text);min-width:24px;text-align:left}
+  .tip{margin-top:11px;font-size:13px;line-height:1.65;color:var(--muted);background:var(--field);border-radius:12px;padding:9px 11px}
+
+  /* سبد ۵۰/۳۰/۲۰ */
+  .bkt .r{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px}
+  .bkt .r .nm{flex:0 0 52px;color:var(--muted)}
+  .bkt .r .tr{flex:1;height:10px;border-radius:99px;background:var(--field);position:relative;overflow:hidden;border:1px solid var(--field-b)}
+  .bkt .r .tr i{display:block;height:100%;border-radius:99px;width:0;transition:width .3s}
+  .bkt .r .tr u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--text);opacity:.35}
+  .bkt .r b{font-family:var(--fn);font-size:13px;min-width:38px;text-align:left}
+  .bkt .r em{font-family:var(--fn);font-size:11px;color:var(--muted);font-style:normal;min-width:22px;text-align:left}
+
+  /* روند */
+  .spark{margin:6px 0 14px}
+  .spark svg{width:100%;height:86px;display:block;overflow:visible}
+  .spark .pl{fill:none;stroke:var(--brand2);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+  .spark .area{fill:color-mix(in srgb,var(--brand2) 14%,transparent);stroke:none}
+  .spark .dt{fill:var(--brand2)}
+  .trow{display:flex;align-items:center;gap:10px;width:100%;padding:11px 2px;border:0;border-bottom:1px dashed var(--line);
+        border-radius:0;background:transparent;text-align:right;color:var(--text)}
+  .trow:last-child{border-bottom:0}
+  .trow:hover{border:0;border-bottom:1px dashed var(--line);color:var(--brand)}
+  .trow:last-child:hover{border-bottom:0}
+  .trow .m{flex:1;min-width:0;font-size:15px}
+  .trow .m small{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+  .trow .v{font-family:var(--fn);font-weight:700;font-size:16px;white-space:nowrap}
+  .trow .v.neg{color:var(--bad)}
+  .dlt{font-family:var(--fn);font-size:11.5px;padding:2px 8px;border-radius:99px;background:var(--field);color:var(--muted);white-space:nowrap}
+  .dlt.up{background:#fff7ed;color:#b45309}
+  .dlt.dn{background:#ecfdf5;color:#047857}
+  @media (prefers-color-scheme:dark){.dlt.up{background:#2a2118;color:#fbbf24}.dlt.dn{background:#12251f;color:#34d399}}
+  .empty{padding:22px 8px;text-align:center;color:var(--muted);font-size:14px}
+
+  /* دارایی */
+
+  /* دکمه‌ها و تنظیمات */
+  .btn{width:auto;padding:10px 14px;border-radius:13px;border:1.5px solid var(--field-b);background:var(--field);
+       color:var(--text);font-size:14px;flex:none;margin-top:8px}
+  .btn:hover{border-color:var(--brand2);color:var(--brand);background:var(--card)}
+  .btn.pri{background:linear-gradient(135deg,var(--brand),var(--brand2));border-color:transparent;color:#fff}
+  .btn.pri:hover{color:#fff;opacity:.94}
+  .btn.full{width:100%;display:block}
+  .set{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .set .btn{flex:1 1 auto}
+  .hint{font-size:12.5px;line-height:1.7;color:var(--muted);margin:8px 0 0}
+  input[type=password]{font-family:var(--fn);letter-spacing:2px}
+  .card > input[type=password]{margin-top:8px}
+  .sep{height:1px;background:var(--line);margin:14px 0 2px}
+
+  /* شیت: ماه جاری */
+
+  /* پیام موفق */
+  .toast.ok{background:linear-gradient(135deg,#065f46,#10b981);box-shadow:0 12px 32px rgba(16,185,129,.35)}
+
+  /* داک پایین */
+  .dock .din{display:flex;flex-direction:column;min-width:0}
+  .dock .sub{font-size:11.5px;color:var(--muted);font-family:var(--fn);margin-top:-2px}
+  .dock .sub b{font-weight:700}
+
+  /* صفحه قفل */
+  .lock{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:24px;
+        background:linear-gradient(160deg,#0b5d57,#12897f 55%,#2bb5a0)}
+  .lock[hidden]{display:none}
+  .lock .box{width:100%;max-width:330px;text-align:center;color:#fff}
+  .lock .lic{width:64px;height:64px;border-radius:20px;margin:0 auto 14px;display:grid;place-items:center;background:rgba(255,255,255,.16)}
+  .lock .lic svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .lock h2{margin:0 0 4px;font-size:20px}
+  .lock p{margin:0 0 16px;font-size:14px;opacity:.85}
+  .lock input{text-align:center;font-family:var(--fn);font-size:24px;letter-spacing:10px;padding:13px;
+              background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.5);color:#fff;border-radius:16px;margin-bottom:12px}
+  .lock input::placeholder{color:rgba(255,255,255,.7);letter-spacing:2px;font-size:14px}
+  .lock .btn{width:100%;background:#fff;color:#0b5d57;border-color:#fff;font-weight:700;padding:12px;margin:0}
+  .lock .lmsg{margin-top:10px;font-size:13px;min-height:20px;color:#ffe4e6}
+
+  @media (min-width:720px){
+    .tabs{max-width:400px}
+  }
+  @media (max-width:359px){
+    .rowact{width:30px}
+    .bkt .r .nm{flex:0 0 46px}
+  }
+
+  /* پیغام تغییرات نسخه جدید */
+  .wn-bg{position:fixed;inset:0;z-index:70;background:rgba(8,20,19,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+    display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .22s}
+  .wn-bg[hidden]{display:none}
+  .wn-bg.show{opacity:1}
+  .wn{width:100%;max-width:460px;max-height:calc(100vh - 32px);display:flex;flex-direction:column;background:var(--card);color:var(--text);
+    border-radius:24px;box-shadow:0 20px 60px rgba(0,0,0,.28);overflow:hidden;border:1px solid var(--line);
+    transform:translateY(14px) scale(.97);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+  .wn-bg.show .wn{transform:none}
+  .wn-head{padding:20px 20px 16px;color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand2));position:relative}
+  .wn-head h2{margin:8px 0 2px;font-size:20px;font-weight:700}
+  .wn-head p{margin:0;font-size:13.5px;opacity:.9}
+  .wn-badge{display:inline-block;font-size:12px;padding:2px 10px;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3)}
+  .wn-list{list-style:none;margin:0;padding:10px 16px;overflow:auto;flex:1}
+  .wn-list li{display:flex;gap:12px;align-items:flex-start;padding:9px 4px;border-bottom:1px solid var(--line)}
+  .wn-list li:last-child{border-bottom:0}
+  .wn-dot{flex:none;width:28px;height:28px;border-radius:9px;margin-top:2px;position:relative;
+    background:color-mix(in srgb,var(--wc) 16%,transparent)}
+  .wn-dot::after{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--wc)}
+  .wn-list b{display:block;font-size:14.5px;font-weight:700;line-height:1.5}
+  .wn-list small{display:block;font-size:12.5px;color:var(--muted);line-height:1.5}
+  .wn-foot{padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+  @media (prefers-reduced-motion:reduce){.wn-bg,.wn{transition:none}}
+
+  /* ================= انتخاب ماه و سال (پاپ‌اور) ================= */
+  .card h2 small.opt{font-size:12px;font-weight:400;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:0 8px;margin-right:6px;line-height:1.7}
+  .pop-bg{position:fixed;inset:0;z-index:60;background:rgba(6,30,28,.18);opacity:0;transition:opacity .18s}
+  .pop-bg.show{opacity:1}
+  .pop-bg[hidden],.pop[hidden]{display:none}
+  .pop{position:absolute;z-index:61;top:0;left:0;width:320px;--ax:50%;
+       background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:22px;padding:10px 12px 12px;
+       box-shadow:0 18px 50px rgba(6,40,37,.28),0 2px 8px rgba(6,40,37,.12);
+       opacity:0;transform:translateY(-8px) scale(.97);transform-origin:var(--ax) 0;transition:opacity .18s ease,transform .2s cubic-bezier(.2,.8,.3,1.2)}
+  .pop.show{opacity:1;transform:none}
+  .pop.up{transform-origin:var(--ax) 100%;transform:translateY(8px) scale(.97)}
+  .pop.up.show{transform:none}
+  .pop.up::before{top:auto;bottom:-7px;border:0;border-left:0;border-top:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0 0 3px 0}
+  .pop::before{content:"";position:absolute;top:-7px;left:calc(var(--ax) - 7px);width:14px;height:14px;background:var(--card);
+       border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg);border-radius:3px 0 0 0}
+  .pop button{width:auto;margin:0;font-family:var(--fn)}
+  .pop button:hover{border-color:var(--brand2);color:var(--text)}
+  .pop svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .pop-head{display:flex;align-items:center;gap:6px;padding:2px 0 10px;border-bottom:1px solid var(--line);margin-bottom:10px}
+  .pop-nav{flex:none;width:38px;height:38px;padding:0;border-radius:12px;display:grid;place-items:center;
+       background:var(--field);border:1.5px solid var(--field-b);color:var(--muted)}
+  .pop-nav:hover{color:var(--brand2)}
+  .pop-yr{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:5px 10px;border:0;border-radius:12px;background:transparent;color:var(--text)}
+  .pop-yr b{font:700 18px/1.6 var(--fn);letter-spacing:.3px}
+  .pop-yr svg{width:15px;height:15px;opacity:.6;transition:transform .2s}
+  .pop.ymode .pop-yr svg{transform:rotate(180deg)}
+  .pop-yr:hover{background:var(--field)}
+  .pop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  .pop .pc{position:relative;padding:9px 2px;border-radius:13px;border:1.5px solid transparent;background:var(--field);color:var(--text);
+       font:400 14.5px/1.7 var(--fn);transition:background .15s,border-color .15s,transform .1s}
+  .pop .pc:hover{border-color:var(--brand2);color:var(--text)}
+  .pop .pc:active{transform:scale(.96)}
+  .pop .pc:focus-visible{outline:2px solid var(--brand2);outline-offset:2px}
+  .pop .pc.now{border-color:var(--brand2);border-style:dashed}
+  .pop .pc.has::after{content:"";position:absolute;bottom:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--ok)}
+  .pop .pc.sel,.pop .pc.sel:hover{background:linear-gradient(135deg,var(--brand),var(--brand2));border-color:transparent;border-style:solid;color:#fff;
+       box-shadow:0 6px 16px rgba(11,93,87,.3)}
+  .pop .pc.sel.has::after{background:#fff}
+  .pop .pc:disabled{opacity:.35;cursor:default}
+  .pop-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px;padding-top:10px;border-top:1px solid var(--line)}
+  .pop-now{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;border:1.5px solid var(--field-b);background:transparent;color:var(--brand2);font-size:13px}
+  .pop-now .pn-dot{width:7px;height:7px;border-radius:50%;background:var(--brand2);box-shadow:0 0 0 3px rgba(18,137,127,.18)}
+  .pop-key{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);white-space:nowrap}
+  .pop-now{white-space:nowrap}
+  .pop-key .k-has{width:6px;height:6px;border-radius:50%;background:var(--ok)}
+  @media (prefers-color-scheme:dark){
+    .pop{box-shadow:0 18px 50px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.35)}
+    .pop-bg{background:rgba(0,0,0,.35)}
+    .pop-now{color:#5fd3c4}
+    .pop-nav:hover{color:#5fd3c4}
+  }
+  @media (prefers-reduced-motion:reduce){.pop,.pop-bg{transition:none}}
+
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="hero">
-    <h1>دستیار مالی ماهانه</h1>
+    <div class="hero-top">
+      <h1>دستیار مالی ماهانه</h1>
+      <div class="hero-act">
+        <button type="button" class="hc" id="btnEye" aria-pressed="false" aria-label="مخفی کردن مبالغ" title="مخفی کردن مبالغ">
+          <svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+    </div>
     <div class="period">
       <button type="button" class="chip" id="chipM" aria-haspopup="dialog">ماه</button>
       <button type="button" class="chip" id="chipY" aria-haspopup="dialog">سال</button>
@@ -209,282 +456,1377 @@
     </div>
   </header>
 
-  <div class="layout"><div class="inputs">
-  <section class="card c-inc">
-    <h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h12v4"/><path d="M3 7v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-3"/><path d="M21 9h-4a2 2 0 0 0 0 4h4z"/></svg></span>درآمد کل ماه</h2>
-    <div class="row"><div class="amtwrap"><input class="amt" inputmode="numeric" id="salary" placeholder="حقوق ماهانه"></div></div>
+  <nav class="tabs" role="tablist" aria-label="بخش‌های برنامه">
+    <button type="button" class="tab on" data-tab="main" role="tab" aria-selected="true">ماه</button>
+    <button type="button" class="tab" data-tab="trend" role="tab" aria-selected="false">روند</button>
+    <button type="button" class="tab" data-tab="more" role="tab" aria-selected="false">تنظیمات</button>
+  </nav>
+
+  <section class="pane on" id="pane-main">
+    <div class="layout"><div class="inputs">
+      <section class="card c-inc">
+        <h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h12v4"/><path d="M3 7v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-3"/><path d="M21 9h-4a2 2 0 0 0 0 4h4z"/></svg></span>درآمد ماه<span class="sum">جمع: <b id="sumInc">۰</b></span></h2>
+        <div id="inc"></div>
+        <div class="rowadd"><button type="button" class="ghost" data-add="inc">+ افزودن منبع درآمد</button></div>
+      </section>
+
+      <section class="card c-inst">
+        <h2><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></svg></span>اقساط<span class="sum">جمع: <b id="sumInst">۰</b></span></h2>
+        <div id="inst"></div>
+        <div class="rowadd"><button type="button" class="ghost" data-add="inst">+ افزودن قسط</button></div>
+      </section>
+
+      <section class="card c-inv">
+        <h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>سرمایه‌گذاری<span class="sum">جمع: <b id="sumInv">۰</b></span></h2>
+        <div id="inv"></div>
+        <div class="rowadd"><button type="button" class="ghost" data-add="inv">+ افزودن سرمایه‌گذاری</button></div>
+      </section>
+
+      <section class="card c-ch">
+        <h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>خیریه</h2>
+        <div class="row"><div class="amtwrap"><input class="amt" inputmode="numeric" id="charity" placeholder="مبلغ خیریه" aria-label="مبلغ خیریه"></div></div>
+      </section>
+
+      <section class="card c-es">
+        <h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>هزینه‌های ضروری ماه<span class="sum">جمع: <b id="sumEs">۰</b></span></h2>
+        <div id="es"></div>
+        <div class="rowadd"><button type="button" class="ghost" data-add="es">+ افزودن هزینه ضروری</button></div>
+        <div class="warn" id="capWarn" hidden></div>
+      </section>
+
+      <section class="card c-oth">
+        <h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span>سایر هزینه‌ها<small class="opt">اختیاری</small><span class="sum">جمع: <b id="sumOth">۰</b></span></h2>
+        <div id="oth"></div>
+        <div class="rowadd"><button type="button" class="ghost" data-add="oth">+ افزودن هزینه دیگر</button></div>
+      </section>
+      </div><aside class="side">
+
+      <section class="card summary">
+        <h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>خلاصه ماه</h2>
+        <div class="bar" aria-hidden="true">
+          <i id="bInst" style="background:var(--c-inst)"></i>
+          <i id="bInv" style="background:var(--c-inv)"></i>
+          <i id="bCh" style="background:var(--c-ch)"></i>
+          <i id="bEs" style="background:var(--c-es)"></i>
+          <i id="bOth" style="background:var(--c-oth)"></i>
+          <i id="bLeft" style="background:#34d399"></i>
+        </div>
+        <div class="legend">
+          <div class="li"><span class="dot" style="background:var(--c-inst)"></span>اقساط<span class="v" id="lInst">۰</span><span class="p" id="pInst"></span></div>
+          <div class="li"><span class="dot" style="background:var(--c-inv)"></span>سرمایه‌گذاری<span class="v" id="lInv">۰</span><span class="p" id="pInv"></span></div>
+          <div class="li"><span class="dot" style="background:var(--c-ch)"></span>خیریه<span class="v" id="lCh">۰</span><span class="p" id="pCh"></span></div>
+          <div class="li"><span class="dot" style="background:var(--c-es)"></span>هزینه‌های ضروری<span class="v" id="lEs">۰</span><span class="p" id="pEs"></span></div>
+          <div class="li"><span class="dot" style="background:var(--c-oth)"></span>سایر هزینه‌ها<span class="v" id="lOth">۰</span><span class="p" id="pOth"></span></div>
+          <div class="li total"><span class="dot" style="background:#fff"></span>جمع کل هزینه‌ها<span class="v" id="rExp">۰</span><span class="p" id="pExp"></span></div>
+          <div class="li"><span class="dot" style="background:#34d399;opacity:0"></span>درآمد کل<span class="v" id="rIncome">۰</span><span class="p"></span></div>
+        </div>
+        <div class="usable" id="usableBox"><span>مبلغ قابل استفاده</span><b><i id="rUsable" style="font-style:normal">۰</i><small>تومان</small></b></div>
+        <div class="dayline" id="dayline">
+          <span class="dl-l">سهم هر روز</span>
+          <span class="dl-v"><i id="dDaily" style="font-style:normal">۰</i><small>تومان</small></span>
+          <span class="dl-d" id="dDays">—</span>
+        </div>
+      </section>
+
+      <section class="card c-health">
+        <h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.2-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.8-7 10-7 10z"/><path d="M8 12h2l1.5-3 1.5 5 1.5-2H16"/></svg></span>سلامت مالی</h2>
+        <div class="hs">
+          <div class="ring">
+            <svg viewBox="0 0 84 84" aria-hidden="true"><circle class="bgc" cx="42" cy="42" r="36"/><circle class="fgc" id="hRing" cx="42" cy="42" r="36"/></svg>
+            <b id="hScore">۰</b>
+          </div>
+          <div class="hx">
+            <div class="st" id="hGrade">—</div>
+            <div class="lbl">امتیاز از ۱۰۰</div>
+          </div>
+        </div>
+        <div class="hb" id="hParts"></div>
+        <div class="tip" id="hTip">برای محاسبه امتیاز، درآمد ماه را وارد کنید.</div>
+      </section>
+
+      <section class="card c-bkt">
+        <h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M14 3.2A9 9 0 0 1 20.8 10H14z"/></svg></span>سبد ۵۰/۳۰/۲۰</h2>
+        <div class="bkt">
+          <div class="r"><span class="nm">نیاز</span><div class="tr"><i id="bkN" style="background:var(--c-es)"></i><u style="right:50%"></u></div><b id="bkNv">۰٪</b><em>۵۰</em></div>
+          <div class="r"><span class="nm">خواسته</span><div class="tr"><i id="bkW" style="background:var(--c-ch)"></i><u style="right:30%"></u></div><b id="bkWv">۰٪</b><em>۳۰</em></div>
+          <div class="r"><span class="nm">آینده</span><div class="tr"><i id="bkF" style="background:var(--c-inv)"></i><u style="right:20%"></u></div><b id="bkFv">۰٪</b><em>۲۰</em></div>
+        </div>
+        <div class="tip" id="bkTip">برای مقایسه، درآمد ماه را وارد کن.</div>
+      </section>
+
+      <button id="reset">پاک کردن مقادیر این ماه</button>
+      <div class="note">اطلاعات فقط روی همین دستگاه ذخیره می‌شود و برنامه بدون اینترنت کار می‌کند.</div>
+    </aside></div>
   </section>
 
-  <section class="card c-inst">
-    <h2><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></svg></span>اقساط<span class="sum">جمع: <b id="sumInst">۰</b></span></h2>
-    <div id="inst"></div>
+  <section class="pane" id="pane-trend">
+    <section class="card c-trend">
+      <h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M3 21h18"/></svg></span>روند ماه‌ها</h2>
+      <div class="spark" id="spark"></div>
+      <div id="trendList"></div>
+    </section>
+    <div class="note">نمودار مبلغ قابل استفاده در ۱۲ ماه اخیر است. برای دیدن هر ماه، روی همان ردیف بزن.</div>
   </section>
 
-  <section class="card c-inv">
-    <h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>سرمایه‌گذاری<span class="sum">جمع: <b id="sumInv">۰</b></span></h2>
-    <div id="inv"></div>
-  </section>
+  <section class="pane" id="pane-more">
+    <section class="card c-set">
+      <h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M8 11l4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>پشتیبان‌گیری</h2>
+      <div class="hint">اگر مرورگر را پاک کنی یا گوشی عوض شود، داده‌ها از بین می‌رود. هر چند وقت یک‌بار فایل پشتیبان بگیر.</div>
+      <button type="button" class="btn pri full" id="btnExport">دریافت فایل پشتیبان (JSON)</button>
+      <button type="button" class="btn full" id="btnImport">بازیابی از فایل</button>
+      <input type="file" id="fileIn" accept=".json,application/json" hidden>
+      <div class="sep"></div>
+      <div class="hint">پشتیبان رمزدار با AES-GCM ساخته می‌شود؛ بدون رمز قابل خواندن نیست.</div>
+      <input type="password" id="encPass" placeholder="رمز (حداقل ۴ نویسه)" autocomplete="new-password" aria-label="رمز پشتیبان">
+      <div class="set">
+        <button type="button" class="btn" id="btnEncExport">ساخت پشتیبان رمزدار</button>
+        <button type="button" class="btn" id="btnEncImport">بازیابی رمزدار</button>
+      </div>
+    </section>
 
-  <section class="card c-ch">
-    <h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>خیریه</h2>
-    <div class="row"><div class="amtwrap"><input class="amt" inputmode="numeric" id="charity" placeholder="مبلغ خیریه"></div></div>
-  </section>
+    <section class="card c-set">
+      <h2><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg></span>قفل ورود</h2>
+      <div class="hint">با رمز ۴ رقمی، صفحه بعد از ۵ دقیقه بی‌کاری قفل می‌شود. داده‌ها روی دستگاه رمزنگاری نمی‌شوند؛ قفل فقط جلوی دید را می‌گیرد.</div>
+      <div id="pinBox"></div>
+    </section>
 
-  <section class="card c-es">
-    <h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>هزینه‌های ضروری ماه<span class="sum">جمع: <b id="sumEs">۰</b></span></h2>
-    <div id="es"></div>
+    <section class="card c-set">
+      <h2><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></span>درباره و پاک‌سازی</h2>
+      <div class="hint">دستیار مالی ماهانه · نسخه ۳ · همه داده‌ها فقط روی همین دستگاه، در حافظه مرورگر و IndexedDB.</div>
+      <button type="button" class="btn full" id="btnWipe">پاک کردن همه داده‌ها</button>
+    </section>
   </section>
-
-  </div><aside class="side">
-  <section class="card summary">
-    <h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>خلاصه ماه</h2>
-    <div class="bar" aria-hidden="true">
-      <i id="bInst" style="background:var(--c-inst)"></i>
-      <i id="bInv" style="background:var(--c-inv)"></i>
-      <i id="bCh" style="background:var(--c-ch)"></i>
-      <i id="bEs" style="background:var(--c-es)"></i>
-      <i id="bLeft" style="background:#34d399"></i>
-    </div>
-    <div class="legend">
-      <div class="li"><span class="dot" style="background:var(--c-inst)"></span>اقساط<span class="v" id="lInst">۰</span><span class="p" id="pInst"></span></div>
-      <div class="li"><span class="dot" style="background:var(--c-inv)"></span>سرمایه‌گذاری<span class="v" id="lInv">۰</span><span class="p" id="pInv"></span></div>
-      <div class="li"><span class="dot" style="background:var(--c-ch)"></span>خیریه<span class="v" id="lCh">۰</span><span class="p" id="pCh"></span></div>
-      <div class="li"><span class="dot" style="background:var(--c-es)"></span>هزینه‌های ضروری<span class="v" id="lEs">۰</span><span class="p" id="pEs"></span></div>
-      <div class="li total"><span class="dot" style="background:#fff"></span>جمع کل هزینه‌ها<span class="v" id="rExp">۰</span><span class="p" id="pExp"></span></div>
-      <div class="li"><span class="dot" style="background:#34d399;opacity:0"></span>درآمد کل<span class="v" id="rIncome">۰</span><span class="p"></span></div>
-    </div>
-    <div class="usable" id="usableBox"><span>مبلغ قابل استفاده</span><b><i id="rUsable" style="font-style:normal">۰</i><small>تومان</small></b></div>
-  </section>
-
-  <button id="reset">پاک کردن همه مقادیر</button>
-  <div class="note">اطلاعات فقط روی همین دستگاه ذخیره می‌شود و برنامه بدون اینترنت کار می‌کند.</div>
-</aside></div>
 </div>
 
 <div class="dock" id="dock">
-  <div class="in"><span class="lbl">قابل استفاده</span><span class="amt2"><span id="dUsable">۰</span><small>تومان</small></span></div>
+  <div class="in">
+    <div class="din">
+      <span class="lbl">قابل استفاده</span>
+      <span class="sub"><b id="dockDaily">۰</b> تومان در روز · <span id="dockDays">—</span></span>
+    </div>
+    <span class="amt2"><span id="dUsable">۰</span><small>تومان</small></span>
+  </div>
 </div>
 
-<div class="toast" id="toast" role="alert" aria-live="assertive"><span class="ti"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span><span>لطفا ماه و سال مورد نظر را انتخاب کنید</span></div>
-<div class="sheet-bg" id="sheetBg" hidden><div class="sheet" role="dialog" aria-label="انتخاب ماه و سال"><div class="grab"></div><div class="sh">ماه</div><div class="grid" id="gridM"></div><div class="sh">سال</div><div class="grid" id="gridY"></div></div></div>
+<div class="toast" id="toast" role="alert" aria-live="assertive"><span class="ti"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span><span id="toastMsg">لطفا ماه و سال مورد نظر را انتخاب کنید</span></div>
+<div class="pop-bg" id="popBg" hidden></div>
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-label="انتخاب ماه و سال" hidden>
+  <div class="pop-head">
+    <button type="button" class="pop-nav" id="popPrev" aria-label="سال قبل"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+    <button type="button" class="pop-yr" id="popYr" aria-expanded="false"><b id="popYrT">سال</b><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+    <button type="button" class="pop-nav" id="popNext" aria-label="سال بعد"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+  </div>
+  <div class="pop-grid" id="popM"></div>
+  <div class="pop-grid yrs" id="popY" hidden></div>
+  <div class="pop-foot">
+    <button type="button" class="pop-now" id="popNow"><span class="pn-dot" aria-hidden="true"></span>ماه جاری · <span id="popNowL"></span></button>
+    <span class="pop-key"><i class="k-has" aria-hidden="true"></i>دارای اطلاعات</span>
+  </div>
+</div>
+
+<div class="wn-bg" id="wnBg" hidden><div class="wn" role="dialog" aria-modal="true" aria-labelledby="wnT">
+  <div class="wn-head"><span class="wn-badge">نسخه ۳</span><h2 id="wnT">چه چیزهایی تازه است؟</h2><p>دستیار مالی کامل‌تر شد. داده‌های قبلی‌ات سر جایش است.</p></div>
+  <ul class="wn-list"><li style="--wc:var(--c-inv)"><span class="wn-dot" aria-hidden="true"></span><div><b>پشتیبان‌گیری و بازیابی</b><small>از تب «تنظیمات» از اطلاعاتت فایل پشتیبان بگیر و هر وقت لازم شد برگردان؛ نسخه رمزدار هم دارد.</small></div></li><li style="--wc:var(--brand)"><span class="wn-dot" aria-hidden="true"></span><div><b>قفل ورود با رمز</b><small>رمز ۴ رقمی بگذار؛ بعد از ۵ دقیقه بی‌کاری، برنامه خودش قفل می‌شود.</small></div></li><li style="--wc:var(--c-inst)"><span class="wn-dot" aria-hidden="true"></span><div><b>پنهان‌سازی مبالغ</b><small>با دکمه چشم بالای صفحه همه مبالغ محو می‌شوند؛ با لمس دوباره برمی‌گردند.</small></div></li><li style="--wc:var(--ok)"><span class="wn-dot" aria-hidden="true"></span><div><b>سلامت مالی</b><small>امتیازی از ۰ تا ۱۰۰ بر پایه پس‌انداز، اقساط و هزینه‌های ضروری، همراه یک توصیه.</small></div></li><li style="--wc:var(--c-ch)"><span class="wn-dot" aria-hidden="true"></span><div><b>سبد مالی ۵۰/۳۰/۲۰</b><small>سهم نیازها، خواسته‌ها و پس‌انداز از درآمدت را با الگوی ۵۰/۳۰/۲۰ مقایسه می‌کند.</small></div></li><li style="--wc:var(--c-es)"><span class="wn-dot" aria-hidden="true"></span><div><b>تب «روند»</b><small>نمودار و مقایسه مبلغ قابل استفاده در ماه‌های مختلف.</small></div></li><li style="--wc:var(--c-inc)"><span class="wn-dot" aria-hidden="true"></span><div><b>ردیف‌های دلخواه</b><small>چند منبع درآمد، اقساط و هزینه‌های بیشتر، و «سایر هزینه‌ها» به‌صورت اختیاری.</small></div></li><li style="--wc:var(--c-oth)"><span class="wn-dot" aria-hidden="true"></span><div><b>سقف بودجه و سهم روزانه</b><small>برای هزینه‌های ضروری سقف بگذار و ببین هر روز چقدر می‌توانی خرج کنی.</small></div></li></ul>
+  <div class="wn-foot"><button type="button" class="btn pri full" id="wnClose">بستن</button></div>
+</div></div>
+<div class="lock" id="lockOv" hidden>
+  <div class="box">
+    <div class="lic"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+    <h2>برنامه قفل است</h2>
+    <p>رمز ۴ رقمی را وارد کن</p>
+    <input id="lockIn" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" aria-label="رمز ورود">
+    <button type="button" class="btn" id="lockBtn">باز کردن</button>
+    <div class="lmsg" id="lockMsg"></div>
+  </div>
+</div>
+
 <script>
-(function(){
-  var KEY='fin-assistant-v1';
-  var fields=[];
-  var fa=new Intl.NumberFormat('fa-IR');
-  var $=function(id){return document.getElementById(id)};
+/* ---------- هسته محاسبات (بدون وابستگی به DOM) ---------- */
+var FinCore = (function () {
+  var MONTHS = ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'];
+  var faFmt = new Intl.NumberFormat('fa-IR');
 
-  function toEn(s){
-    return String(s).replace(/[۰-۹]/g,function(d){return d.charCodeAt(0)-1776})
-                    .replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632});
+  function toEn(s) {
+    return String(s == null ? '' : s)
+      .replace(/[۰-۹]/g, function (d) { return String(d.charCodeAt(0) - 1776); })
+      .replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 1632); });
   }
-  function digits(s){return toEn(s).replace(/\D/g,'')}
-  function val(el){return Number(digits(el.value))||0}
-  function fmt(n){return fa.format(n)}
-  function pct(x,t){return t>0&&x>0?fmt(Math.round(x/t*100))+'٪':''}
+  function digits(s) { return toEn(s).replace(/[^\d]/g, ''); }
+  function num(v) { return Number(digits(v)) || 0; }
+  function fmt(n) { return faFmt.format(Math.round(Number(n) || 0)); }
+  /* سال و شماره‌ها بدون جداکننده هزارگان؛ جداکننده فقط برای مبالغ */
+  var faPlain = new Intl.NumberFormat('fa-IR', { useGrouping: false });
+  function yearStr(y) { return faPlain.format(Number(y) || 0); }
+  function pctStr(x, t) { return t > 0 && x > 0 ? fmt(Math.round(x / t * 100)) + '٪' : ''; }
+  function clamp(n, a, b) { return n < a ? a : n > b ? b : n; }
 
-  function bindAmount(el){
-    el.addEventListener('input',function(){
-      var pos=el.selectionStart, before=el.value.slice(0,pos);
-      var cnt=digits(before).length;
-      var d=digits(el.value);
-      el.value=d?fmt(Number(d)):'';
-      var i=0,seen=0;
-      if(cnt>0){for(;i<el.value.length;i++){ if(/[0-9۰-۹٠-٩]/.test(el.value[i])) seen++; if(seen===cnt){i++;break;} }}
-      try{el.setSelectionRange(i,i)}catch(e){}
-      update();
+  function key(y, m) { return String(y) + '-' + String(m); }
+  function parseKey(k) {
+    var s = String(k || '').split('-');
+    if (s.length !== 2) return null;
+    var y = Number(s[0]), m = Number(s[1]);
+    if (!y || !m || m < 1 || m > 12) return null;
+    return { y: y, m: m };
+  }
+  function monthName(m) { return MONTHS[clamp(Number(m) || 1, 1, 12) - 1]; }
+
+  /* سال کبیسه شمسی (دوره ۳۳ ساله) */
+  function isLeap(y) { return ((25 * y + 11) % 33) < 8; }
+  function daysInMonth(y, m) {
+    m = Number(m) || 1;
+    if (m <= 6) return 31;
+    if (m <= 11) return 30;
+    return isLeap(Number(y)) ? 30 : 29;
+  }
+  function remainingDays(k, now) {
+    var p = parseKey(k);
+    if (!p || !now) return 0;
+    var len = daysInMonth(p.y, p.m);
+    if (p.y > now.y || (p.y === now.y && p.m > now.m)) return len;
+    if (p.y < now.y || (p.y === now.y && p.m < now.m)) return 0;
+    return Math.max(0, len - now.d + 1);
+  }
+  function daily(usable, days) { return (usable > 0 && days > 0) ? Math.floor(usable / days) : 0; }
+
+  /* تبدیل میلادی به شمسی (پشتیبان در صورت نبود تقویم فارسی در مرورگر) */
+  function g2j(gy, gm, gd) {
+    var g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+    var jy = (gy <= 1600) ? 0 : 979, gy2 = (gy <= 1600) ? gy - 621 : gy - 1600;
+    var days = 365 * gy2 + Math.floor((gy2 + 3) / 4) - Math.floor((gy2 + 99) / 100) + Math.floor((gy2 + 399) / 400) - 80 + gd + g_d_m[gm - 1];
+    jy += 33 * Math.floor(days / 12053); days %= 12053;
+    jy += 4 * Math.floor(days / 1461); days %= 1461;
+    if (days > 365) { jy += Math.floor((days - 1) / 365); days = (days - 1) % 365; }
+    var jm = (days < 186) ? 1 + Math.floor(days / 31) : 7 + Math.floor((days - 186) / 30);
+    var jd = 1 + ((days < 186) ? (days % 31) : ((days - 186) % 30));
+    return { y: jy, m: jm, d: jd };
+  }
+  function nowJalali() {
+    try {
+      var parts = new Intl.DateTimeFormat('en-US-u-ca-persian', {
+        year: 'numeric', month: 'numeric', day: 'numeric', timeZone: 'Asia/Tehran'
+      }).formatToParts(new Date());
+      var o = {};
+      for (var i = 0; i < parts.length; i++) o[parts[i].type] = parts[i].value;
+      var y = Number(toEn(o.year)), m = Number(toEn(o.month)), d = Number(toEn(o.day));
+      if (y && m && d) return { y: y, m: m, d: d };
+    } catch (e) {}
+    var t = new Date();
+    return g2j(t.getFullYear(), t.getMonth() + 1, t.getDate());
+  }
+
+  function sumRows(rows) {
+    var t = 0;
+    if (!rows || !rows.length) return 0;
+    for (var i = 0; i < rows.length; i++) t += Math.max(0, Number(rows[i] && rows[i].a) || 0);
+    return t;
+  }
+  function cleanRows(rows) {
+    var out = [], seen = {};
+    if (!rows || !rows.length) return out;
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      if (!r) continue;
+      var n = String(r.n == null ? '' : r.n).trim().slice(0, 40);
+      var a = Math.max(0, Math.round(Number(r.a) || 0));
+      if (!n && !a && !Number(r.cap)) continue;
+      if (!n && a && seen['a' + a]) continue;
+      if (n) seen['n' + n + a] = 1;
+      var o = { n: n, a: a };
+      if (Number(r.cap) > 0) o.cap = Math.max(0, Math.round(Number(r.cap)));
+      out.push(o);
+      if (out.length >= 40) break;
+    }
+    return out;
+  }
+
+  /* ---------- محاسبه یک ماه ---------- */
+  function compute(p) {
+    p = p || {};
+    var inc = sumRows(p.inc), inst = sumRows(p.inst), inv = sumRows(p.inv),
+        ess = sumRows(p.ess), oth = sumRows(p.oth), ch = Math.max(0, Number(p.ch) || 0);
+    var expense = inst + inv + ch + ess + oth;
+    var usable = inc - expense;
+    var need = ess + inst, want = ch, future = inv;
+    var rows = p.oth || [];
+    for (var i = 0; i < rows.length; i++) {
+      var a = Math.max(0, Number(rows[i] && rows[i].a) || 0);
+      want += a;
+    }
+    var capOver = [];
+    (p.ess || []).forEach(function (r) {
+      if (r && Number(r.cap) > 0 && Number(r.a) > Number(r.cap)) capOver.push({ n: r.n || 'هزینه ضروری', a: Number(r.a), cap: Number(r.cap), over: Number(r.a) - Number(r.cap) });
+    });
+    if (usable > 0) future += usable;
+    function pc(x) { return inc > 0 ? Math.round(x / inc * 100) : 0; }
+    return {
+      income: inc, inst: inst, inv: inv, ess: ess, oth: oth, ch: ch,
+      expense: expense, usable: usable, need: need, want: want, future: future,
+      pct: { inst: pc(inst), inv: pc(inv), ch: pc(ch), ess: pc(ess), oth: pc(oth), exp: pc(expense), need: pc(need), want: pc(want), future: pc(future) },
+      capOver: capOver
+    };
+  }
+
+  /* ---------- امتیاز سلامت مالی ---------- */
+  function health(o) {
+    o = o || {};
+    var income = Math.max(0, Number(o.income) || 0), expense = Math.max(0, Number(o.expense) || 0),
+        inst = Math.max(0, Number(o.inst) || 0), ess = Math.max(0, Number(o.ess) || 0);
+
+    var parts = [
+      { k: 'save', label: 'نرخ پس‌انداز', score: 0 },
+      { k: 'debt', label: 'نسبت اقساط', score: 0 },
+      { k: 'ess', label: 'پوشش ضروری‌ها', score: 0 }
+    ];
+    if (income <= 0) {
+      return { score: 0, grade: '—', parts: parts, tip: 'برای محاسبه امتیاز، درآمد ماه را وارد کنید.', weak: 'save' };
+    }
+    var saveRate = (income - expense) / income;
+    var r2 = inst / income, r3 = ess / income;
+    parts[0].score = Math.round(clamp(saveRate / 0.30 * 100, 0, 100));
+    parts[1].score = Math.round(clamp((0.40 - r2) / 0.40 * 100, 0, 100));
+    parts[2].score = Math.round(clamp((0.80 - r3) / 0.40 * 100, 0, 100));
+    var score = Math.round(parts[0].score * 0.40 + parts[1].score * 0.30 + parts[2].score * 0.30);
+    var weak = parts[0], i;
+    for (i = 1; i < parts.length; i++) if (parts[i].score < weak.score) weak = parts[i];
+    var tips = {
+      save: 'این ماه بیشتر از درآمدت خرج کرده‌ای؛ اول یک قلم از هزینه‌های غیرضروری را کم کن.',
+      debt: 'اقساط بیش از ۴۰٪ درآمدت را می‌بلعد؛ پیش از وام تازه، یکی از اقساط را تسویه کن.',
+      ess: 'هزینه‌های ضروری سهم بزرگی از درآمد را گرفته‌اند؛ جای مانور بودجه‌ات باریک است.'
+    };
+    var grade = score < 40 ? 'ضعیف' : score < 60 ? 'متوسط' : score < 80 ? 'خوب' : 'عالی';
+    return { score: score, grade: grade, parts: parts, tip: tips[weak.k], weak: weak.k };
+  }
+
+  /* ---------- جای‌گذاری پاپ‌اور انتخاب ماه (داخل صفحه بماند) ---------- */
+  function popPlace(a, size, vp, scroll) {
+    a = a || {}; size = size || {}; vp = vp || {}; scroll = scroll || {};
+    var vw = Math.max(200, Number(vp.w) || 360), vh = Math.max(240, Number(vp.h) || 640);
+    var sx = Number(scroll.x) || 0, sy = Number(scroll.y) || 0;
+    var w = Math.min(340, vw - 24);
+    var ph = Number(size.h) || 300;
+    var left = (Number(a.right) || 0) - w;
+    if (left < 12) left = 12;
+    if (left + w > vw - 12) left = vw - 12 - w;
+    var bottom = Number(a.bottom) || 0, top = bottom + sy + 12, up = false;
+    if (bottom + 12 + ph > vh) {                    /* جای کافی پایین نیست */
+      var above = (Number(a.top) || 0) + sy - ph - 12;
+      if (above >= sy + 8) { top = above; up = true; }
+      else { top = Math.max(sy + 8, sy + vh - ph - 10); }
+    }
+    var ax = (Number(a.left) || 0) + (Number(a.width) || 0) / 2 - left;  /* نوک پیکان */
+    ax = Math.max(22, Math.min(w - 22, ax));
+    return { left: left + sx, top: top, width: w, up: up, ax: ax };
+  }
+
+  /* ---------- ادغام و مهاجرت ---------- */
+  function emptyData() {
+    return { v: 3, ts: Date.now(), periods: {}, assets: { goldG: 0, goldP: 0, usd: 0, usdR: 0, dep: 0, debts: [] }, ui: { blur: false }, sec: null };
+  }
+  function migrate(d) {
+    if (!d || typeof d !== 'object') return emptyData();
+    var out = emptyData();
+    out.ts = Number(d.ts) || Date.now();
+    out.assets = { goldG: 0, goldP: 0, usd: 0, usdR: 0, dep: 0, debts: [] };
+    if (d.assets && typeof d.assets === 'object') {
+      ['goldG', 'goldP', 'usd', 'usdR', 'dep'].forEach(function (k) { out.assets[k] = Math.max(0, Number(d.assets[k]) || 0); });
+      (d.assets.debts || []).forEach(function (x) { if (x) out.assets.debts.push({ n: String(x.n || '').slice(0, 40), a: Math.max(0, Math.round(Number(x.a) || 0)) }); });
+    }
+    if (d.ui && typeof d.ui === 'object') out.ui.blur = !!d.ui.blur;
+    if (d.sec && typeof d.sec === 'object' && d.sec.h && d.sec.s) out.sec = { h: String(d.sec.h), s: String(d.sec.s), it: Number(d.sec.it) || 100000 };
+    var ps = d.periods || {};
+    Object.keys(ps).forEach(function (k) {
+      var p = ps[k];
+      if (!parseKey(k) || !p) return;
+      var np;
+      if (p.inc || p.inst || p.inv || p.ess || p.oth) {
+        np = {
+          ts: Number(p.ts) || 0,
+          inc: cleanRows(p.inc), inst: cleanRows(p.inst), inv: cleanRows(p.inv),
+          ess: cleanRows(p.ess), oth: cleanRows(p.oth),
+          ch: Math.max(0, Math.round(Number(p.ch) || 0))
+        };
+      } else {
+        np = periodFromV2(p);
+      }
+      np.ts = Number(p.ts) || np.ts || out.ts;
+      if (np.inc.length || np.inst.length || np.inv.length || np.ess.length || np.oth.length || np.ch) out.periods[k] = np;
+    });
+    return out;
+  }
+  function periodFromV2(o) {
+    var inc = [], inst = [], inv = [], ess = [], i;
+    inc.push({ n: '', a: num(o.salary) });
+    for (i = 1; i <= 5; i++) inst.push({ n: String(o['inst' + i + 'n'] || '').trim(), a: num(o['inst' + i + 'a']) });
+    for (i = 1; i <= 2; i++) inv.push({ n: String(o['inv' + i + 'n'] || '').trim(), a: num(o['inv' + i + 'a']) });
+    for (i = 1; i <= 3; i++) ess.push({ n: String(o['es' + i + 'n'] || '').trim(), a: num(o['es' + i + 'a']) });
+    return {
+      ts: Number(o.ts) || 0,
+      inc: cleanRows(inc), inst: cleanRows(inst), inv: cleanRows(inv), ess: cleanRows(ess), oth: [],
+      ch: num(o.charity)
+    };
+  }
+  function mergeData(base, incoming) {
+    var a = migrate(base), b = migrate(incoming);
+    var out = emptyData();
+    out.ts = Math.max(a.ts, b.ts);
+    var keys = Object.keys(a.periods).concat(Object.keys(b.periods));
+    keys.forEach(function (k) {
+      var pa = a.periods[k], pb = b.periods[k];
+      if (pa && pb) out.periods[k] = (Number(pb.ts) || 0) > (Number(pa.ts) || 0) ? pb : pa;
+      else out.periods[k] = pa || pb;
+    });
+    out.assets = (Number(b.ts) || 0) >= (Number(a.ts) || 0) ? b.assets : a.assets;
+    out.ui = a.ui;
+    out.sec = a.sec;
+    return out;
+  }
+
+  /* ---------- روند ---------- */
+  function sortKeys(keys) {
+    return keys.slice().sort(function (x, y) {
+      var p = parseKey(x), q = parseKey(y);
+      if (!p) return 1; if (!q) return -1;
+      return (p.y * 12 + p.m) - (q.y * 12 + q.m);
+    });
+  }
+  function trend(list) {
+    var arr = (list || []).slice().sort(function (x, y) {
+      var p = parseKey(x.k), q = parseKey(y.k);
+      return (p.y * 12 + p.m) - (q.y * 12 + q.m);
+    });
+    var out = [], prev = null;
+    arr.forEach(function (it) {
+      var c = compute(it);
+      var delta = null;
+      if (prev !== null && prev !== 0) delta = Math.round((c.usable - prev) / Math.abs(prev) * 100);
+      out.push({ k: it.k, y: parseKey(it.k).y, m: parseKey(it.k).m, name: monthName(parseKey(it.k).m), usable: c.usable, income: c.income, expense: c.expense, delta: delta });
+      prev = c.usable;
+    });
+    return out;
+  }
+
+  return {
+    MONTHS: MONTHS, toEn: toEn, digits: digits, num: num, fmt: fmt, yearStr: yearStr, pctStr: pctStr, clamp: clamp,
+    key: key, parseKey: parseKey, monthName: monthName, isLeap: isLeap, daysInMonth: daysInMonth,
+    remainingDays: remainingDays, daily: daily, g2j: g2j, nowJalali: nowJalali,
+    sumRows: sumRows, cleanRows: cleanRows, compute: compute, health: health,
+    popPlace: popPlace, emptyData: emptyData, migrate: migrate,
+    mergeData: mergeData, sortKeys: sortKeys, trend: trend
+  };
+})();
+if (typeof module !== 'undefined' && module.exports) module.exports = FinCore;
+
+</script>
+<script>
+/* ---------- رابط کاربری ---------- */
+(function () {
+  var C = FinCore;
+  var $ = function (id) { return document.getElementById(id); };
+  var fa = new Intl.NumberFormat('fa-IR');
+  var KEY3 = 'fin-assistant-v3', KEY2 = 'fin-assistant-v2', KEY1 = 'fin-assistant-v1';
+  var IDBN = 'fin-assistant-db';
+  var IDB = null, askedPersist = 0, saveT = 0, warned = 0, ready = 0;
+
+  var D = C.emptyData();
+  var curKey = null;
+  var S = blank();
+  var NOW = C.nowJalali();
+
+  function blank() { return { inc: [], inst: [], inv: [], ess: [], oth: [], ch: 0 }; }
+  function clone(o) { try { return JSON.parse(JSON.stringify(o)); } catch (e) { return blank(); } }
+  function setT(id, v) { var el = $(id); if (el) el.textContent = v; }
+
+  var SEC = {
+    inc:  { el: 'inc',  label: 'منبع درآمد', min: 1, cap: false, bkt: false },
+    inst: { el: 'inst', label: 'قسط',        min: 1, cap: false, bkt: false },
+    inv:  { el: 'inv',  label: 'سرمایه‌گذاری', min: 0, cap: false, bkt: false },
+    ess:  { el: 'es',   label: 'هزینه ضروری', min: 1, cap: true,  bkt: false },
+    oth:  { el: 'oth',  label: 'هزینه دیگر',  min: 0, cap: false, bkt: false }
+  };
+
+  /* ---------- ورودی مبلغ با گروه‌بندی هزارگان ---------- */
+  function bindAmount(el, onChange) {
+    el.addEventListener('input', function () {
+      var pos = el.selectionStart, before = el.value.slice(0, pos);
+      var cnt = C.digits(before).length;
+      var d = C.digits(el.value);
+      el.value = d ? C.fmt(Number(d)) : '';
+      var i = 0, seen = 0;
+      if (cnt > 0) {
+        for (; i < el.value.length; i++) {
+          if (/[0-9۰-۹٠-٩]/.test(el.value[i])) seen++;
+          if (seen === cnt) { i++; break; }
+        }
+      }
+      try { el.setSelectionRange(i, i); } catch (e) {}
+      onChange(Number(d) || 0);
     });
   }
 
-  function makeRows(containerId,count,prefix,label){
-    var c=$(containerId);
-    for(var i=1;i<=count;i++){
-      var row=document.createElement('div');row.className='row';
-      var n=document.createElement('input');n.className='name';n.placeholder=label+' '+fmt(i);n.id=prefix+i+'n';
-      var w=document.createElement('div');w.className='amtwrap';
-      var a=document.createElement('input');a.className='amt';a.inputMode='numeric';a.placeholder='مبلغ';a.id=prefix+i+'a';
-      w.appendChild(a);row.appendChild(n);row.appendChild(w);c.appendChild(row);
-      n.addEventListener('input',save);
-      bindAmount(a);
-      fields.push(n,a);
+  /* ---------- ساخت ردیف‌ها ---------- */
+  function renderSection(id) {
+    var cfg = SEC[id], box = $(cfg.el);
+    if (!box) return;
+    box.innerHTML = '';
+    var rows = S[id];
+    if (!rows.length) rows.push({ n: '', a: 0 });
+    for (var i = 0; i < rows.length; i++) box.appendChild(rowNode(id, i, rows[i]));
+  }
+  function rowNode(id, i, r) {
+    var cfg = SEC[id];
+    var row = document.createElement('div');
+    row.className = 'row';
+
+    var n = document.createElement('input');
+    n.type = 'text'; n.className = 'name'; n.value = r.n || '';
+    n.placeholder = cfg.label + ' ' + fa.format(i + 1);
+    n.setAttribute('aria-label', cfg.label + ' ' + fa.format(i + 1));
+    n.addEventListener('input', function () { S[id][i].n = n.value; touch(); });
+    n.addEventListener('blur', function () { S[id][i].n = n.value.trim(); n.value = S[id][i].n; touch(); });
+    row.appendChild(n);
+
+    var w = document.createElement('div'); w.className = 'amtwrap';
+    var a = document.createElement('input');
+    a.type = 'text'; a.className = 'amt'; a.inputMode = 'numeric';
+    a.placeholder = 'مبلغ'; a.value = r.a ? C.fmt(r.a) : '';
+    a.setAttribute('aria-label', 'مبلغ ' + cfg.label + ' ' + fa.format(i + 1));
+    bindAmount(a, function (v) { S[id][i].a = v; touch(); if (capSync) capSync(); });
+    w.appendChild(a); row.appendChild(w);
+
+    var capSync = null;
+    if (cfg.cap) {
+      var capBtn = document.createElement('button');
+      capBtn.type = 'button'; capBtn.className = 'rowact capbtn';
+      capBtn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/></svg>';
+      capBtn.setAttribute('aria-label', 'سقف بودجه این هزینه'); capBtn.title = 'سقف بودجه';
+      if (Number(r.cap) > 0) capBtn.classList.add('has');
+      row.appendChild(capBtn);
+
+      var line = document.createElement('div'); line.className = 'cap'; line.hidden = true;
+      var cw = document.createElement('div'); cw.className = 'amtwrap u-cap';
+      var ca = document.createElement('input');
+      ca.type = 'text'; ca.className = 'amt'; ca.inputMode = 'numeric';
+      ca.placeholder = 'سقف'; ca.value = Number(r.cap) > 0 ? C.fmt(r.cap) : '';
+      ca.setAttribute('aria-label', 'سقف ماهانه ' + (r.n || cfg.label + ' ' + fa.format(i + 1)));
+      var bar = document.createElement('div'); bar.className = 'capbar';
+      var fillEl = document.createElement('i'); bar.appendChild(fillEl);
+      var txt = document.createElement('span'); txt.className = 'capp';
+      var x = document.createElement('div'); x.className = 'capx';
+      x.appendChild(bar); x.appendChild(txt);
+      capSync = function () {
+        var cap = Number(S[id][i].cap) || 0, val = Number(S[id][i].a) || 0;
+        if (cap > 0) {
+          var p = Math.min(100, val / cap * 100);
+          fillEl.style.width = p + '%';
+          bar.classList.toggle('over', val > cap);
+          txt.textContent = val > cap ? ('+' + C.fmt(val - cap) + ' بیش از سقف') : (C.fmt(cap - val) + ' جای باقی‌مانده');
+          capBtn.classList.add('has');
+        } else {
+          fillEl.style.width = '0%'; bar.classList.remove('over'); txt.textContent = 'سقف تعیین نشده';
+          capBtn.classList.remove('has');
+        }
+      };
+      bindAmount(ca, function (v) { S[id][i].cap = v; capSync(); touch(); });
+      cw.appendChild(ca); line.appendChild(cw); line.appendChild(x);
+      row.appendChild(line);
+      capBtn.addEventListener('click', function () {
+        line.hidden = !line.hidden;
+        row.classList.toggle('capopen', !line.hidden);
+        if (!line.hidden) { try { ca.focus(); } catch (e) {} }
+      });
+      capSync();
+      if (Number(r.cap) > 0) { line.hidden = false; row.classList.add('capopen'); }
     }
-  }
-  makeRows('inst',5,'inst','قسط');
-  makeRows('inv',2,'inv','سرمایه‌گذاری');
-  makeRows('es',3,'es','هزینه ضروری');
 
-  ['salary','charity'].forEach(function(id){
-    var el=$(id);bindAmount(el);fields.push(el);
-  });
-
-  function sum(prefix,count){
-    var t=0;for(var i=1;i<=count;i++)t+=val($(prefix+i+'a'));return t;
-  }
-  function w(id,x,t){$(id).style.width=(t>0?Math.max(x,0)/t*100:0)+'%'}
-
-  function update(){
-    var income=val($('salary'));
-    var inst=sum('inst',5), inv=sum('inv',2);
-    var ch=val($('charity')), es=sum('es',3);
-    var exp=inst+inv+ch+es, usable=income-exp;
-
-    $('sumInst').textContent=fmt(inst);
-    $('sumEs').textContent=fmt(es);
-    $('sumInv').textContent=fmt(inv);
-    $('lInst').textContent=fmt(inst);
-    $('lInv').textContent=fmt(inv);
-    $('lCh').textContent=fmt(ch);
-    $('lEs').textContent=fmt(es);
-    $('rExp').textContent=fmt(exp);
-    $('rIncome').textContent=fmt(income);
-    $('pInst').textContent=pct(inst,income);
-    $('pInv').textContent=pct(inv,income);
-    $('pCh').textContent=pct(ch,income);
-    $('pEs').textContent=pct(es,income);
-    $('pExp').textContent=pct(exp,income);
-
-    var total=Math.max(income,exp);
-    w('bInst',inst,total);w('bInv',inv,total);w('bCh',ch,total);w('bEs',es,total);
-    w('bLeft',Math.max(usable,0),total);
-
-    var u=fmt(usable);
-    $('rUsable').textContent=u;
-    $('dUsable').textContent=u;
-    var neg=usable<0;
-    $('usableBox').className='usable'+(neg?' neg':'');
-    $('dock').className='dock'+(neg?' neg':'');
-    save();
+    var del = document.createElement('button');
+    del.type = 'button'; del.className = 'rowact';
+    del.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    del.setAttribute('aria-label', 'حذف این ردیف');
+    del.addEventListener('click', function () {
+      S[id].splice(i, 1);
+      if (!S[id].length && SEC[id].min > 0) S[id].push({ n: '', a: 0 });
+      renderSection(id); touch();
+    });
+    row.appendChild(del);
+    return row;
   }
 
-  var MONTHS=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
-  var selM=$('selMonth'), selY=$('selYear');
-  function opt(sel,v,t){var o=document.createElement('option');o.value=v;o.textContent=t;sel.appendChild(o)}
-  opt(selM,'','ماه');
-  MONTHS.forEach(function(m,i){opt(selM,String(i+1),m)});
-  opt(selY,'','سال');
-  for(var y=1405;y<=1420;y++){opt(selY,String(y),new Intl.NumberFormat('fa-IR',{useGrouping:false}).format(y))}
-  var KEY2='fin-assistant-v2', IDBN='fin-assistant-db';
-  var curKey=null, IDB=null, asked=0;
-  function pk(){return (selM.value&&selY.value)?selY.value+'-'+selM.value:null}
-  function parse(t){try{var d=JSON.parse(t||'null');if(d&&d.periods)return d}catch(e){}return null}
-  function cnt(d){return d?Object.keys(d.periods).length:0}
-  function readAll(){var t=null;try{t=localStorage.getItem(KEY2)}catch(e){}return parse(t)||{sel:{m:'',y:''},periods:{}}}
-  /* نوشتن همزمان در دو حافظهٔ مستقل (localStorage + IndexedDB) */
-  function writeAll(d){
-    d.ts=Date.now();d.sel={m:'',y:''};
-    var t=JSON.stringify(d);
-    try{localStorage.setItem(KEY2,t)}catch(e){}
-    if(IDB){try{IDB.transaction('kv','readwrite').objectStore('kv').put(t,'data')}catch(e){}}
+  function renderAll() {
+    Object.keys(SEC).forEach(renderSection);
+    var ch = $('charity');
+    if (ch) ch.value = S.ch ? C.fmt(S.ch) : '';
   }
-  /* درخواست حافظهٔ پایدار تا مرورگر هنگام کمبود حافظه دادهٔ برنامه را پاک نکند */
-  function persist(){try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}}
-  /* اگر یکی از دو حافظه خالی یا قدیمی شد، از دیگری بازیابی می‌شود */
-  function recover(){
-    try{
-      var r=indexedDB.open(IDBN,1);
-      r.onupgradeneeded=function(){r.result.createObjectStore('kv')};
-      r.onsuccess=function(){
-        IDB=r.result;
-        var q=IDB.transaction('kv').objectStore('kv').get('data');
-        q.onsuccess=function(){
-          var a=readAll(), b=parse(q.result), nA=cnt(a), nB=cnt(b);
-          var p=(nA===0&&nB>0)?b:(nB===0&&nA>0)?a:((b&&(b.ts||0)>(a.ts||0))?b:a);
-          if(!cnt(p))return;
-          writeAll(p);
-          if(p===b&&curKey){fill(p.periods[curKey]||null);update()}
+
+  /* ---------- ذخیره‌سازی ---------- */
+  function readKey(k) {
+    try { var t = localStorage.getItem(k); return t ? JSON.parse(t) : null; } catch (e) { return null; }
+  }
+  function writeNow() {
+    if (curKey) {
+      var p = {
+        ts: Date.now(),
+        inc: C.cleanRows(S.inc), inst: C.cleanRows(S.inst), inv: C.cleanRows(S.inv),
+        ess: C.cleanRows(S.ess), oth: C.cleanRows(S.oth), ch: Math.max(0, Math.round(Number(S.ch) || 0))
+      };
+      if (p.inc.length || p.inst.length || p.inv.length || p.ess.length || p.oth.length || p.ch) D.periods[curKey] = p;
+      else delete D.periods[curKey];
+    }
+    D.v = 3; D.ts = Date.now();
+    var t;
+    try { t = JSON.stringify(D); } catch (e) { return; }
+    try { localStorage.setItem(KEY3, t); }
+    catch (e) {
+      if (!warned) { warned = 1; showToast('حافظه مرورگر پر شد؛ داده‌ها ذخیره نشد. از پشتیبان‌گیری استفاده کن.', 1); }
+    }
+    if (IDB) { try { IDB.transaction('kv', 'readwrite').objectStore('kv').put(t, 'data'); } catch (e) {} }
+  }
+  function queueSave() {
+    if (!ready) return;
+    clearTimeout(saveT);
+    saveT = setTimeout(function () { writeNow(); if (activeTab === 'trend') renderTrend(); }, 250);
+  }
+  function touch() { update(); queueSave(); }
+  function flush() { clearTimeout(saveT); writeNow(); }
+
+  function persist() {
+    try { if (navigator.storage && navigator.storage.persist && !askedPersist) { askedPersist = 1; navigator.storage.persist(); } } catch (e) {}
+  }
+  function recover() {
+    if (!window.indexedDB) return;
+    try {
+      var r = indexedDB.open(IDBN, 1);
+      r.onupgradeneeded = function () { try { r.result.createObjectStore('kv'); } catch (e) {} };
+      r.onsuccess = function () {
+        IDB = r.result;
+        var q = IDB.transaction('kv').objectStore('kv').get('data');
+        q.onsuccess = function () {
+          var b = null;
+          try { b = JSON.parse(q.result || 'null'); } catch (e) {}
+          if (b && (Number(b.v) >= 3) && (Number(b.ts) || 0) > (Number(D.ts) || 0)) {
+            D = C.migrate(b);
+            reloadPeriod();
+            persist();
+            if (!askedPersist) { askedPersist = 1; persist(); }
+            showToast('نسخه تازه‌تر از حافظه پشتیبان بازیابی شد.', 0);
+          } else if (!q.result) { writeNow(); }
         };
       };
-    }catch(e){}
-  }
-  function snapshot(){var o={};fields.forEach(function(f){o[f.id]=f.value});return o}
-  function fill(o){fields.forEach(function(f){f.value=(o&&o[f.id]!==undefined)?o[f.id]:''})}
-
-  function save(){
-    if(curKey===null)return;
-    var d=readAll(), s=snapshot();
-    var has=Object.keys(s).some(function(k){return s[k]!==''});
-    if(!has&&!d.periods[curKey])return;
-    d.periods[curKey]=s;
-    writeAll(d);
-    if(!asked){asked=1;persist()}
+    } catch (e) {}
   }
 
-  /* پیام خطا + لرزش دکمه‌های ماه و سال */
-  var toast=$('toast'), tt=0, chipM=$('chipM'), chipY=$('chipY');
-  function showErr(){
-    toast.classList.add('show');clearTimeout(tt);
-    tt=setTimeout(function(){toast.classList.remove('show')},3200);
-    [chipM,chipY].forEach(function(c){c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake')});
-  }
-  function lock(){
-    var on=curKey===null;
-    fields.forEach(function(f){f.readOnly=on});
-    document.querySelector('.inputs').classList.toggle('locked',on);
-  }
-  document.addEventListener('focusin',function(e){
-    if(curKey===null&&e.target.matches&&e.target.matches('.inputs input')){e.target.blur();showErr()}
-  },true);
+  /* ---------- نمایش ---------- */
+  function wBar(id, x, t) { var el = $(id); if (el) el.style.width = (t > 0 ? Math.max(x, 0) / t * 100 : 0) + '%'; }
 
-  /* انتخابگر ماه و سال */
-  var bg=$('sheetBg'), gM=$('gridM'), gY=$('gridY');
-  function mk(g,sel){
-    Array.prototype.slice.call(sel.options,1).forEach(function(o){
-      var b=document.createElement('button');b.type='button';b.className='pk';b.textContent=o.textContent;b.dataset.v=o.value;
-      b.addEventListener('click',function(){
-        sel.value=o.value;sel.dispatchEvent(new Event('change'));
-        if(selM.value&&selY.value)closeSheet();
-      });
-      g.appendChild(b);
-    });
-  }
-  function refresh(){
-    chipM.textContent=selM.value?selM.options[selM.selectedIndex].textContent:'ماه';
-    chipY.textContent=selY.value?selY.options[selY.selectedIndex].textContent:'سال';
-    chipM.classList.toggle('on',!!selM.value);chipY.classList.toggle('on',!!selY.value);
-    Array.prototype.forEach.call(bg.querySelectorAll('.pk'),function(b){
-      b.classList.toggle('sel',b.dataset.v===(b.parentNode===gM?selM:selY).value);
-    });
-  }
-  function openSheet(){bg.hidden=false;void bg.offsetWidth;bg.classList.add('show')}
-  function closeSheet(){bg.classList.remove('show');setTimeout(function(){if(!bg.classList.contains('show'))bg.hidden=true},220)}
-  chipM.addEventListener('click',openSheet);chipY.addEventListener('click',openSheet);
-  bg.addEventListener('click',function(e){if(e.target===bg)closeSheet()});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!bg.hidden)closeSheet()});
+  function update() {
+    var c = C.compute(S);
+    var days = C.remainingDays(curKey, NOW);
+    var per = C.daily(c.usable, days);
 
-  /* تغییر ماه یا سال: فقط وقتی هر دو انتخاب شده‌اند اطلاعات همان ماه نمایش داده می‌شود */
-  function switchPeriod(){
-    curKey=pk();
-    var d=readAll();
-    fill(curKey&&d.periods[curKey]?d.periods[curKey]:null);
-    lock();refresh();update();
-  }
-  selM.addEventListener('change',switchPeriod);
-  selY.addEventListener('change',switchPeriod);
+    setT('sumInc', C.fmt(c.income));
+    setT('sumInst', C.fmt(c.inst));
+    setT('sumInv', C.fmt(c.inv));
+    setT('sumEs', C.fmt(c.ess));
+    setT('sumOth', C.fmt(c.oth));
+    setT('lInst', C.fmt(c.inst)); setT('lInv', C.fmt(c.inv));
+    setT('lCh', C.fmt(c.ch)); setT('lEs', C.fmt(c.ess)); setT('lOth', C.fmt(c.oth));
+    setT('rExp', C.fmt(c.expense)); setT('rIncome', C.fmt(c.income));
+    setT('pInst', C.pctStr(c.inst, c.income)); setT('pInv', C.pctStr(c.inv, c.income));
+    setT('pCh', C.pctStr(c.ch, c.income)); setT('pEs', C.pctStr(c.ess, c.income));
+    setT('pOth', C.pctStr(c.oth, c.income)); setT('pExp', C.pctStr(c.expense, c.income));
 
-  /* ورود به برنامه: هیچ ماه و سالی انتخاب‌شده نیست و فیلدها خالی‌اند */
-  function load(){
-    var d=readAll();
-    if(!cnt(d)){
-      try{
-        var o=JSON.parse(localStorage.getItem(KEY)||'null');
-        if(o&&o.selMonth&&o.selYear){
-          if(o.essential&&!o.es1a)o.es1a=o.essential;
-          d.periods[o.selYear+'-'+o.selMonth]=o;writeAll(d);
-        }
-      }catch(e){}
+    var total = Math.max(c.income, c.expense);
+    wBar('bInst', c.inst, total); wBar('bInv', c.inv, total);
+    wBar('bCh', c.ch, total); wBar('bEs', c.ess, total); wBar('bOth', c.oth, total);
+    wBar('bLeft', Math.max(c.usable, 0), total);
+
+    var neg = c.usable < 0;
+    setT('rUsable', C.fmt(c.usable));
+    setT('dUsable', C.fmt(c.usable));
+    setT('dDaily', C.fmt(per));
+    setT('dockDaily', C.fmt(per));
+    setT('dDays', days > 0 ? (C.fmt(days) + ' روز مانده') : 'پایان ماه');
+    setT('dockDays', days > 0 ? (C.fmt(days) + ' روز مانده') : 'پایان ماه');
+    var ub = $('usableBox'); if (ub) ub.className = 'usable' + (neg ? ' neg' : '');
+    var dk = $('dock'); if (dk) dk.className = 'dock' + (neg ? ' neg' : '');
+    var dayline = $('dayline'); if (dayline) dayline.hidden = !(days > 0);
+
+    var cw = $('capWarn');
+    if (cw) {
+      if (c.capOver.length) {
+        var msg = c.capOver.map(function (x) { return x.n + ': ' + C.fmt(x.over) + ' تومان بیش از سقف'; }).join(' · ');
+        cw.textContent = 'از سقف گذشتی — ' + msg;
+        cw.hidden = false;
+      } else { cw.hidden = true; }
     }
-    selM.value='';selY.value='';curKey=null;fill(null);
-    lock();refresh();persist();recover();
+
+    renderHealth(c);
+    renderBuckets(c);
   }
 
-  $('reset').addEventListener('click',function(){
-    if(curKey===null){showErr();return}
-    if(confirm('مقادیر همین ماه پاک شود؟ (ماه‌های دیگر پاک نمی‌شوند)')){fields.forEach(function(f){f.value=''});update();}
+  function ringOffset(score) {
+    var r = 36, circ = 2 * Math.PI * r;
+    return circ - (Math.max(0, Math.min(100, score)) / 100) * circ;
+  }
+  function renderHealth(c) {
+    var h = C.health({ income: c.income, expense: c.expense, inst: c.inst, ess: c.ess });
+    setT('hScore', C.fmt(h.score));
+    setT('hGrade', h.grade);
+    var ring = $('hRing');
+    if (ring) {
+      ring.style.strokeDasharray = (2 * Math.PI * 36).toFixed(1);
+      ring.style.strokeDashoffset = ringOffset(h.score).toFixed(1);
+      ring.style.stroke = h.score < 40 ? 'var(--bad)' : h.score < 60 ? '#f59e0b' : 'var(--ok)';
+    }
+    var box = $('hParts');
+    if (box) {
+      box.innerHTML = '';
+      h.parts.forEach(function (p) {
+        var r = document.createElement('div'); r.className = 'r';
+        var s = document.createElement('span'); s.textContent = p.label;
+        var t = document.createElement('div'); t.className = 'tr';
+        var i = document.createElement('i'); i.style.width = p.score + '%';
+        if (p.score < 40) i.style.background = 'var(--bad)';
+        else if (p.score < 60) i.style.background = '#f59e0b';
+        t.appendChild(i);
+        var b = document.createElement('b'); b.textContent = fa.format(p.score);
+        r.appendChild(s); r.appendChild(t); r.appendChild(b);
+        box.appendChild(r);
+      });
+    }
+    setT('hTip', h.tip);
+  }
+  function renderBuckets(c) {
+    var inc = c.income || 0;
+    var need = inc ? Math.round(c.need / inc * 100) : 0;
+    var want = inc ? Math.round(c.want / inc * 100) : 0;
+    var fut = inc ? Math.round(c.future / inc * 100) : 0;
+    setT('bkNv', fa.format(need) + '٪'); setT('bkWv', fa.format(want) + '٪'); setT('bkFv', fa.format(fut) + '٪');
+    var bn = $('bkN'), bw = $('bkW'), bf = $('bkF');
+    if (bn) bn.style.width = Math.min(100, need) + '%';
+    if (bw) bw.style.width = Math.min(100, want) + '%';
+    if (bf) bf.style.width = Math.min(100, fut) + '%';
+    var tip = 'برای مقایسه، درآمد ماه را وارد کن.';
+    if (inc > 0) {
+      var dn = need - 50, dw = want - 30, df = fut - 20;
+      var worst = Math.abs(dn) >= Math.abs(dw) && Math.abs(dn) >= Math.abs(df) ? 'n' : (Math.abs(dw) >= Math.abs(df) ? 'w' : 'f');
+      if (Math.abs(dn) <= 3 && Math.abs(dw) <= 3 && Math.abs(df) <= 3) {
+        tip = 'سبدت متعادل است؛ همین نسبت را نگه دار.';
+      } else if (worst === 'n') {
+        tip = need > 50 ? ('نیازها ' + fa.format(need - 50) + ' واحد بالاتر از هدف است؛ جای کم‌کردن هزینه ثابت را ببین.') : ('نیازها ' + fa.format(50 - need) + ' واحد پایین‌تر از هدف است؛ فضای خوبی برای پس‌انداز داری.');
+      } else if (worst === 'w') {
+        tip = want > 30 ? ('خواسته‌ها ' + fa.format(want - 30) + ' واحد بالاتر از هدف است؛ همین‌جا بیشترین صرفه‌جویی ممکن است.') : ('خواسته‌ها ' + fa.format(30 - want) + ' واحد پایین‌تر از هدف است؛ ریاضت خوبی کشیده‌ای.');
+      } else {
+        tip = fut > 20 ? ('آینده ' + fa.format(fut - 20) + ' واحد بالاتر از هدف است؛ پس‌انداز قوی است.') : ('آینده ' + fa.format(20 - fut) + ' واحد پایین‌تر از هدف است؛ کمی به سرمایه‌گذاری اضافه کن.');
+      }
+    }
+    setT('bkTip', tip);
+  }
+
+  /* ---------- انتخاب ماه ---------- */
+  var selM = $('selMonth'), selY = $('selYear');
+  function opt(sel, v, t) { var o = document.createElement('option'); o.value = v; o.textContent = t; sel.appendChild(o); }
+  opt(selM, '', 'ماه');
+  C.MONTHS.forEach(function (m, i) { opt(selM, String(i + 1), m); });
+  opt(selY, '', 'سال');
+  for (var yy = NOW.y - 3; yy <= NOW.y + 6; yy++) opt(selY, String(yy), C.yearStr(yy));
+
+  function curPeriod() {
+    if (!curKey) return null;
+    var p = D.periods[curKey];
+    if (!p) return null;
+    var o = clone(p);
+    ['inc', 'inst', 'inv', 'ess', 'oth'].forEach(function (k) { if (!o[k]) o[k] = []; });
+    o.ch = Number(o.ch) || 0;
+    return o;
+  }
+  function switchPeriod() {
+    flush(); /* پیش از رفتن به ماه دیگر، تغییرهای ذخیره‌نشده نوشته شود */
+    curKey = (selM.value && selY.value) ? (selY.value + '-' + selM.value) : null;
+    S = curPeriod() || blank();
+    renderAll(); lock(); update();
+    refreshChips();
+  }
+  function reloadPeriod() { switchPeriod(); renderTrend(); }
+
+  function lock() {
+    var on = curKey === null;
+    document.querySelectorAll('.inputs input').forEach(function (f) { f.readOnly = on; });
+    var box = document.querySelector('.inputs'); if (box) box.classList.toggle('locked', on);
+  }
+  document.addEventListener('focusin', function (e) {
+    if (curKey === null && e.target.matches && e.target.matches('.inputs input')) { e.target.blur(); showErr(); }
+  }, true);
+
+  var chipM = $('chipM'), chipY = $('chipY');
+  var pop = $('pop'), popBg = $('popBg'), popM = $('popM'), popY = $('popY'), popYr = $('popYr');
+  var viewY = NOW.y, popMode = 'm', popAnchor = null, popPrevFocus = null;
+  if (pop) pop.hidden = true; if (popBg) popBg.hidden = true;
+  var Y_MIN = 1300, Y_MAX = 1499;
+
+  /* اگر سالی خارج از فهرست انتخاب شد، به فهرست اضافه شود */
+  function ensureYear(y) {
+    y = String(y);
+    for (var i = 0; i < selY.options.length; i++) if (selY.options[i].value === y) return;
+    var o = document.createElement('option'); o.value = y; o.textContent = C.yearStr(y);
+    var at = null;
+    for (var j = 1; j < selY.options.length; j++) if (Number(selY.options[j].value) > Number(y)) { at = selY.options[j]; break; }
+    selY.insertBefore(o, at);
+  }
+  function hasData(y, m) {
+    var p = D && D.periods && D.periods[y + '-' + m];
+    if (!p) return false;
+    return C.compute(p).income > 0 || C.compute(p).expense > 0;
+  }
+  function cell(txt, cls, onPick, label) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'pc' + (cls ? ' ' + cls : '');
+    b.textContent = txt; if (label) b.setAttribute('aria-label', label);
+    b.addEventListener('click', onPick);
+    return b;
+  }
+  function renderPop() {
+    if (!pop) return;
+    var selYv = Number(selY.value) || 0, selMv = Number(selM.value) || 0;
+    setT('popYrT', popMode === 'm' ? C.yearStr(viewY) : (C.yearStr(viewY - 5) + ' – ' + C.yearStr(viewY + 6)));
+    popYr.setAttribute('aria-expanded', popMode === 'y' ? 'true' : 'false');
+    pop.classList.toggle('ymode', popMode === 'y');
+    popM.hidden = popMode !== 'm'; popY.hidden = popMode !== 'y';
+    $('popPrev').setAttribute('aria-label', popMode === 'm' ? 'سال قبل' : 'سال‌های قبل');
+    $('popNext').setAttribute('aria-label', popMode === 'm' ? 'سال بعد' : 'سال‌های بعد');
+    if (popMode === 'm') {
+      popM.innerHTML = '';
+      C.MONTHS.forEach(function (name, i) {
+        var m = i + 1, cls = [];
+        if (viewY === NOW.y && m === NOW.m) cls.push('now');
+        if (viewY === selYv && m === selMv) cls.push('sel');
+        if (hasData(viewY, m)) cls.push('has');
+        var b = cell(name, cls.join(' '), function () { pickMonth(viewY, m); }, name + ' ' + C.yearStr(viewY));
+        if (cls.indexOf('sel') >= 0) b.setAttribute('aria-current', 'true');
+        popM.appendChild(b);
+      });
+    } else {
+      popY.innerHTML = '';
+      for (var y = viewY - 5; y <= viewY + 6; y++) {
+        (function (yy) {
+          var cls = [];
+          if (yy === NOW.y) cls.push('now');
+          if (yy === selYv) cls.push('sel');
+          var b = cell(C.yearStr(yy), cls.join(' '), function () { viewY = yy; popMode = 'm'; renderPop(); focusPop(); });
+          if (yy < Y_MIN || yy > Y_MAX) b.disabled = true;
+          popY.appendChild(b);
+        })(y);
+      }
+    }
+  }
+  function focusPop() {
+    setTimeout(function () {
+      var g = popMode === 'm' ? popM : popY;
+      var t = g.querySelector('.pc.sel') || g.querySelector('.pc.now') || g.querySelector('.pc');
+      try { if (t) t.focus(); } catch (e) {}
+    }, 30);
+  }
+  function placePop() {
+    if (!pop || !popAnchor) return;
+    var r = popAnchor.getBoundingClientRect();
+    var vw = (document.documentElement && document.documentElement.clientWidth) || window.innerWidth || 360;
+    var vh = window.innerHeight || 640;
+    var res = C.popPlace(r, { h: pop.offsetHeight || 300 }, { w: vw, h: vh },
+                         { x: window.pageXOffset || 0, y: window.pageYOffset || 0 });
+    pop.style.width = res.width + 'px';
+    pop.style.left = res.left + 'px';
+    pop.style.top = res.top + 'px';
+    pop.style.setProperty('--ax', res.ax + 'px');
+    pop.classList.toggle('up', res.up);
+  }
+  function openPop(anchor) {
+    if (!pop) return;
+    popAnchor = anchor || chipM;
+    popPrevFocus = document.activeElement;
+    viewY = Number(selY.value) || NOW.y;
+    popMode = (anchor === chipY) ? 'y' : 'm';
+    renderPop();
+    pop.hidden = false; popBg.hidden = false;
+    placePop();
+    void pop.offsetWidth;
+    pop.classList.add('show'); popBg.classList.add('show');
+    [chipM, chipY].forEach(function (c) { c.setAttribute('aria-expanded', 'true'); });
+    focusPop();
+  }
+  function closePop(noFocus) {
+    if (!popOpen()) return;
+    pop.classList.remove('show'); popBg.classList.remove('show');
+    [chipM, chipY].forEach(function (c) { c.setAttribute('aria-expanded', 'false'); });
+    setTimeout(function () { if (!pop.classList.contains('show')) { pop.hidden = true; popBg.hidden = true; } }, 180);
+    if (!noFocus) { try { if (popPrevFocus && popPrevFocus.focus) popPrevFocus.focus(); } catch (e) {} }
+  }
+  function pickMonth(y, m) {
+    ensureYear(y);
+    selY.value = String(y); selM.value = String(m);
+    switchPeriod();
+    closePop();
+  }
+  function refreshChips() {
+    chipM.textContent = selM.value ? selM.options[selM.selectedIndex].textContent : 'ماه';
+    chipY.textContent = selY.value ? selY.options[selY.selectedIndex].textContent : 'سال';
+    chipM.classList.toggle('on', !!selM.value); chipY.classList.toggle('on', !!selY.value);
+  }
+  chipM.setAttribute('aria-expanded', 'false'); chipY.setAttribute('aria-expanded', 'false');
+  function popOpen() { return !!(pop && pop.classList.contains('show')); }
+  chipM.addEventListener('click', function () { if (popOpen()) closePop(); else openPop(chipM); });
+  chipY.addEventListener('click', function () { if (popOpen()) closePop(); else openPop(chipY); });
+  if (popBg) popBg.addEventListener('click', function () { closePop(); });
+  if (popYr) popYr.addEventListener('click', function () { popMode = popMode === 'm' ? 'y' : 'm'; renderPop(); focusPop(); });
+  function stepY(d) {
+    var n = viewY + d * (popMode === 'm' ? 1 : 12);
+    viewY = Math.max(Y_MIN, Math.min(Y_MAX, n)); renderPop();
+  }
+  if ($('popPrev')) $('popPrev').addEventListener('click', function () { stepY(-1); });
+  if ($('popNext')) $('popNext').addEventListener('click', function () { stepY(1); });
+  if ($('popNow')) $('popNow').addEventListener('click', function () { pickMonth(NOW.y, NOW.m); });
+  setT('popNowL', C.monthName(NOW.m) + ' ' + C.yearStr(NOW.y));
+  window.addEventListener('resize', placePop);
+  document.addEventListener('keydown', function (e) {
+    if (!popOpen()) return;
+    if (e.key === 'Escape') { e.preventDefault(); closePop(); return; }
+    var g = popMode === 'm' ? popM : popY;
+    var cells = Array.prototype.slice.call(g.querySelectorAll('.pc'));
+    var i = cells.indexOf(document.activeElement);
+    if (e.key === 'Tab') {
+      /* فوکوس داخل پنجره بماند */
+      var all = Array.prototype.slice.call(pop.querySelectorAll('button:not([disabled])'));
+      var k = all.indexOf(document.activeElement);
+      e.preventDefault();
+      var nx = e.shiftKey ? (k <= 0 ? all.length - 1 : k - 1) : (k >= all.length - 1 ? 0 : k + 1);
+      try { all[nx].focus(); } catch (x) {}
+      return;
+    }
+    if (i < 0) return;
+    /* راست‌به‌چپ: فلش چپ = خانه بعد */
+    var mv = { ArrowLeft: 1, ArrowRight: -1, ArrowDown: 3, ArrowUp: -3 }[e.key];
+    if (mv) { e.preventDefault(); var t = cells[Math.max(0, Math.min(cells.length - 1, i + mv))]; try { t.focus(); } catch (x) {} }
   });
 
-  mk(gM,selM);mk(gY,selY);
-  load();update();
+  /* ---------- پیام ---------- */
+  var toast = $('toast'), tt = 0;
+  function showToast(msg, err) {
+    if (!toast) return;
+    setT('toastMsg', msg);
+    toast.classList.toggle('ok', !err);
+    toast.classList.add('show'); clearTimeout(tt);
+    tt = setTimeout(function () { toast.classList.remove('show'); }, 3600);
+  }
+  function showErr() {
+    if (!toast) return;
+    setT('toastMsg', 'لطفا ماه و سال مورد نظر را انتخاب کنید');
+    toast.classList.remove('ok');
+    toast.classList.add('show'); clearTimeout(tt);
+    tt = setTimeout(function () { toast.classList.remove('show'); }, 3200);
+    [chipM, chipY].forEach(function (c) { c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); });
+  }
+
+  /* ---------- حریم خصوصی ---------- */
+  function applyPrivacy() {
+    document.body.classList.toggle('pv', !!D.ui.blur);
+    var b = $('btnEye');
+    if (b) { b.classList.toggle('on', !!D.ui.blur); b.setAttribute('aria-pressed', D.ui.blur ? 'true' : 'false'); }
+  }
+  var eye = $('btnEye');
+  if (eye) eye.addEventListener('click', function () {
+    D.ui.blur = !D.ui.blur; applyPrivacy(); queueSave();
+    showToast(D.ui.blur ? 'مبالغ مخفی شد؛ برای نمایش دوباره بزن.' : 'مبالغ نمایش داده می‌شود.', 0);
+  });
+
+  /* ---------- تب‌ها ---------- */
+  var activeTab = 'main';
+  function showTab(name) {
+    activeTab = name;
+    document.querySelectorAll('.tab').forEach(function (t) {
+      var on = t.dataset.tab === name;
+      t.classList.toggle('on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('.pane').forEach(function (p) { p.classList.toggle('on', p.id === 'pane-' + name); });
+    if (name === 'trend') renderTrend();
+    if (name === 'more') renderPin();
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('.tab').forEach(function (t) {
+    t.addEventListener('click', function () { showTab(t.dataset.tab); });
+  });
+
+  /* ---------- روند ---------- */
+  function renderTrend() {
+    var keys = C.sortKeys(Object.keys(D.periods));
+    var items = keys.map(function (k) { return Object.assign({ k: k }, D.periods[k]); });
+    var tr = C.trend(items).slice(-12);
+    var box = $('trendList'), sp = $('spark');
+    if (!box) return;
+    if (!tr.length) {
+      box.innerHTML = '<div class="empty">هنوز ماهی ذخیره نشده است. مقادیر این ماه را وارد کن تا روند ساخته شود.</div>';
+      if (sp) sp.innerHTML = '';
+      return;
+    }
+    /* نمودار خطی */
+    if (sp) {
+      var W = 320, H = 86, pad = 8;
+      var vals = tr.map(function (x) { return x.usable; });
+      var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+      if (max === min) { max = min + 1; }
+      var n = tr.length;
+      var X = function (i) { return pad + (n === 1 ? (W - 2 * pad) / 2 : i * (W - 2 * pad) / (n - 1)); };
+      var Y = function (v) { return H - pad - ((v - min) / (max - min)) * (H - 2 * pad); };
+      var pts = tr.map(function (x, i) { return X(i).toFixed(1) + ',' + Y(x.usable).toFixed(1); });
+      var area = 'M' + X(0).toFixed(1) + ',' + (H - pad) + ' L' + pts.join(' L') + ' L' + X(n - 1).toFixed(1) + ',' + (H - pad) + ' Z';
+      var zeroY = (min <= 0 && max >= 0) ? Y(0) : null;
+      var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="روند مبلغ قابل استفاده">';
+      svg += '<path class="area" d="' + area + '"/>';
+      if (zeroY !== null) svg += '<line x1="0" y1="' + zeroY.toFixed(1) + '" x2="' + W + '" y2="' + zeroY.toFixed(1) + '" stroke="var(--field-b)" stroke-dasharray="4 4"/>';
+      svg += '<polyline class="pl" points="' + pts.join(' ') + '"/>';
+      tr.forEach(function (x, i) {
+        svg += '<circle class="dt" cx="' + X(i).toFixed(1) + '" cy="' + Y(x.usable).toFixed(1) + '" r="3"/>';
+      });
+      svg += '</svg>';
+      sp.innerHTML = svg;
+    }
+    box.innerHTML = '';
+    tr.slice().reverse().forEach(function (x) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'trow';
+      var m = document.createElement('div'); m.className = 'm';
+      m.textContent = x.name + ' ' + C.yearStr(x.y);
+      var sm = document.createElement('small');
+      sm.textContent = 'درآمد ' + C.fmt(x.income) + ' · هزینه ' + C.fmt(x.expense);
+      m.appendChild(sm);
+      var v = document.createElement('div'); v.className = 'v' + (x.usable < 0 ? ' neg' : '');
+      v.textContent = C.fmt(x.usable);
+      var d = document.createElement('span'); d.className = 'dlt';
+      if (x.delta === null) { d.textContent = '—'; }
+      else { d.textContent = (x.delta > 0 ? '▲ ' : x.delta < 0 ? '▼ ' : '') + fa.format(Math.abs(x.delta)) + '٪'; d.classList.add(x.delta > 0 ? 'up' : x.delta < 0 ? 'dn' : ''); }
+      b.appendChild(m); b.appendChild(v); b.appendChild(d);
+      b.addEventListener('click', function () {
+        ensureYear(x.y); selY.value = String(x.y); selM.value = String(x.m);
+        selY.dispatchEvent(new Event('change'));
+        showTab('main');
+      });
+      box.appendChild(b);
+    });
+  }
+
+  /* ---------- پشتیبان‌گیری ---------- */
+  function payload() {
+    return { app: 'fin-assistant-pwa', v: 3, exportedAt: new Date().toISOString(), periods: D.periods, assets: D.assets, ui: D.ui };
+  }
+  function download(text, name, type) {
+    try {
+      var b = new Blob([text], { type: type || 'application/json;charset=utf-8' });
+      var u = URL.createObjectURL(b);
+      var a = document.createElement('a'); a.href = u; a.download = name;
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(u); a.remove(); }, 800);
+    } catch (e) { showToast('ساخت فایل ممکن نشد.', 1); }
+  }
+  function stamp() { var n = C.nowJalali(); return n.y + '-' + (n.m < 10 ? '0' + n.m : n.m) + '-' + (n.d < 10 ? '0' + n.d : n.d); }
+
+  function b64(u8) { var s = '', i; for (i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]); return btoa(s); }
+  function unb64(s) { var t = atob(s), u = new Uint8Array(t.length), i; for (i = 0; i < t.length; i++) u[i] = t.charCodeAt(i); return u; }
+  function hasCrypto() { return !!(window.crypto && window.crypto.subtle); }
+
+  function derive(pin, salt, it) {
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey('raw', enc.encode(String(pin)), 'PBKDF2', false, ['deriveBits'])
+      .then(function (k) { return crypto.subtle.deriveBits({ name: 'PBKDF2', salt: salt, iterations: it, hash: 'SHA-256' }, k, 256); })
+      .then(function (bits) { return b64(new Uint8Array(bits)); });
+  }
+  function encExport(pass) {
+    var salt = crypto.getRandomValues(new Uint8Array(16));
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveKey'])
+      .then(function (k) {
+        return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: salt, iterations: 150000, hash: 'SHA-256' }, k, { name: 'AES-GCM', length: 256 }, false, ['encrypt']);
+      })
+      .then(function (key) { return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, enc.encode(JSON.stringify(payload()))); })
+      .then(function (ct) {
+        return { app: 'fin-assistant-pwa', enc: true, v: 1, kdf: 'PBKDF2-SHA256', it: 150000, salt: b64(salt), iv: b64(iv), ct: b64(new Uint8Array(ct)) };
+      });
+  }
+  function encImport(obj, pass) {
+    var enc = new TextDecoder();
+    return crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey'])
+      .then(function (k) {
+        return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: unb64(obj.salt), iterations: Number(obj.it) || 150000, hash: 'SHA-256' }, k, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      })
+      .then(function (key) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(obj.iv) }, key, unb64(obj.ct)); })
+      .then(function (buf) { return JSON.parse(enc.decode(buf)); });
+  }
+
+  function importText(text, pass) {
+    var obj;
+    try { obj = JSON.parse(text); } catch (e) { showToast('فایل معتبر نیست.', 1); return; }
+    var go = function (data) {
+      if (!data || !data.periods) { showToast('این فایل پشتیبان این برنامه نیست.', 1); return; }
+      D = C.mergeData(D, data);
+      writeNow(); switchPeriod(); renderTrend(); applyPrivacy();
+      showToast('پشتیبان بازیابی شد؛ ' + fa.format(Object.keys(D.periods).length) + ' ماه در حافظه است.', 0);
+    };
+    if (obj && obj.enc) {
+      if (!hasCrypto()) { showToast('مرورگر از رمزگشایی پشتیبانی نمی‌کند.', 1); return; }
+      if (!pass) { showToast('رمز فایل را در کادر رمز وارد کن و دوباره بزن.', 1); return; }
+      encImport(obj, pass).then(go).catch(function () { showToast('رمز درست نیست یا فایل آسیب دیده است.', 1); });
+    } else go(obj);
+  }
+  function readFile(file, pass) {
+    var r = new FileReader();
+    r.onload = function () { importText(String(r.result || ''), pass); };
+    r.onerror = function () { showToast('خواندن فایل ممکن نشد.', 1); };
+    r.readAsText(file);
+  }
+
+  var fileIn = $('fileIn'), importPass = '';
+  var bExp = $('btnExport'), bImp = $('btnImport'), bEncE = $('btnEncExport'), bEncI = $('btnEncImport');
+  if (bExp) bExp.addEventListener('click', function () {
+    download(JSON.stringify(payload(), null, 1), 'backup-' + stamp() + '.json');
+    showToast('فایل پشتیبان ساخته شد.', 0);
+  });
+  if (bImp) bImp.addEventListener('click', function () { importPass = ''; fileIn.click(); });
+  if (bEncE) bEncE.addEventListener('click', function () {
+    var p = ($('encPass') || {}).value || '';
+    if (!hasCrypto()) { showToast('مرورگر از رمزنگاری پشتیبانی نمی‌کند.', 1); return; }
+    if (p.length < 4) { showToast('رمز حداقل ۴ نویسه باشد.', 1); return; }
+    encExport(p).then(function (obj) {
+      download(JSON.stringify(obj), 'backup-locked-' + stamp() + '.json');
+      showToast('پشتیبان رمزدار ساخته شد؛ رمز را جای امن نگه دار.', 0);
+    }).catch(function () { showToast('ساخت پشتیبان رمزدار ممکن نشد.', 1); });
+  });
+  if (bEncI) bEncI.addEventListener('click', function () {
+    var p = ($('encPass') || {}).value || '';
+    if (!p) { showToast('اول رمز فایل را در کادر رمز بنویس.', 1); return; }
+    importPass = p; fileIn.click();
+  });
+  if (fileIn) fileIn.addEventListener('change', function () {
+    var f = fileIn.files && fileIn.files[0];
+    if (f) readFile(f, importPass);
+    fileIn.value = '';
+  });
+  var btnWipe = $('btnWipe');
+  if (btnWipe) btnWipe.addEventListener('click', function () {
+    if (confirm('همه ماه‌ها و تنظیمات پاک شود؟ این کار برگشت‌پذیر نیست.')) {
+      D = C.emptyData(); curKey = null; S = blank();
+      try { localStorage.removeItem(KEY3); } catch (e) {}
+      if (IDB) { try { IDB.transaction('kv', 'readwrite').objectStore('kv').delete('data'); } catch (e) {} }
+      renderAll(); renderTrend(); renderPin(); applyPrivacy(); update();
+      showToast('همه داده‌ها پاک شد.', 0);
+    }
+  });
+
+  /* ---------- قفل ---------- */
+  var lockOv = $('lockOv'), lockIn = $('lockIn'), lockBtn = $('lockBtn');
+  function lockScreen() {
+    if (!D.sec || !lockOv) return;
+    lockOv.hidden = false;
+    if (lockIn) { lockIn.value = ''; setTimeout(function () { try { lockIn.focus(); } catch (e) {} }, 120); }
+    setT('lockMsg', '');
+  }
+  function unlock() {
+    if (!lockOv || !lockIn) return;
+    var pin = C.toEn(lockIn.value).replace(/\D/g, '').slice(0, 4);
+    if (!D.sec || pin.length !== 4) { setT('lockMsg', 'رمز ۴ رقمی را وارد کن'); return; }
+    if (!hasCrypto()) { setT('lockMsg', 'قفل در این مرورگر پشتیبانی نمی‌شود'); return; }
+    derive(pin, unb64(D.sec.s), D.sec.it).then(function (h) {
+      if (h === D.sec.h) { lockOv.hidden = true; resetIdle(); if (wnPending) showWhatsNew(); }
+      else { setT('lockMsg', 'رمز اشتباه است'); lockIn.value = ''; }
+    }).catch(function () { setT('lockMsg', 'خطا در بررسی رمز'); });
+  }
+  if (lockBtn) lockBtn.addEventListener('click', unlock);
+  if (lockIn) lockIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') unlock(); });
+  if (lockIn) lockIn.addEventListener('input', function () {
+    this.value = C.toEn(this.value).replace(/\D/g, '').slice(0, 4);
+  });
+
+  var idleT = 0, hiddenAt = 0;
+  function resetIdle() {
+    clearTimeout(idleT);
+    if (!D.sec) return;
+    idleT = setTimeout(function () { if (!document.hidden) lockScreen(); }, 5 * 60 * 1000);
+  }
+  ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
+    document.addEventListener(ev, function () { if (lockOv && lockOv.hidden) resetIdle(); }, { passive: true });
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { hiddenAt = Date.now(); flush(); }
+    else {
+      if (hiddenAt && D.sec && Date.now() - hiddenAt > 5 * 60 * 1000) lockScreen();
+      hiddenAt = 0;
+    }
+  });
+  window.addEventListener('pagehide', flush);
+  window.addEventListener('beforeunload', flush);
+
+  /* ---------- تنظیمات قفل ---------- */
+  var pinMode = 'view';
+  function renderPin() {
+    var box = $('pinBox');
+    if (!box) return;
+    box.innerHTML = '';
+    if (!hasCrypto()) { box.innerHTML = '<div class="hint">برای قفل، مرورگر باید صفحه را روی https یا localhost باز کند.</div>'; return; }
+    if (!D.sec) {
+      var i = document.createElement('input');
+      i.type = 'password'; i.inputMode = 'numeric'; i.maxLength = 4; i.id = 'pinSet';
+      i.placeholder = 'رمز ۴ رقمی'; i.autocomplete = 'new-password';
+      i.addEventListener('input', function () { this.value = C.toEn(this.value).replace(/\D/g, '').slice(0, 4); });
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'btn pri full'; b.textContent = 'فعال‌سازی قفل';
+      b.addEventListener('click', function () {
+        var v = C.toEn(i.value).replace(/\D/g, '');
+        if (v.length !== 4) { showToast('رمز باید ۴ رقم باشد.', 1); return; }
+        var salt = crypto.getRandomValues(new Uint8Array(16));
+        derive(v, salt, 100000).then(function (h) {
+          D.sec = { h: h, s: b64(salt), it: 100000 };
+          writeNow(); renderPin(); resetIdle();
+          showToast('قفل فعال شد؛ دفعه بعد رمز پرسیده می‌شود.', 0);
+        });
+      });
+      box.appendChild(i); box.appendChild(b);
+      return;
+    }
+    var row = document.createElement('div'); row.className = 'set';
+    if (pinMode === 'view') {
+      var l1 = document.createElement('button'); l1.className = 'btn'; l1.textContent = 'قفل کردن الآن';
+      l1.addEventListener('click', lockScreen);
+      var l2 = document.createElement('button'); l2.className = 'btn'; l2.textContent = 'تغییر رمز';
+      l2.addEventListener('click', function () { pinMode = 'change'; renderPin(); });
+      var l3 = document.createElement('button'); l3.className = 'btn'; l3.textContent = 'حذف قفل';
+      l3.addEventListener('click', function () { pinMode = 'del'; renderPin(); });
+      row.appendChild(l1); row.appendChild(l2); row.appendChild(l3);
+      box.appendChild(row);
+      var n = document.createElement('div'); n.className = 'hint';
+      n.textContent = 'قفل بعد از ۵ دقیقه بی‌کاری صفحه را می‌بندد. داده‌ها روی دستگاه رمزنگاری نمی‌شوند؛ قفل فقط جلوی دید را می‌گیرد.';
+      box.appendChild(n);
+      return;
+    }
+    var cur = document.createElement('input');
+    cur.type = 'password'; cur.inputMode = 'numeric'; cur.maxLength = 4; cur.placeholder = 'رمز فعلی';
+    cur.addEventListener('input', function () { this.value = C.toEn(this.value).replace(/\D/g, '').slice(0, 4); });
+    var nw = null;
+    if (pinMode === 'change') {
+      nw = document.createElement('input');
+      nw.type = 'password'; nw.inputMode = 'numeric'; nw.maxLength = 4; nw.placeholder = 'رمز تازه';
+      nw.addEventListener('input', function () { this.value = C.toEn(this.value).replace(/\D/g, '').slice(0, 4); });
+    }
+    var ok = document.createElement('button'); ok.className = 'btn pri'; ok.textContent = pinMode === 'change' ? 'ذخیره رمز تازه' : 'حذف قفل';
+    var cancel = document.createElement('button'); cancel.className = 'btn'; cancel.textContent = 'انصراف';
+    cancel.addEventListener('click', function () { pinMode = 'view'; renderPin(); });
+    ok.addEventListener('click', function () {
+      var v = C.toEn(cur.value).replace(/\D/g, '');
+      if (v.length !== 4) { showToast('رمز فعلی را وارد کن.', 1); return; }
+      derive(v, unb64(D.sec.s), D.sec.it).then(function (h) {
+        if (h !== D.sec.h) { showToast('رمز فعلی درست نیست.', 1); return; }
+        if (pinMode === 'del') {
+          D.sec = null; writeNow(); pinMode = 'view'; renderPin();
+          showToast('قفل برداشته شد.', 0); return;
+        }
+        var nv = C.toEn(nw.value).replace(/\D/g, '');
+        if (nv.length !== 4) { showToast('رمز تازه باید ۴ رقم باشد.', 1); return; }
+        var salt = crypto.getRandomValues(new Uint8Array(16));
+        derive(nv, salt, 100000).then(function (nh) {
+          D.sec = { h: nh, s: b64(salt), it: 100000 };
+          writeNow(); pinMode = 'view'; renderPin();
+          showToast('رمز تغییر کرد.', 0);
+        });
+      });
+    });
+    row.appendChild(cur); if (nw) row.appendChild(nw);
+    row.appendChild(ok); row.appendChild(cancel);
+    box.appendChild(row);
+  }
+
+  /* ---------- دکمه‌های افزودن ---------- */
+  document.querySelectorAll('[data-add]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var id = b.dataset.add;
+      if (!S[id]) S[id] = [];
+      S[id].push({ n: '', a: 0 });
+      renderSection(id); touch();
+      var box = $(SEC[id].el);
+      if (box && box.lastChild) {
+        var inp = box.lastChild.querySelector('input');
+        if (inp) try { inp.focus(); } catch (e) {}
+      }
+    });
+  });
+
+  var chEl = $('charity');
+  if (chEl) bindAmount(chEl, function (v) { S.ch = v; touch(); });
+
+  var resetBtn = $('reset');
+  if (resetBtn) resetBtn.addEventListener('click', function () {
+    if (curKey === null) { showErr(); return; }
+    if (confirm('مقادیر همین ماه پاک شود؟ (ماه‌های دیگر پاک نمی‌شوند)')) {
+      S = blank(); renderAll(); touch();
+      showToast('مقادیر این ماه پاک شد.', 0);
+    }
+  });
+
+
+  /* ---------- پیغام تغییرات نسخه جدید (فقط یک‌بار) ---------- */
+  var WN_KEY = 'fin-assistant-whatsnew', WN_VER = '3';
+  var wnBg = $('wnBg'), wnClose = $('wnClose'), wnPending = 0, wnPrevFocus = null;
+  function wnSeen() { try { return localStorage.getItem(WN_KEY) === WN_VER; } catch (e) { return true; } }
+  function showWhatsNew() {
+    if (!wnBg || wnSeen()) return;
+    if (lockOv && !lockOv.hidden) { wnPending = 1; return; }   /* بعد از باز شدن قفل */
+    wnPending = 0;
+    try { localStorage.setItem(WN_KEY, WN_VER); } catch (e) {}  /* همین که نمایش داده شد، دیگر تکرار نشود */
+    wnPrevFocus = document.activeElement;
+    wnBg.hidden = false; void wnBg.offsetWidth; wnBg.classList.add('show');
+    setTimeout(function () { try { wnClose.focus(); } catch (e) {} }, 60);
+  }
+  function closeWhatsNew() {
+    if (!wnBg || wnBg.hidden) return;
+    wnBg.classList.remove('show');
+    setTimeout(function () { wnBg.hidden = true; }, 230);
+    try { if (wnPrevFocus && wnPrevFocus.focus) wnPrevFocus.focus(); } catch (e) {}
+  }
+  if (wnClose) wnClose.addEventListener('click', closeWhatsNew);
+  if (wnBg) wnBg.addEventListener('click', function (e) { if (e.target === wnBg) closeWhatsNew(); });
+  document.addEventListener('keydown', function (e) {
+    if (!wnBg || wnBg.hidden) return;
+    if (e.key === 'Escape') closeWhatsNew();
+    else if (e.key === 'Tab') { e.preventDefault(); try { wnClose.focus(); } catch (x) {} }
+  });
+
+  /* ---------- راه‌اندازی ---------- */
+  function parse(t) { try { var d = JSON.parse(t || 'null'); return (d && d.periods) ? d : null; } catch (e) { return null; } }
+  function boot() {
+    var d = null;
+    try { d = parse(localStorage.getItem(KEY3)); } catch (e) {}
+    if (!d) {
+      var old2 = null, old1 = null;
+      try { old2 = parse(localStorage.getItem(KEY2)); } catch (e) {}
+      try { old1 = JSON.parse(localStorage.getItem(KEY1) || 'null'); } catch (e) {}
+      if (old2) d = old2;
+      else if (old1 && old1.selYear && old1.selMonth) {
+        if (old1.essential && !old1.es1a) old1.es1a = old1.essential;
+        d = { periods: {} }; d.periods[old1.selYear + '-' + old1.selMonth] = old1;
+      }
+      if (d) { var migrated = C.migrate(d); try { localStorage.setItem(KEY3, JSON.stringify(migrated)); } catch (e) {} d = migrated; }
+    }
+    D = C.migrate(d);
+    ready = 1;
+    applyPrivacy();
+    /* هر بار ورود: هیچ ماه و سالی از پیش انتخاب نیست؛ کاربر خودش انتخاب می‌کند */
+    selY.value = ''; selM.value = '';
+    switchPeriod();
+    renderTrend(); renderPin();
+    if (D.sec) lockScreen();
+    showWhatsNew();
+    persist(); recover();
+  }
+
+  selM.addEventListener('change', switchPeriod);
+  selY.addEventListener('change', switchPeriod);
+  boot();
 })();
+
 </script>
 <script>
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
