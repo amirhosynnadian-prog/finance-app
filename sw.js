@@ -1,9 +1,45 @@
-const CACHE='fin-assistant-v7';
-const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('fin-assistant-')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
-/* اول شبکه (تا نسخه جدید همیشه برسد)، در صورت آفلاین بودن از حافظه */
-self.addEventListener('fetch',e=>{
-  if(e.request.method!=='GET')return;
-  e.respondWith(fetch(e.request).then(res=>{if(res.ok){const cp=res.clone();caches.open(CACHE).then(c=>c.put(e.request,cp))}return res}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||caches.match('./index.html'))));
+const CACHE = 'fin-assistant-v8';
+const FILES = ['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
+const scope = self.registration.scope;
+const known = new Set(FILES.map(path => new URL(path, scope).href));
+
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await cache.addAll([...known].map(url => new Request(url, {cache:'reload'})));
+    await self.skipWaiting();
+  })());
+});
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    for (const name of await caches.keys()) {
+      if (!name.startsWith('fin-assistant-') || name === CACHE) continue;
+      const cache = await caches.open(name);
+      for (const req of await cache.keys()) {
+        if (known.has(req.url.split('?')[0])) await cache.delete(req);
+      }
+      if (!(await cache.keys()).length) await caches.delete(name);
+    }
+    await self.clients.claim();
+  })());
+});
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  const url = request.url.split('?')[0];
+  if (request.method !== 'GET' || !known.has(url)) return;
+  event.respondWith((async () => {
+    let response;
+    try {
+      response = await fetch(request, {cache:'no-cache'});
+      if (response.ok) {
+        try {
+          const cache = await caches.open(CACHE);
+          await cache.put(url, response.clone());
+        } catch (_) { /* A full cache must not break online use. */ }
+        return response;
+      }
+    } catch (_) { /* offline */ }
+    const cached = await caches.match(url,{cacheName:CACHE});
+    return cached || response || Response.error();
+  })());
 });

@@ -436,10 +436,99 @@
   .top .r span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   body.pv .kpi b,body.pv .bkt .d,body.pv .adv li,body.pv .trow small,body.pv .top b{filter:blur(7px)}
   @media (max-width:440px){input.amt{font-size:17px;padding-left:44px;padding-right:8px}.amtwrap::after{left:8px;font-size:11px}}
+  /* نسخه ۴ · نمایش مقادیر و گزینه‌های تکمیلی */
+  [hidden], .pop-grid[hidden],.dock[hidden]{display:none!important}
+  :root{--muted:#526967;--c-es:#0284c7;--c-inst:#c97304;--c-oth:#607c79}
+  @media(prefers-color-scheme:dark){:root{--muted:#aac1bf;--brand2:#279c91;--c-inc:#26be91;--c-inst:#fbb451;--c-inv:#969afa;--c-es:#38bdf8;--c-oth:#9cb9b6}}
+  .layout>*,.inputs,.side,.card,.pane,.legend,.legend .v,.trow>*{min-width:0}
+  .card h2,.legend .li,.trow,.dock .in,.dayline{flex-wrap:wrap}
+  .legend .v,.summary b,.kpi b,.amt2,.trow .v,.sum b,.top b,.hb b,.dl-v,.dlt,.goals output{unicode-bidi:isolate;direction:ltr}
+  .dock .amt2,.kpi b,.usable b,.legend .v,.top b,.card h2 .sum{overflow-wrap:anywhere;white-space:normal}
+  .summary .usable b{font-size:clamp(23px,6.8vw,32px)}
+  .dock .amt2{font-size:clamp(16px,5vw,22px)}
+  .dock .in{gap:4px 10px}
+  .amt2 small,.usable b small,.dl-v small{margin:0 6px}
+  .inputs input,.inputs select{scroll-margin-block:95px}
+  #longHealth{white-space:pre-line}
+  input[aria-invalid=true]{border:2px solid var(--bad)}
+  .bkt .r{flex-wrap:wrap}
+  .bkt .r .tr{min-width:52px}
+  .bkt .r b,.legend .p{overflow-wrap:anywhere;max-width:100%}
+  .col small{display:block;direction:ltr}
+  .col .plot{pointer-events:none}
+  .dayline .dl-v,.dayline .dl-d{overflow-wrap:anywhere;max-width:100%}
+  #trDetail p{font-size:14px;line-height:1.9;overflow-wrap:anywhere}
+  .trow .v,.legend .v{direction:ltr;unicode-bidi:isolate}
+  .trow .dlt{flex-shrink:0}
+  .pv #hParts b,.pv .bkt b,.pv .plot{filter:blur(6px)}
+  .col.on .plot{opacity:1}.col:not(.on) .plot{opacity:.68}
+  .col:hover .plot{opacity:1}
+  .row button{align-self:center}
+  @media(min-width:1050px){.summary .fine{font-size:14px}}
+  @media(max-width:440px){input.name{flex-basis:34%}.card h2 .sum{font-size:13px}}
+  .dock .sub{font-size:11px}
+  .fold{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+  .card>.fold:only-child{padding:0;margin:0;border:0}
+  .fold summary{cursor:pointer;font-weight:700;line-height:1.9}
+  .fold[open] summary{margin-bottom:10px}
+  .fold h3,.tip h3,.title3{font-size:15px;margin:14px 0 6px}
+  .fold .hint,.hint{font-size:13px;line-height:1.85}
+  .opt-field{display:block;font-size:14px;margin-top:12px}
+  .opt-field>.amtwrap,.opt-field>input,.opt-field>select{display:block;width:100%;margin-top:5px}
+  .opt-field input,.goals input,.goals output{font-family:var(--fn)}
+  .goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;text-align:center;font-size:13px}
+  .goals input,.goals output,select{padding:9px 5px;text-align:center;margin-top:6px;border-radius:12px;font:inherit;font-size:16px;background:var(--field);color:var(--text);border:1px solid var(--field-b)}
+  .goals output{display:block;color:var(--c-inc);font-weight:bold}
+  .opt-field select{text-align:right}
+  .fold .row{margin-top:6px}
+  .fine{font-size:13px;line-height:1.8}
+  .hint+.hs{margin-top:12px}
+  .tip,.adv li,.bkt .d,.chart-note,.warn,.note{overflow-wrap:anywhere}
+  .tip,.adv li,.bkt .d{font-size:14px;line-height:1.85}
+  .bkt .d{margin:5px 0 14px;padding:8px 11px;background:var(--field);border-radius:11px;font-size:13px}
+  #hParts .r span{flex-basis:100px}
+  #hParts .r b{min-width:43px}
+  .bar i{min-width:0}
+  .trow .m{flex:1 1 98px}
+  .trow .v{white-space:normal;overflow-wrap:anywhere}
+  .rangeRow{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+  .rangeRow select,.seg button{margin:0;font-size:13px}
+  .rangeRow label{font-size:13px}
+  .seg{margin:0;gap:5px}
+  #trRangeHint{margin:8px 2px 14px}
+  #trMetric{margin-bottom:12px}
+  .chart{display:flex;overflow-x:auto;gap:3px;direction:rtl;padding:4px 0}
+  .chart .col{flex:1 0 52px;min-width:52px;padding:5px 3px;border:1px solid transparent;color:var(--muted);font:12px var(--fn);background:var(--field);line-height:1.6}
+  .chart .col.on,.chart .col:hover{border-color:var(--brand2);color:var(--text)}
+  .plot{height:125px;max-width:90px;margin-inline:auto;position:relative;display:block;margin:4px auto}
+  .plot i{display:block;position:absolute;border-radius:4px;width:50%;right:25%}
+  .plot .line{left:-4px;right:-4px;width:auto;height:0;border-bottom:1px dashed var(--muted);border-radius:0}
+  .plot .zero{border-bottom:1px solid var(--field-b)}
+  #trDetail .readout{font-size:15px;margin:6px 0 9px;overflow-wrap:anywhere}
+  .kpi{grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr))}
+  .kpi>div{font-size:13px;padding:10px}
+  .kpi b{font-size:clamp(14px,4vw,16px);text-align:right}
+  .chart-note,#trCompare p{font-size:13px;margin:6px 0 10px;color:var(--muted)}
+  .top .r span{flex:1;min-width:40px}
+  body.pv .private,body.pv #trDetail .readout,body.pv #trDetail p,body.pv .dlt,body.pv .amt2,body.pv .sub,body.pv .top span,body.pv .name,body.pv #cover,body.pv #hDelta,body.pv .legend .p{filter:blur(8px);user-select:none}
+  body.pv .name:focus,body.pv #cover:focus{filter:none}
+  .pv .top span{pointer-events:none}
+  #storageNotice{background:var(--card);border:1px solid var(--c-inst);padding:12px;margin:10px 0;border-radius:12px;font-size:14px}
+  #storageNotice button{margin-top:5px}
+  .pop{max-height:calc(100dvh - 20px);overflow:auto}
+  .pop::before{display:none}
+  .pop-foot{flex-wrap:wrap}
+  .wrap{padding-bottom:calc(148px + env(safe-area-inset-bottom))}
+  @media(min-width:720px){.wrap{padding-bottom:55px}.side{position:static}.card.summary{padding:17px}.kpi{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}}
+  @media(max-width:900px){.card h2{font-size:17px}.card h2 .sum{font-size:13px}.card h2 .sum b{font-size:15px}.card{padding:14px}.card h2{gap:7px}}
+  @media(max-width:359px){.hero h1{font-size:21px}.row{gap:5px}.kpi{grid-template-columns:1fr 1fr}.kpi>div{padding:6px}.goals label{font-size:12px}.pop .pc{padding:6px 1px}.card{padding:12px}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+  button:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--c-es);outline-offset:3px}
+
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" id="appWrap" inert>
   <header class="hero">
     <div class="hero-top">
       <h1>دستیار مالی ماهانه</h1>
@@ -457,6 +546,7 @@
     </div>
   </header>
 
+  <div id="storageNotice" role="alert" hidden></div>
   <nav class="tabs" role="tablist" aria-label="بخش‌های برنامه">
     <button type="button" class="tab on" data-tab="main" role="tab" aria-selected="true">ماه</button>
     <button type="button" class="tab" data-tab="trend" role="tab" aria-selected="false">روند</button>
@@ -466,7 +556,7 @@
   <section class="pane on" id="pane-main">
     <div class="layout"><div class="inputs">
       <section class="card c-inc">
-        <h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h12v4"/><path d="M3 7v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-3"/><path d="M21 9h-4a2 2 0 0 0 0 4h4z"/></svg></span>درآمد ماه<span class="sum">جمع: <b id="sumInc">۰</b></span></h2>
+        <h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h12v4"/><path d="M3 7v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-3"/><path d="M21 9h-4a2 2 0 0 0 0 4h4z"/></svg></span>درآمد خالص ماه<span class="sum">جمع: <b id="sumInc">۰</b></span></h2>
         <div id="inc"></div>
         <div class="rowadd"><button type="button" class="ghost" data-add="inc">+ افزودن منبع درآمد</button></div>
       </section>
@@ -474,18 +564,20 @@
       <section class="card c-inst">
         <h2><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></svg></span>اقساط<span class="sum">جمع: <b id="sumInst">۰</b></span></h2>
         <div id="inst"></div>
-        <div class="rowadd"><button type="button" class="ghost" data-add="inst">+ افزودن قسط</button></div>
+        <div class="rowadd"><button type="button" class="ghost" data-add="inst">+ افزودن قسط</button></div><details class="fold" id="extraFold"><summary>تسویهٔ اضافهٔ بدهی</summary><p class="hint">فقط مبلغی که علاوه بر قسط الزامی برای کاهش اصل بدهی پرداخت کرده‌ای. این مبلغ را دوباره در اقساط وارد نکن.</p>
+<div id="extra"></div><button class="ghost" type="button" data-add="extra">+ افزودن تسویهٔ اضافه</button><label class="opt-field">از این مبلغ، سهم منابع قبلی<span class="amtwrap"><input id="earlyOld" class="amt" placeholder="اختیاری" inputmode="numeric" autocomplete="off"></span></label><p class="hint">بخش تأمین‌شده از خارج درآمد این ماه را بنویس.</p></details>
       </section>
 
       <section class="card c-inv">
         <h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>سرمایه‌گذاری<span class="sum">جمع: <b id="sumInv">۰</b></span></h2>
         <div id="inv"></div>
-        <div class="rowadd"><button type="button" class="ghost" data-add="inv">+ افزودن سرمایه‌گذاری</button></div>
+        <div class="rowadd"><button type="button" class="ghost" data-add="inv">+ افزودن سرمایه‌گذاری</button></div><details class="fold" id="portfolioFold"><summary>منبع پرداخت و عملکرد سرمایه‌گذاری</summary><label class="opt-field">از کل خرید، سهم منابع قبلی<span class="amtwrap"><input id="outside" class="amt" placeholder="اختیاری" inputmode="numeric" autocomplete="off"></span></label><p class="hint">مثلاً خرید با پول ماه‌های قبل یا فروش دارایی. مقدار خالی در محاسبه از درآمد همین ماه فرض می‌شود.</p><label class="opt-field">این سرمایه‌گذاری به‌سرعت نقد می‌شود؟<select id="liquid"><option value="">نامشخص</option><option value="yes">بله</option><option value="no">خیر</option></select></label><p class="hint">برای برآورد عملکرد، همهٔ خریدهای سبد را بالا و سه مقدار زیر را برای یک سبد و یک دوره وارد کن. اگر برداشت نداشتی صفر بگذار.</p><label class="opt-field">ارزش سبد در آغاز ماه<span class="amtwrap"><input id="start" class="amt" placeholder="اختیاری" inputmode="numeric" autocomplete="off"></span></label><label class="opt-field">ارزش فعلی یا پایان ماه<span class="amtwrap"><input id="end" class="amt" placeholder="اختیاری" inputmode="numeric" autocomplete="off"></span></label><label class="opt-field">برداشت از سبد و سود دریافتی<span class="amtwrap"><input id="withdraw" class="amt" placeholder="اختیاری" inputmode="numeric" autocomplete="off"></span></label><p class="hint">برداشت در محاسبهٔ بازده لحاظ می‌شود و خودکار به درآمد اضافه نمی‌شود.</p><div id="performance" class="tip private"></div></details>
       </section>
 
       <section class="card c-ch">
         <h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>خیریه</h2>
         <div class="row"><div class="amtwrap"><input class="amt" inputmode="numeric" id="charity" placeholder="مبلغ خیریه" aria-label="مبلغ خیریه"></div></div>
+        <label class="opt-field">نوع پرداخت<select id="voluntary"><option value="">تعهد ثابت · نیاز</option><option value="yes">داوطلبانه · خواسته</option></select></label>
       </section>
 
       <section class="card c-es">
@@ -499,7 +591,13 @@
         <div id="oth"></div>
         <div class="rowadd"><button type="button" class="ghost" data-add="oth">+ افزودن هزینه دیگر</button></div>
       </section>
-      </div><aside class="side">
+      <section class="card c-set"><details class="fold" id="contextFold"><summary>شرایط و اهداف ماه · اختیاری</summary><label class="opt-field">مخارج الزامیِ در پیش و ثبت‌نشده<span class="amtwrap"><input id="due" class="amt" placeholder="اختیاری" inputmode="numeric" autocomplete="off"></span></label><p class="hint">فقط برای برآورد نقدینگی و سهم روزانه. پس از ثبت هزینه، مبلغ باقیمانده را کم کن.</p><label class="opt-field">پوشش اضطراری به ماه<input id="cover" type="text" inputmode="decimal" placeholder="مثلاً ۱٫۵" autocomplete="off"></label>
+<p class="hint">منابع در دسترس چند ماه از ضروریات را پوشش می‌دهند؟ اگر نمی‌دانی خالی بگذار.</p><label class="opt-field">بدهی با هزینهٔ بالا داری؟<select id="costly"><option value="">نامشخص</option><option value="yes">بله</option><option value="no">خیر</option></select></label><h3>الگوی پیشنهادی این ماه</h3><div class="goals">
+<label>نیاز ٪<input id="needGoal" inputmode="numeric" maxlength="2" placeholder="۵۰"></label>
+<label>خواسته ٪<input id="wantGoal" inputmode="numeric" maxlength="2" placeholder="۳۰"></label>
+<label>آینده ٪<output id="futureGoal">۲۰</output></label></div>
+<p class="hint">این درصدها فقط معیار مقایسه‌اند. سهم آینده تا ۱۰۰٪ تکمیل می‌شود.</p>
+<button type="button" class="btn full" id="defaultGoal">بازگشت به ۵۰/۳۰/۲۰</button></details></section></div><aside class="side">
 
       <section class="card summary">
         <h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>خلاصه ماه</h2>
@@ -509,7 +607,7 @@
           <i id="bCh" style="background:var(--c-ch)"></i>
           <i id="bEs" style="background:var(--c-es)"></i>
           <i id="bOth" style="background:var(--c-oth)"></i>
-          <i id="bLeft" style="background:#34d399"></i>
+          <i id="bExtra" style="background:#bca2ff"></i><i id="bLeft" style="background:#34d399"></i>
         </div>
         <div class="legend">
           <div class="li"><span class="dot" style="background:var(--c-inst)"></span>اقساط<span class="v" id="lInst">۰</span><span class="p" id="pInst"></span></div>
@@ -517,12 +615,16 @@
           <div class="li"><span class="dot" style="background:var(--c-ch)"></span>خیریه<span class="v" id="lCh">۰</span><span class="p" id="pCh"></span></div>
           <div class="li"><span class="dot" style="background:var(--c-es)"></span>هزینه‌های ضروری<span class="v" id="lEs">۰</span><span class="p" id="pEs"></span></div>
           <div class="li"><span class="dot" style="background:var(--c-oth)"></span>سایر هزینه‌ها<span class="v" id="lOth">۰</span><span class="p" id="pOth"></span></div>
-          <div class="li total"><span class="dot" style="background:#fff"></span>جمع کل هزینه‌ها<span class="v" id="rExp">۰</span><span class="p" id="pExp"></span></div>
+          <div class="li" id="extraLine"><span class="dot" style="background:#bca2ff"></span>تسویهٔ اضافه<span class="v" id="lExtra"></span><span class="p" id="pExtra"></span></div>
+          <div class="li total"><span class="dot" style="background:#fff"></span>مخارج با اقساط<span class="v" id="spend"></span><span class="p" id="pSpend"></span></div>
+          <div class="li">مازاد پیش از تخصیص<span class="v" id="surplus"></span></div>
+          <div class="li">کل پرداخت‌ها<span class="v" id="rExp">۰</span><span class="p" id="pExp"></span></div>
           <div class="li"><span class="dot" style="background:#34d399;opacity:0"></span>درآمد کل<span class="v" id="rIncome">۰</span><span class="p"></span></div>
         </div>
-        <div class="usable" id="usableBox"><span>مبلغ قابل استفاده</span><b><i id="rUsable" style="font-style:normal">۰</i><small>تومان</small></b></div>
+        <div id="cashNote" class="fine private"></div>
+        <div class="usable" id="usableBox"><span>ماندهٔ آزاد از درآمد ماه</span><b><i id="rUsable" style="font-style:normal">۰</i><small>تومان</small></b></div>
         <div class="dayline" id="dayline">
-          <span class="dl-l">سهم هر روز</span>
+          <span class="dl-l">سهم پیشنهادی روزانه</span>
           <span class="dl-v"><i id="dDaily" style="font-style:normal">۰</i><small>تومان</small></span>
           <span class="dl-d" id="dDays">—</span>
         </div>
@@ -530,7 +632,7 @@
 
       <section class="card c-health">
         <h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.2-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.8-7 10-7 10z"/><path d="M8 12h2l1.5-3 1.5 5 1.5-2H16"/></svg></span>سلامت مالی</h2>
-        <div class="hs">
+        <p id="hStatus" class="hint"></p><div class="hs">
           <div class="ring">
             <svg viewBox="0 0 84 84" aria-hidden="true"><circle class="bgc" cx="42" cy="42" r="36"/><circle class="fgc" id="hRing" cx="42" cy="42" r="36"/></svg>
             <b id="hScore">۰</b>
@@ -541,12 +643,16 @@
             <div class="lbl" id="hDelta"></div>
           </div>
         </div>
-        <div class="hb" id="hParts"></div>
+        <div class="hb" id="hParts"></div><div id="longHealth" class="tip private"></div>
+        <details class="fold"><summary>امتیاز چگونه محاسبه می‌شود؟</summary>
+        <p class="hint">تراز مخارج ۲۰، تأمین آینده ۲۵، فشار قسط ۱۵، نقدینگی ۱۵ و مدیریت هزینه ۱۰ وزن دارند. امتیاز ماه از وزن‌های معلوم به ۱۰۰ تبدیل می‌شود. عدد کنار هر نوار، امتیاز از دست‌رفته است.</p>
+        <p class="hint">تراز با کسری پرداخت‌ها به‌تدریج افت می‌کند و در کمبود معادل ۳۰٪ درآمد به صفر می‌رسد. ۴۰٪ معیار آینده به ظرفیت و ۶۰٪ به تخصیص ثبت‌شده تعلق دارد. قسط الزامی جدا از هزینه‌های قابل مدیریت سنجیده می‌شود. مانده پس از مخارج در پیش ۷ و پوشش اضطراری تا سه ماه ۸ وزن دارد. در سنجش مانده، حاشیهٔ ۵٪ درآمد یا پوشش سه‌ماهه امتیاز کامل می‌گیرد. پوشش نامعلوم از امتیاز حذف می‌شود.</p>
+        <p class="hint">شاخص بلندمدت از میانگین ماه‌ها با وزن ۸۵ و ثبات درآمد و نرخ مازاد با وزن ۱۵ به دست می‌آید. این مدل راهنمای بودجه است و اعتبارسنجی بانکی یا سنجش کل ثروت نیست.</p></details>
         <ul class="adv" id="hTips"></ul>
       </section>
 
       <section class="card c-bkt">
-        <h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M14 3.2A9 9 0 0 1 20.8 10H14z"/></svg></span>سبد ۵۰/۳۰/۲۰</h2>
+        <h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M14 3.2A9 9 0 0 1 20.8 10H14z"/></svg></span><span id="basketTitle">سبد ۵۰/۳۰/۲۰</span></h2>
         <div class="bkt" id="bkRows"></div>
       </section>
 
@@ -556,18 +662,19 @@
   </section>
 
   <section class="pane" id="pane-trend">
-    <div class="seg" id="trRange"></div>
+    <div class="rangeRow"><div class="seg" id="trRange"></div><label>تا <select id="trEnd" aria-label="پایان بازه"></select></label></div>
+    <p id="trRangeHint" class="hint"></p>
     <section class="card c-trend">
       <h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M3 21h18"/></svg></span>روند ماه‌ها</h2>
       <div class="kpi" id="trKpi"></div>
       <div class="sep"></div><div style="height:10px"></div>
       <div class="seg" id="trMetric"></div>
       <div class="chart" id="trChart"></div>
-      <div id="trDetail"></div>
+      <div id="chartNote" class="chart-note private"></div><div id="trDetail"></div><div id="trCompare" class="private"></div>
     </section>
     <section class="card c-trend">
       <h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M3 21h18"/></svg></span>تحلیل روند</h2>
-      <ul class="adv" id="trTips"></ul>
+      <ul class="adv" id="trTips"></ul><div id="projection" class="tip private"></div>
     </section>
     <section class="card c-es">
       <h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M3 21h18"/></svg></span>بیشترین هزینه‌ها</h2>
@@ -575,9 +682,9 @@
     </section>
     <section class="card c-trend">
       <h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M3 21h18"/></svg></span>ماه‌ها</h2>
-      <div id="trendList"></div>
+      <div id="trendList"></div><div id="later"></div>
     </section>
-    <div class="note">روی ستون‌ها بزن تا جزئیات را ببینی (م = میلیون تومان). با زدن هر ردیف، همان ماه باز می‌شود.</div>
+    <div class="note">ستون را برای دیدن جزئیات و ردیف را برای ورود به ماه انتخاب کن. مبالغ به تومان‌اند. «م» میلیون و «مد» میلیارد است.</div>
   </section>
 
   <section class="pane" id="pane-more">
@@ -604,13 +711,13 @@
 
     <section class="card c-set">
       <h2><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></span>درباره و پاک‌سازی</h2>
-      <div class="hint">دستیار مالی ماهانه · نسخه ۳ · همه داده‌ها فقط روی همین دستگاه، در حافظه مرورگر و IndexedDB.</div>
+      <div class="hint">دستیار مالی ماهانه · نسخه ۴ · همه داده‌ها فقط روی همین دستگاه، در حافظه مرورگر و IndexedDB.</div>
       <button type="button" class="btn full" id="btnWipe">پاک کردن همه داده‌ها</button>
     </section>
   </section>
 </div>
 
-<div class="dock" id="dock">
+<div class="dock" id="dock" hidden>
   <div class="in">
     <div class="din">
       <span class="lbl">قابل استفاده</span>
@@ -674,16 +781,30 @@ var FinCore = (function () {
 
   function key(y, m) { return String(y) + '-' + String(m); }
   function parseKey(k) {
-    var s = String(k || '').split('-');
+    if(!/^\d{4}-\d{1,2}$/.test(toEn(k)))return null;
+    var s = toEn(k).split('-');
     if (s.length !== 2) return null;
     var y = Number(s[0]), m = Number(s[1]);
-    if (!y || !m || m < 1 || m > 12) return null;
+    if (y<1000 || y>9999 || !m || m < 1 || m > 12) return null;
     return { y: y, m: m };
   }
   function monthName(m) { return MONTHS[clamp(Number(m) || 1, 1, 12) - 1]; }
 
   /* سال کبیسه شمسی (دوره ۳۳ ساله) */
-  function isLeap(y) { return ((25 * y + 11) % 33) < 8; }
+  function isLeap(y) {
+    try {
+      const dt=new Intl.DateTimeFormat('en-US-u-ca-persian',{day:'numeric',month:'numeric',timeZone:'Asia/Tehran'});
+      if(dt.resolvedOptions().calendar==='persian'){
+        const d=new Date(Date.UTC(Number(y)+622,2,22,8));
+        for(let i=0;i<4;i++){
+          const a=Object.fromEntries(dt.formatToParts(d).map(x=>[x.type,x.value]));
+          if(+a.month===12) return +a.day===30;
+          d.setUTCDate(d.getUTCDate()-1);
+        }
+      }
+    } catch(e){}
+    return ((25*y+11)%33)<8;
+  }
   function daysInMonth(y, m) {
     m = Number(m) || 1;
     if (m <= 6) return 31;
@@ -704,7 +825,9 @@ var FinCore = (function () {
   function g2j(gy, gm, gd) {
     var g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
     var jy = (gy <= 1600) ? 0 : 979, gy2 = (gy <= 1600) ? gy - 621 : gy - 1600;
-    var days = 365 * gy2 + Math.floor((gy2 + 3) / 4) - Math.floor((gy2 + 99) / 100) + Math.floor((gy2 + 399) / 400) - 80 + gd + g_d_m[gm - 1];
+    var leapBase=gy2+(gm>2?1:0);
+    var days = 365*gy2 + Math.floor((leapBase+3)/4) - Math.floor((leapBase+99)/100)
+      + Math.floor((leapBase+399)/400) - 80 + gd + g_d_m[gm-1];
     jy += 33 * Math.floor(days / 12053); days %= 12053;
     jy += 4 * Math.floor(days / 1461); days %= 1461;
     if (days > 365) { jy += Math.floor((days - 1) / 365); days = (days - 1) % 365; }
@@ -714,90 +837,18 @@ var FinCore = (function () {
   }
   function nowJalali() {
     try {
-      var parts = new Intl.DateTimeFormat('en-US-u-ca-persian', {
+      var parser = new Intl.DateTimeFormat('en-US-u-ca-persian', {
         year: 'numeric', month: 'numeric', day: 'numeric', timeZone: 'Asia/Tehran'
-      }).formatToParts(new Date());
+      });
+      if(parser.resolvedOptions().calendar!=='persian')throw Error();
+      var parts=parser.formatToParts(new Date());
       var o = {};
       for (var i = 0; i < parts.length; i++) o[parts[i].type] = parts[i].value;
       var y = Number(toEn(o.year)), m = Number(toEn(o.month)), d = Number(toEn(o.day));
       if (y && m && d) return { y: y, m: m, d: d };
     } catch (e) {}
-    var t = new Date();
-    return g2j(t.getFullYear(), t.getMonth() + 1, t.getDate());
-  }
-
-  function sumRows(rows) {
-    var t = 0;
-    if (!rows || !rows.length) return 0;
-    for (var i = 0; i < rows.length; i++) t += Math.max(0, Number(rows[i] && rows[i].a) || 0);
-    return t;
-  }
-  function cleanRows(rows) {
-    var out = [];
-    if (!rows || !rows.length) return out;
-    for (var i = 0; i < rows.length; i++) {
-      var r = rows[i];
-      if (!r) continue;
-      var n = String(r.n == null ? '' : r.n).trim().slice(0, 40);
-      var a = Math.max(0, Math.round(Number(r.a) || 0));
-      if (!n && !a) continue;
-      out.push({ n: n, a: a });
-      if (out.length >= 40) break;
-    }
-    return out;
-  }
-
-  /* ---------- محاسبه یک ماه ----------
-     نیاز = اقساط + ضروری + خیریه | خواسته = سایر هزینه‌ها
-     سرمایه‌گذاری جزو هیچ‌کدام نیست؛ همراه مانده خرج‌نشده در «آینده» می‌آید */
-  function compute(p) {
-    p = p || {};
-    var inc = sumRows(p.inc), inst = sumRows(p.inst), inv = sumRows(p.inv),
-        ess = sumRows(p.ess), oth = sumRows(p.oth), ch = Math.max(0, Number(p.ch) || 0);
-    var need = inst + ess + ch, want = oth, usable = inc - need - want - inv;
-    return { income: inc, inst: inst, inv: inv, ess: ess, oth: oth, ch: ch, need: need, want: want,
-      spend: need + want, expense: need + want + inv, usable: usable, future: Math.max(0, inc - need - want) };
-  }
-
-  /* ---------- امتیاز سلامت مالی ---------- */
-  function health(c) {
-    var I = c.income, res = { score: null, grade: '—', parts: [] };
-    if (!(I > 0) || !(c.expense > 0)) return res;
-    /* ok = امتیاز کامل، bad = امتیاز صفر */
-    function part(label, ratio, ok, bad, w) {
-      return { label: label, ratio: ratio, w: w, score: Math.round(clamp((bad - ratio) / (bad - ok), 0, 1) * 100) };
-    }
-    res.parts = [
-      part('پس‌انداز (حداقل ۲۰٪)', (I - c.spend) / I, 0.20, 0, 40),
-      part('نیازها (تا ۵۰٪)', c.need / I, 0.50, 0.80, 25),
-      part('اقساط (تا ۲۰٪)', c.inst / I, 0.20, 0.45, 20),
-      part('خواسته‌ها (تا ۳۰٪)', c.want / I, 0.30, 0.50, 15)
-    ];
-    var score = Math.round(res.parts.reduce(function (t, p) { return t + p.score * p.w; }, 0) / 100);
-    if (c.spend > I) score = Math.min(score, 35);        /* ماهِ کسری هرگز «خوب» نیست */
-    else if (c.usable < 0) score = Math.min(score, 79);  /* کمبود نقدینگی هرگز «عالی» نیست */
-    res.score = score;
-    res.grade = score < 40 ? 'ضعیف' : score < 60 ? 'متوسط' : score < 80 ? 'خوب' : 'عالی';
-    return res;
-  }
-  function advise(c, p) {
-    var I = c.income, out = [];
-    function m(x) { return fmt(x) + ' تومان'; }
-    function add(lv, t) { out.push({ lv: lv, t: t }); }
-    function big(keys) {
-      var b = null;
-      keys.forEach(function (k) { ((p && p[k]) || []).forEach(function (r) { if (r.a > 0 && (!b || r.a > b.a)) b = r; }); });
-      return b && b.n ? ' بزرگ‌ترین قلم: ' + b.n + ' (' + m(b.a) + ').' : '';
-    }
-    if (c.spend > I) add('bad', 'کسری بودجه: نیازها و خواسته‌ها ' + m(c.spend - I) + ' بیشتر از درآمد است.');
-    else if (c.usable < 0) add('bad', 'سرمایه‌گذاری ' + m(-c.usable) + ' بیشتر از پول باقی‌مانده است؛ مبلغش را کم کن یا از پس‌انداز قبلی تأمین کن.');
-    if (c.need > I * 0.5) add(c.need > I * 0.65 ? 'bad' : 'mid', 'نیازها ' + m(c.need - I * 0.5) + ' بالاتر از سقف ۵۰٪ است.' + big(['inst', 'ess']));
-    if (c.inst > I * 0.2) add(c.inst > I * 0.35 ? 'bad' : 'mid', 'اقساط ' + fmt(c.inst / I * 100) + '٪ درآمد است؛ ' + (c.inst > I * 0.35 ? 'وام تازه نگیر و برای تسویه زودتر برنامه بریز.' : 'جای قسط تازه کم است.'));
-    if (c.want > I * 0.3) add('mid', 'خواسته‌ها ' + m(c.want - I * 0.3) + ' بالاتر از سقف ۳۰٪ است.' + big(['oth']));
-    if (c.future < I * 0.2) add('mid', 'برای پس‌انداز ۲۰٪، ' + m(I * 0.2 - c.future) + ' دیگر لازم است.');
-    else if (c.inv < I * 0.2 && c.usable > 0) add('', m(Math.min(I * 0.2 - c.inv, c.usable)) + ' از مانده را همین حالا سرمایه‌گذاری کن تا پس‌انداز ۲۰٪ قطعی شود.');
-    if (!out.length) add('', 'بودجه متعادل است و هر سه سهم در محدوده هدف‌اند.');
-    return out;
+    var t=new Date(Date.now()+210*60000);
+    return g2j(t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate());
   }
 
   /* ---------- جای‌گذاری پاپ‌اور انتخاب ماه (داخل صفحه بماند) ---------- */
@@ -821,110 +872,264 @@ var FinCore = (function () {
     return { left: left + sx, top: top, width: w, up: up, ax: ax };
   }
 
-  /* ---------- ادغام و مهاجرت ---------- */
-  function emptyData() {
-    return { v: 3, rev: 0, ts: Date.now(), periods: {}, assets: { goldG: 0, goldP: 0, usd: 0, usdR: 0, dep: 0, debts: [] }, ui: { blur: false }, sec: null };
-  }
-  function migrate(d) {
-    if (!d || typeof d !== 'object') return emptyData();
-    var out = emptyData();
-    out.ts = Number(d.ts) || Date.now();
-    out.rev = Number(d.rev) || 0;
-    out.assets = { goldG: 0, goldP: 0, usd: 0, usdR: 0, dep: 0, debts: [] };
-    if (d.assets && typeof d.assets === 'object') {
-      ['goldG', 'goldP', 'usd', 'usdR', 'dep'].forEach(function (k) { out.assets[k] = Math.max(0, Number(d.assets[k]) || 0); });
-      (d.assets.debts || []).forEach(function (x) { if (x) out.assets.debts.push({ n: String(x.n || '').slice(0, 40), a: Math.max(0, Math.round(Number(x.a) || 0)) }); });
-    }
-    if (d.ui && typeof d.ui === 'object') out.ui.blur = !!d.ui.blur;
-    if (d.ui && d.ui.wn) out.ui.wn = String(d.ui.wn);
-    if (d.sec && typeof d.sec === 'object' && d.sec.h && d.sec.s) out.sec = { h: String(d.sec.h), s: String(d.sec.s), it: Number(d.sec.it) || 100000 };
-    var ps = d.periods || {};
-    Object.keys(ps).forEach(function (k) {
-      var p = ps[k];
-      if (!parseKey(k) || !p) return;
-      var np;
-      if (p.inc || p.inst || p.inv || p.ess || p.oth) {
-        np = {
-          ts: Number(p.ts) || 0,
-          inc: cleanRows(p.inc), inst: cleanRows(p.inst), inv: cleanRows(p.inv),
-          ess: cleanRows(p.ess), oth: cleanRows(p.oth),
-          ch: Math.max(0, Math.round(Number(p.ch) || 0))
-        };
-      } else {
-        np = periodFromV2(p);
-      }
-      np.ts = Number(p.ts) || np.ts || out.ts;
-      if (np.inc.length || np.inst.length || np.inv.length || np.ess.length || np.oth.length || np.ch) out.periods[k] = np;
-    });
-    return out;
-  }
   function periodFromV2(o) {
     var inc = [], inst = [], inv = [], ess = [], i;
-    inc.push({ n: '', a: num(o.salary) });
-    for (i = 1; i <= 5; i++) inst.push({ n: String(o['inst' + i + 'n'] || '').trim(), a: num(o['inst' + i + 'a']) });
-    for (i = 1; i <= 2; i++) inv.push({ n: String(o['inv' + i + 'n'] || '').trim(), a: num(o['inv' + i + 'a']) });
-    for (i = 1; i <= 3; i++) ess.push({ n: String(o['es' + i + 'n'] || '').trim(), a: num(o['es' + i + 'a']) });
+    inc.push({ n: '', a: money(o.salary) });
+    for (i = 1; i <= 5; i++) inst.push({ n: String(o['inst' + i + 'n'] || '').trim(), a: money(o['inst' + i + 'a']) });
+    for (i = 1; i <= 2; i++) inv.push({ n: String(o['inv' + i + 'n'] || '').trim(), a: money(o['inv' + i + 'a']) });
+    for (i = 1; i <= 3; i++) ess.push({ n: String(o['es' + i + 'n'] || '').trim(), a: money(o['es' + i + 'a'] ?? (i===1?o.essential:0)) });
     return {
       ts: Number(o.ts) || 0,
       inc: cleanRows(inc), inst: cleanRows(inst), inv: cleanRows(inv), ess: cleanRows(ess), oth: [],
-      ch: num(o.charity)
+      ch: money(o.charity)
     };
   }
-  function mergeData(base, incoming, preferIncoming) {
-    var a = migrate(base), b = migrate(incoming);
-    var out = emptyData();
-    out.ts = Math.max(a.ts, b.ts);
-    var keys = Object.keys(a.periods).concat(Object.keys(b.periods));
-    keys.forEach(function (k) {
-      var pa = a.periods[k], pb = b.periods[k];
-      if (pa && pb) out.periods[k] = (preferIncoming === undefined ? (Number(pb.ts) || 0) > (Number(pa.ts) || 0) : preferIncoming) ? pb : pa;
-      else out.periods[k] = pa || pb;
-    });
-    out.assets = (Number(b.ts) || 0) >= (Number(a.ts) || 0) ? b.assets : a.assets;
-    out.ui = a.ui;
-    out.sec = a.sec;
-    out.rev = a.rev;
+  const groups = ['inc','inst','inv','ess','oth','extra'];
+  const fields = ['outside','earlyOld','due','cover','start','end','withdraw'];
+  const MAX = Number.MAX_SAFE_INTEGER;
+  function money(x) {
+    if (x == null || x === '') return 0;
+    if (typeof x === 'string') {
+      x = toEn(x).replace(/[,٬\s]/g,'');
+      if (!/^\d+$/.test(x)) throw Error('مبلغ نامعتبر');
+      x = Number(x);
+    }
+    if (!Number.isSafeInteger(x) || x < 0 || x > MAX) throw Error('مبلغ خارج از محدوده');
+    return x;
+  }
+  function cleanRows(rows) {
+    if (rows == null) return [];
+    if (!Array.isArray(rows)) throw Error('ردیف نامعتبر');
+    return rows.map(function(r) {
+      if (!r || typeof r !== 'object' || (r.n != null && typeof r.n !== 'string')) throw Error('عنوان نامعتبر');
+      return {n:(r.n||'').trim(), a:money(r.a)};
+    }).filter(r => r.n || r.a);
+  }
+  function sumRows(rows) {
+    return (rows || []).reduce((t,r)=> t + money(r.a), 0);
+  }
+  function hasValues(p) {
+    return !!(p.ch || groups.some(g => p[g] && p[g].length) ||
+      fields.some(f => p[f]!=null) || p.voluntary || p.costly || p.liquid || p.targets);
+  }
+  function cleanPeriod(p) {
+    const o={};
+    groups.forEach(g=>o[g]=cleanRows(p[g]));
+    o.ch=money(p.ch);
+    for(const f of fields) {
+      if(p[f]==null || p[f]==='') continue;
+      if(f==='cover'){
+        if(!Number.isFinite(p[f]) || p[f]<0 || p[f]>999) throw Error('پوشش اضطراری نامعتبر');
+        o[f]=p[f];
+      } else o[f]=money(p[f]);
+    }
+    if(p.voluntary!=null && typeof p.voluntary!=='boolean')throw Error('نوع خیریه نامعتبر');
+    if (p.voluntary === true) o.voluntary=true;
+    for(const f of ['costly','liquid']) {
+      if(p[f] && !['yes','no'].includes(p[f])) throw Error('گزینهٔ نامعتبر');
+      if(p[f]) o[f]=p[f];
+    }
+    if(p.targets) {
+      const t=p.targets;
+      if(!Array.isArray(t)||t.length!==2||t.some(x=>!Number.isInteger(x)||x<1)||t[0]+t[1]>=100)
+        throw Error('اهداف نامعتبر');
+      o.targets=t.slice();
+    }
+    compute(o);
+    return o;
+  }
+  function sig(p) { return JSON.stringify(cleanPeriod(p)); }
+  function compute(p={}) {
+    const [income,inst,inv,ess,oth,extra]=groups.map(g=>sumRows(p[g]));
+    const ch=money(p.ch), fixed=p.voluntary?0:ch;
+    const need=inst+ess+fixed, want=oth+ch-fixed, spend=need+want;
+    const surplus=income-spend, future=Math.max(0,surplus);
+    const invalid=(p.outside||0)>inv || (p.earlyOld||0)>extra;
+    const outside=Math.min(inv,p.outside||0), earlyOld=Math.min(extra,p.earlyOld||0);
+    const ownInv=inv-outside, ownExtra=extra-earlyOld, plan=ownInv+ownExtra;
+    const allocated=Math.min(future,plan), usable=surplus-plan, available=usable-(p.due||0);
+    const deficit=Math.max(0,-surplus), shortage=Math.max(0,-usable);
+    const [n,w]=p.targets||[50,30], goal=100-n-w;
+    const target=Math.floor(income/100)*goal+Math.ceil((income%100)*goal/100);
+    const comparable=income>0 && spend>0 && !invalid;
+    const priced=['start','end','withdraw'].every(k=>p[k]!=null);
+    const gain=priced?p.end-p.start-inv+p.withdraw:null;
+    const expense=spend+extra+inv;
+    if(!Number.isSafeInteger(expense+income+(p.due||0)+(p.start||0)+(p.end||0)+(p.withdraw||0)))
+      throw Error('جمع مبالغ خارج از دقت محاسبه');
+    return {income,inst,inv,ess,oth,ch,extra,need,want,spend,expense,surplus,future,usable,
+      outside,earlyOld,ownInv,ownExtra,plan,allocated,available,deficit,shortage,invalid,comparable,
+      allocationGap:shortage-deficit, target,n,w,goal,goalGap:Math.max(0,target-surplus),
+      remainingTarget:Math.max(0,target-allocated),consumption:ess+oth+ch, fixed, gain,
+      netInv:p.withdraw==null?null:inv-p.withdraw,
+      returnRate:priced && p.start+inv>0?gain/(p.start+inv)*100:null,
+      invRate:income?ownInv/income*100:null,saveRate:comparable?surplus/income*100:null,
+      fundedRate:comparable?allocated/income*100:null, useRate:surplus>0 && !invalid?ownInv/surplus*100:null,
+      debtRate:income?inst/income*100:null, cover:p.cover, due:p.due, costly:p.costly, liquid:p.liquid};
+  }
+
+  function grade(s) {return s==null?'—':s<40?'ضعیف':s<60?'متوسط':s<80?'خوب':'عالی'}
+  function unit(x){return clamp(x,0,1)}
+  function health(c) {
+    const I=c.income, parts=[];
+    if(!c.comparable) return {score:null,grade:'—',parts};
+    const part=(label,w,value)=>parts.push({label,w,score:unit(value)*100});
+    part('تراز پرداخت‌ها',20,1-c.shortage/(I*.3));
+    part('تأمین آینده',25,.4*unit(c.future/c.target)+.6*unit(c.allocated/c.target));
+    part('فشار قسط',15,(.45-c.inst/I)/.25);
+    // Unknown emergency coverage is omitted. Do not equate missing data with zero.
+    // A free buffer of 5% or an existing three-month reserve covers the short-term cushion.
+    const cushion=Math.max(0,c.available)/(I*.05)+unit((c.cover||0)/3);
+    const short=unit(.5+.5*unit(cushion)-Math.max(0,-c.available)/(I*.2));
+    part('نقدینگی',c.cover==null?7:15,c.cover==null?short:(7*short+8*unit(c.cover/3))/15);
+    const over=Math.max(0,c.want/I-c.w/100)+Math.max(0,(c.need-c.inst)/I-c.n/100);
+    part('مدیریت هزینه',10,1-over/.25);
+    const weight=parts.reduce((s,p)=>s+p.w,0);
+    const raw=parts.reduce((s,p)=>s+p.score*p.w,0)/weight;
+    const score=Math.round(raw);
+    parts.forEach(p=>p.loss=(100-p.score)*p.w/weight);
+    return {score,raw,weight,grade:grade(score),parts};
+  }
+
+  const dec=new Intl.NumberFormat('fa-IR',{maximumFractionDigits:1});
+  const percent=x=>x==null?'—':dec.format(x)+'٪';
+  const toman=x=>fmt(x)+' تومان';
+  function advise(c,p={}) {
+    const out=[], I=c.income;
+    const add=(lv,t)=>out.push({lv,t});
+    if(c.invalid){add('bad','مبلغ تأمین‌شده از منابع قبلی نباید از کل همان پرداخت بیشتر باشد. جزئیات را اصلاح کن.');return out}
+    if(!I){add('mid','برای مقایسه، درآمد خالص ماه را وارد کن.');return out}
+    if(!c.spend){add('mid','برای ارزیابی، هزینه‌های زندگی یا تعهدات ماه را هم وارد کن.');return out}
+    if(c.deficit) add('bad','کسری مخارج '+toman(c.deficit)+' است. ابتدا مخارج و درآمد این ماه را به تعادل برسان.');
+    if(c.allocationGap) add('bad','برای سرمایه‌گذاری یا تسویهٔ اضافه، '+toman(c.allocationGap)+' بیش از مازاد این ماه پرداخت شده. منبع پرداخت را در جزئیات بررسی کن.');
+    if(c.due>0 && c.available<0) add('bad','با احتساب مبالغ در پیش، '+toman(-c.available)+' کمبود پیش‌بینی می‌شود.');
+    if(c.available>=0 && c.available<I*.05 && !(c.cover>=3))
+      add('mid','ماندهٔ آزاد پس از مخارج در پیش کمتر از ۵٪ درآمد است. پیش از پرداخت تازه، دسترسی به پول برای پیشامدها را بررسی کن.');
+    if(c.costly==='yes') add('mid','پیش از افزایش سرمایه‌گذاری، هزینهٔ بدهی و شرایط تسویهٔ زودتر آن را بررسی کن.');
+    if(c.cover!=null && c.cover<3) add('mid','پوشش اضطراری تا معیار سه ماه، '+dec.format(3-c.cover)+' ماه فاصله دارد. تأمین نقدینگی در اولویت است.');
+    if(c.liquid==='no' && c.inv) add('mid','برای پرداخت‌های نزدیک به فروش فوری این سرمایه‌گذاری تکیه نکن.');
+    function largest(gs){
+      const rows=gs.flatMap(g=>p[g]||[]);
+      const r=rows.reduce((a,b)=>b.a>a.a?b:a,{a:0});
+      return r.n?' بزرگ‌ترین ردیف «'+r.n+'» با '+toman(r.a)+' است.':'';
+    }
+    if(c.need>I*c.n/100) add('mid','نیازها '+toman(c.need-I*c.n/100)+' از سهم راهنما بیشترند.'+largest(['inst','ess']));
+    if(c.inst>I*.2) add(c.inst>I*.35?'bad':'mid','سهم قسط الزامی '+percent(c.debtRate)+' است. برای رسیدن به ۲۰٪، فاصلهٔ ماهانه '+toman(c.inst-I*.2)+' است. پیش از تعهد جدید توان پرداخت را بسنج.');
+    if(c.want>I*c.w/100) add('mid','خواسته‌ها '+toman(c.want-I*c.w/100)+' بالاتر از سهم راهنما هستند.'+largest(['oth']));
+    if(c.goalGap) add('mid','برای ایجاد ظرفیت '+percent(c.goal)+'، در مجموع '+toman(c.goalGap)+' کاهش مخارج یا بهبود تراز با فرض درآمد فعلی لازم است.'+(c.deficit?' کسری در همین عدد لحاظ شده.':''));
+    else if(c.remainingTarget) add('','از هدف آینده '+toman(c.remainingTarget)+' تخصیص نیافته. ابتدا مخارج پیش رو، بدهی و ذخیرهٔ اضطراری را بسنج.');
+    const strengths=[];
+    if(c.allocated>=c.target && !c.shortage)strengths.push('هدف آینده تأمین شده');
+    if(c.inst>0 && c.debtRate<=20)strengths.push('قسط در محدودهٔ پیشنهادی است');
+    if(c.want>0 && c.want<=I*c.w/100)strengths.push('خواسته‌ها در سهم راهنما هستند');
+    if(c.cover>=3)strengths.push('پوشش اضطراری دست‌کم سه ماه است');
+    if(strengths.length)add('',strengths.join(' و ')+'.');
+    if(!out.length)add('','پیش از تصمیم تازه، تعهدات بعدی را هم بررسی کن.');
     return out;
   }
 
-  /* ---------- روند ---------- */
-  function sortKeys(keys) {
-    return keys.slice().sort(function (x, y) {
-      var p = parseKey(x), q = parseKey(y);
-      if (!p) return 1; if (!q) return -1;
-      return (p.y * 12 + p.m) - (q.y * 12 + q.m);
+  function sortKeys(keys) {return keys.slice().sort((a,b)=>ord(a)-ord(b))}
+  function ord(k){const q=parseKey(k);return q?q.y*12+q.m:0}
+  function fromOrd(n){return key(Math.floor((n-1)/12),1+(n-1)%12)}
+  function trend(periods={}) {
+    return sortKeys(Object.keys(periods)).map(k=>{
+      const c=compute(periods[k]), q=parseKey(k);
+      return {...c,...q,k,name:monthName(q.m),score:health(c).score};
     });
   }
-  function ord(k) { var p = parseKey(k); return p ? p.y * 12 + p.m : 0; }
-  function trend(periods) {
-    return sortKeys(Object.keys(periods || {})).map(function (k) {
-      var c = compute(periods[k]), q = parseKey(k);
-      c.k = k; c.y = q.y; c.m = q.m; c.name = monthName(q.m); c.score = health(c).score;
-      return c;
-    });
+  function windowOf(all,end,length) {
+    return all.filter(x=>ord(x.k)<=ord(end) && (!length || ord(x.k)>ord(end)-length));
   }
-  function sig(p) { return JSON.stringify([p.inc, p.inst, p.inv, p.ess, p.oth, p.ch]); }
-  function conflicts(base, incoming) {
-    var a = migrate(base).periods, b = migrate(incoming).periods;
-    return Object.keys(b).filter(function (k) { return a[k] && sig(a[k]) !== sig(b[k]); });
+  function total(a,k){return a.reduce((s,x)=>s+x[k],0)}
+  function mean(a,k){return a.length?total(a,k)/a.length:null}
+  function spread(a,k){
+    if(!a.length) return null;
+    const m=mean(a,k);
+    return Math.sqrt(a.reduce((s,x)=>s+(x[k]-m)**2,0)/a.length);
   }
-  /* انتخاب نسخه درست بین localStorage و IndexedDB */
-  function pickData(local, backup) {
-    if (!backup || !backup.periods) return local;
-    if (!local || !local.periods) return backup;
-    if (!local.rev && !Object.keys(local.periods).length && Object.keys(backup.periods).length) return backup;
-    return (Number(backup.ts) || 0) > (Number(local.ts) || 0) ? backup : local;
+  function aggregate(tr){
+    const a=tr.filter(x=>x.comparable), I=total(a,'income');
+    return {count:a.length, avgRate:mean(a,'saveRate'), rate:I?total(a,'surplus')/I*100:null,
+      funded:I?total(a,'allocated')/I*100:null, avgInc:mean(a,'income'), avgSpend:mean(a,'spend'),
+      inv:total(tr,'inv'),invRate:I?total(a,'ownInv')/I*100:null, invCount:a.filter(x=>x.inv>0).length,
+      deficit:a.filter(x=>x.deficit).length, short:a.filter(x=>x.allocationGap).length};
+  }
+  function streak(a,pred) {
+    let n=0;
+    for(let i=a.length-1;i>=0 && pred(a[i]);i--){
+      if(i+1<a.length && ord(a[i+1].k)!==ord(a[i].k)+1) break;
+      n++;
+    }
+    return n;
+  }
+  function history(all,end) {
+    const rows=windowOf(all,end,6), good=rows.filter(x=>x.comparable);
+    const tail=streak(rows,x=>x.comparable);
+    const data=tail && ord(rows[rows.length-1].k)===ord(end)?rows.slice(-tail):[];
+    if(data.length<3) return {count:data.length,score:null,available:good.length};
+    const cv=spread(data,'income')/mean(data,'income'), variability=spread(data,'saveRate');
+    const stability=100*unit(1-.5*unit(cv/.5)-.5*unit(variability/30));
+    const base=mean(data,'score'), score=Math.round(.85*base+.15*stability);
+    const income=mean(data,'income'), spend=mean(data,'spend');
+    const cvSpend=spread(data,'spend')/spend;
+    const confidence=data.length>=5 && Math.max(cv,cvSpend)<.1?'بالاتر':data.length>=4 && Math.max(cv,cvSpend)<.25?'متوسط':'پایین';
+    return {count:data.length,cv,variability,stability,base,score,grade:grade(score),income,spend,
+      confidence,projected:income-spend,plan:mean(data,'plan'),inv:mean(data,'inv')};
   }
 
-  return {
-    MONTHS: MONTHS, toEn: toEn, digits: digits, num: num, fmt: fmt, yearStr: yearStr, pctStr: pctStr, clamp: clamp,
-    key: key, parseKey: parseKey, monthName: monthName, isLeap: isLeap, daysInMonth: daysInMonth,
-    remainingDays: remainingDays, daily: daily, g2j: g2j, nowJalali: nowJalali,
-    sumRows: sumRows, cleanRows: cleanRows, compute: compute, health: health,
-    popPlace: popPlace, emptyData: emptyData, migrate: migrate,
-    mergeData: mergeData, sortKeys: sortKeys, trend: trend, ord: ord, advise: advise, conflicts: conflicts, pickData: pickData
-  };
+  function emptyData(){
+    return {v:4,rev:0,ts:0,periods:{}, assets:{goldG:0,goldP:0,usd:0,usdR:0,dep:0,debts:[]},ui:{blur:false},sec:null};
+  }
+  function migrate(d) {
+    const out=emptyData();
+    if(!d) return out;
+    if(!d.periods || typeof d.periods!=='object' || Array.isArray(d.periods) || Number(d.v)>4)
+      throw Error('ساختار یا نسخهٔ فایل پشتیبانی نمی‌شود');
+    out.ts=Number(d.ts)||0;out.rev=Number(d.rev)||0;
+    if(d.assets && typeof d.assets==='object' && !Array.isArray(d.assets))
+      out.assets=JSON.parse(JSON.stringify(d.assets));
+    if(d.ui) {out.ui.blur=!!d.ui.blur;if(d.ui.wn)out.ui.wn=String(d.ui.wn)}
+    if(d.sec){
+      if(!d.sec.h || !d.sec.s) throw Error('تنظیمات قفل نامعتبر');
+      out.sec={h:String(d.sec.h),s:String(d.sec.s),it:Number(d.sec.it)||100000};
+    }
+    for(const [k,p] of Object.entries(d.periods)) {
+      const q=parseKey(k);
+      if(!q||!p||typeof p!=='object'||Array.isArray(p))throw Error('ماه نامعتبر');
+      const id=key(q.y,q.m);
+      if(out.periods[id])throw Error('ماه تکراری');
+      const legacy=('salary' in p || 'charity' in p || 'essential' in p || Object.keys(p).some(x=>/^(es|inst|inv)\d[an]$/.test(x)));
+      if(!legacy && !groups.some(g=>g in p) && !('ch' in p) && !fields.some(f=>f in p))
+        throw Error('فیلدهای ماه نامعتبرند');
+      const np=cleanPeriod(legacy && !groups.some(g=>g in p)?periodFromV2(p):p);
+      if(hasValues(np)) out.periods[id]={...np,ts:Number(p.ts)||out.ts};
+    }
+    return out;
+  }
+  function mergeData(base,incoming,preferIncoming){
+    const a=migrate(base), b=migrate(incoming);
+    for(const [k,p] of Object.entries(b.periods)){
+      if(!a.periods[k] || (preferIncoming===undefined?p.ts>a.periods[k].ts:preferIncoming)) a.periods[k]=p;
+    }
+    if(!Object.values(a.assets).some(x=>Array.isArray(x)?x.length:x)) a.assets=b.assets;
+    return a;
+  }
+  function conflicts(base,incoming) {
+    const a=migrate(base).periods, b=migrate(incoming).periods;
+    return Object.keys(b).filter(k=>a[k] && sig(a[k])!==sig(b[k]));
+  }
+  function pickData(a,b) {
+    if(!a) return b;
+    if(!b) return a;
+    if(!a.rev && !Object.keys(a.periods).length && Object.keys(b.periods).length) return b;
+    if(a.v===4 && b.v===4 && a.rev!==b.rev) return a.rev>b.rev?a:b;
+    return (Number(b.ts)||0)>(Number(a.ts)||0)?b:a;
+  }
+  return {MONTHS,toEn,digits,num,fmt,yearStr,pctStr,clamp,key,parseKey,monthName,isLeap,daysInMonth,remainingDays,daily,g2j,nowJalali,
+    sumRows,cleanRows,compute,health,popPlace,emptyData,migrate,mergeData,sortKeys,trend,ord,advise,conflicts,pickData,groups,fields,
+    cleanPeriod,hasValues,sig,fromOrd,aggregate,windowOf,history,mean,total,streak,percent,toman,MAX,grade};
 })();
+
 if (typeof module !== 'undefined' && module.exports) module.exports = FinCore;
 
 </script>
@@ -936,14 +1141,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = FinCore;
   var fa = new Intl.NumberFormat('fa-IR');
   var KEY3 = 'fin-assistant-v3', KEY2 = 'fin-assistant-v2', KEY1 = 'fin-assistant-v1';
   var IDBN = 'fin-assistant-db';
-  var IDB = null, askedPersist = 0, saveT = 0, warned = 0, ready = 0, unlocked = 0, dbPending = 0, savedBody = '';
+  var IDB=null,saveT=0,warned=0,ready=0,savedBody='';
 
   var D = C.emptyData();
   var curKey = null;
   var S = blank();
   var NOW = C.nowJalali();
 
-  function blank() { return { inc: [], inst: [], inv: [], ess: [], oth: [], ch: 0 }; }
+  function blank() { return { inc: [], inst: [], inv: [], ess: [], oth: [], extra: [], ch: 0 }; }
   function clone(o) { try { return JSON.parse(JSON.stringify(o)); } catch (e) { return blank(); } }
   function setT(id, v) { var el = $(id); if (el) el.textContent = v; }
 
@@ -952,27 +1157,92 @@ if (typeof module !== 'undefined' && module.exports) module.exports = FinCore;
     inst: { el: 'inst', label: 'قسط',         ph: 'عنوان قسط' },
     inv:  { el: 'inv',  label: 'سرمایه‌گذاری', ph: 'عنوان سرمایه‌گذاری' },
     ess:  { el: 'es',   label: 'هزینه ضروری', ph: 'عنوان هزینه ضروری' },
+    extra:{ el:'extra',label:'تسویهٔ اضافه',ph:'عنوان بدهی' },
     oth:  { el: 'oth',  label: 'هزینه دیگر',  ph: 'عنوان هزینه' }
   };
 
   /* ---------- ورودی مبلغ با گروه‌بندی هزارگان ---------- */
-  function bindAmount(el, onChange) {
-    el.addEventListener('input', function () {
-      var pos = el.selectionStart, before = el.value.slice(0, pos);
-      var cnt = C.digits(before).length;
-      var d = C.digits(el.value);
-      el.value = d ? C.fmt(Number(d)) : '';
-      var i = 0, seen = 0;
-      if (cnt > 0) {
-        for (; i < el.value.length; i++) {
-          if (/[0-9۰-۹٠-٩]/.test(el.value[i])) seen++;
-          if (seen === cnt) { i++; break; }
-        }
+  function setBlocked(value){
+    $('appWrap').inert=value;
+    $('appWrap').setAttribute('aria-hidden',String(value));
+    $('dock').hidden=value || activeTab!=='main' || !curKey;
+  }
+  function bindAmount(el,onChange,optional=false) {
+    let before=el.value;
+    el.addEventListener('focus',()=>before=el.value);
+    el.addEventListener('input',()=>{
+      const count=C.digits(el.value.slice(0,el.selectionStart)).length;
+      const d=C.digits(el.value);
+      function reject(){
+        el.value=before;
+        showToast('یک مبلغ صحیح نامنفی در محدودهٔ عددی مجاز وارد کن.',1);
       }
-      try { el.setSelectionRange(i, i); } catch (e) {}
-      onChange(Number(d) || 0);
+      if(/[^0-9۰-۹٠-٩٬,\s]/.test(el.value)||Number(d)>C.MAX){reject();return}
+      const prior=before;
+      el.value=d?C.fmt(Number(d)):'';
+      let pos=0,seen=0;
+      while(seen<count && pos<el.value.length){if(C.digits(el.value[pos]))seen++;pos++}
+      try{el.setSelectionRange(pos,pos)}catch(e){}
+      try{onChange(!d && optional?null:Number(d)||0)}
+      catch(e){
+        el.value=prior;
+        onChange(!prior && optional?null:C.num(prior));
+        showToast('جمع مبالغ از محدودهٔ محاسبه خارج شد.',1);return;
+      }
+      before=el.value;
     });
   }
+  function bindOptions(){
+    C.fields.filter(f=>f!=='cover').forEach(f=>bindAmount($(f),v=>{
+      if(v==null)delete S[f];else S[f]=v;touch();
+    },true));
+    $('cover').oninput=function(){
+      const v=C.toEn(this.value).replace('٫','.');
+      if(v==='' || v==='.'){delete S.cover;touch();return}
+      if(!/^\d{0,3}(\.\d{0,2})?$/.test(v) || +v>999){
+        this.value=S.cover==null?'':faNum(S.cover);showToast('تعداد ماه را از صفر تا ۹۹۹ با حداکثر دو رقم اعشار وارد کن.',1);return;
+      }
+      S.cover=+v;touch();
+    };
+    $('cover').onblur=function(){this.value=S.cover==null?'':new Intl.NumberFormat('fa-IR',{maximumFractionDigits:2}).format(S.cover)};
+    for(const f of ['voluntary','costly','liquid']){
+      $(f).onchange=function(){
+        if(this.value)S[f]=f==='voluntary'?true:this.value;else delete S[f];
+        touch();
+      };
+    }
+    function goals(){
+      const n=C.num($('needGoal').value||50),w=C.num($('wantGoal').value||30);
+      if(!n || !w || n+w>=100){
+        showToast('هر سهم باید مثبت و مجموع دو سهم کمتر از ۱۰۰ باشد.',1);
+        showGoals();return;
+      }
+      if(n===50 && w===30) delete S.targets;else S.targets=[n,w];
+      showGoals();touch();
+    }
+    for(const f of ['needGoal','wantGoal']){
+      $(f).oninput=function(){this.value=C.digits(this.value).slice(0,2)};
+      $(f).onchange=goals;
+      $(f).onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+    }
+    $('defaultGoal').onclick=()=>{if(!curKey){showErr();return}delete S.targets;showGoals();touch()};
+  }
+  function showGoals(){
+    const t=S.targets||[50,30];
+    $('needGoal').value=C.fmt(t[0]);$('wantGoal').value=C.fmt(t[1]);
+    setT('futureGoal',C.fmt(100-t[0]-t[1]));
+  }
+  function showOptions(){
+    C.fields.forEach(k=>$(k).value=S[k]==null?'':k==='cover'?new Intl.NumberFormat('fa-IR',{maximumFractionDigits:2}).format(S[k]):C.fmt(S[k]));
+    $('voluntary').value=S.voluntary?'yes':'';
+    for(const f of ['costly','liquid'])$(f).value=S[f]||'';
+    $('extraFold').open=!!(S.extra.some(x=>x.a||x.n)||S.earlyOld);
+    $('portfolioFold').open=['outside','start','end','withdraw','liquid'].some(k=>S[k]!=null);
+    $('contextFold').open=['due','cover','costly','targets'].some(k=>S[k]!=null);
+    showGoals();
+  }
+  bindOptions();
+
 
   /* ---------- ساخت ردیف‌ها ---------- */
   function renderSection(id) {
@@ -1009,6 +1279,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = FinCore;
     del.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
     del.setAttribute('aria-label', 'حذف این ردیف');
     del.addEventListener('click', function () {
+      if(!curKey){showErr();return}
       S[id].splice(i, 1);
       renderSection(id); touch();
     });
@@ -1020,117 +1291,263 @@ if (typeof module !== 'undefined' && module.exports) module.exports = FinCore;
     Object.keys(SEC).forEach(renderSection);
     var ch = $('charity');
     if (ch) ch.value = S.ch ? C.fmt(S.ch) : '';
+    showOptions();
   }
 
   /* ---------- ذخیره‌سازی (localStorage + آینه در IndexedDB) ---------- */
-  function body() { return JSON.stringify([D.periods, D.assets, D.ui, D.sec]); }
-  function readKey(k) { try { var d = JSON.parse(localStorage.getItem(k) || 'null'); return d && typeof d === 'object' ? d : null; } catch (e) { return null; } }
-  function readLocal() {
-    var d = readKey(KEY3);
-    if (d && d.periods) return d;
-    var old2 = readKey(KEY2), old1 = readKey(KEY1);
-    if (old2 && old2.periods) return old2;
-    if (old1 && old1.selYear && old1.selMonth) {
-      if (old1.essential && !old1.es1a) old1.es1a = old1.essential;
-      d = { periods: {} }; d.periods[old1.selYear + '-' + old1.selMonth] = old1;
-      return d;
+  const KEY4='fin-assistant-v4', ID4='data-v4';
+  let dbMalformed=false,lastData=null, failedLocal=false, brokenDB=false, conflictCopy=null;
+  function body(x=D){return JSON.stringify([x.periods,x.assets,x.ui,x.sec])}
+  function notice(msg) {
+    const box=$('storageNotice');
+    box.textContent=msg||'';
+    box.hidden=!msg;
+    if(conflictCopy){
+      box.hidden=false;
+      const btn=document.createElement('button');
+      btn.textContent='دریافت پشتیبان نسخهٔ دیگر پیش از تعارض';
+      btn.onclick=()=>download(JSON.stringify(conflictCopy),'conflict-'+stamp()+'.json');
+      box.appendChild(btn);
     }
+  }
+  function parseStore(str){
+    if(str==null)return null;
+    const d=JSON.parse(str);
+    if(!d || typeof d!=='object' || Array.isArray(d)) throw Error('قالب داده نامعتبر');
+    return d;
+  }
+  function readKey(k){return parseStore(localStorage.getItem(k))}
+  function readLocal(){
+    const d=readKey(KEY4);
+    if(d)return {data:C.migrate(d),latest:true};
+    const old2=readKey(KEY3)||readKey(KEY2);
+    if(old2)return {data:C.migrate(old2),latest:false};
+    const x=readKey(KEY1);
+    if(x && x.selYear && x.selMonth)return {data:C.migrate({periods:{[x.selYear+'-'+x.selMonth]:x}}),latest:false};
     return null;
   }
-  function openDB(done) {
-    var end = function (v) { dbPending = 0; done(v); };
-    dbPending = 1;
-    try {
-      var r = indexedDB.open(IDBN, 1);
-      r.onupgradeneeded = function () { r.result.createObjectStore('kv'); };
-      r.onerror = function () { end(null); };
-      r.onsuccess = function () {
-        var db = r.result;
-        db.onclose = db.onversionchange = function () { db.close(); IDB = null; };
-        var q = db.transaction('kv').objectStore('kv').get('data');
-        q.onerror = function () { end(null); };
-        q.onsuccess = function () { IDB = db; var b = null; try { b = JSON.parse(q.result || 'null'); } catch (e) {} end(b); };
+  function openDB(done){
+    let ended=false;
+    const end=(v,error=false)=>{if(!ended){ended=true;brokenDB=error;done(v)}};
+    try{
+      const r=indexedDB.open(IDBN,1);
+      r.onupgradeneeded=()=>r.result.createObjectStore('kv');
+      r.onerror=()=>end(null,true);
+      r.onblocked=()=>notice('برای دسترسی به حافظه، برگه‌های قدیمی برنامه را ببند.');
+      r.onsuccess=()=>{
+        const db=r.result;
+        db.onclose=db.onversionchange=()=>{IDB=null;brokenDB=true;db.close()};
+        try{
+          const tx=db.transaction('kv'), s=tx.objectStore('kv'), cur=s.get(ID4), old=s.get('data');
+          tx.onabort=()=>end(null,true);
+          tx.oncomplete=()=>{
+            let v;
+            try{
+              const raw=parseStore(cur.result??old.result);
+              v=raw?{data:C.migrate(raw),latest:cur.result!=null}:null;
+            }catch(e){dbMalformed=true;end(null,true);return}
+            IDB=db;end(v);
+          };
+        }catch(e){end(null,true)}
       };
-    } catch (e) { end(null); }
+    }catch(e){end(null,true)}
   }
-  function idbPut(t) {
-    function put() { try { IDB.transaction('kv', 'readwrite').objectStore('kv').put(t, 'data'); } catch (e) { IDB = null; } }
-    if (IDB) put(); else if (!dbPending) openDB(function () { if (IDB) put(); });
+  function warnSave(){
+    const m=failedLocal && brokenDB?'ذخیره روی دستگاه ممکن نشد. همین حالا فایل پشتیبان بگیر.':'یکی از دو حافظهٔ مرورگر در دسترس نیست. پیش از خروج پشتیبان بگیر.';
+    notice(m);
+    if(!warned){warned=true;showToast(m,1)}
   }
-  function store() {
-    var t = JSON.stringify(D);
-    try { localStorage.setItem(KEY3, t); }
-    catch (e) { if (!warned) { warned = 1; showToast('حافظه مرورگر پر است؛ از تنظیمات فایل پشتیبان بگیر.', 1); } }
-    idbPut(t);
+  function store(wipe=false){
+    const t=JSON.stringify(D);
+    try{localStorage.setItem(KEY4,t);failedLocal=false}catch(e){failedLocal=true}
+    if(IDB){
+      try{
+        const tx=IDB.transaction('kv','readwrite'), kv=tx.objectStore('kv');
+        kv.put(t,ID4);
+        if(wipe)kv.delete('data');
+        tx.onabort=()=>{brokenDB=true;warnSave()};
+        tx.oncomplete=()=>{brokenDB=false};
+      }catch(e){brokenDB=true}
+    }else brokenDB=true;
+    if(failedLocal || brokenDB)warnSave();
   }
-  /* ماه روی صفحه را در D می‌گذارد؛ زمان ماه فقط با تغییر واقعی عوض می‌شود */
-  function capture() {
-    if (!curKey) return;
-    var p = { inc: C.cleanRows(S.inc), inst: C.cleanRows(S.inst), inv: C.cleanRows(S.inv),
-      ess: C.cleanRows(S.ess), oth: C.cleanRows(S.oth), ch: Math.max(0, Math.round(Number(S.ch) || 0)) };
-    var sig = function (x) { return JSON.stringify([x.inc, x.inst, x.inv, x.ess, x.oth, x.ch]); };
-    if (!(p.inc.length || p.inst.length || p.inv.length || p.ess.length || p.oth.length || p.ch)) { delete D.periods[curKey]; return; }
-    if (D.periods[curKey] && sig(D.periods[curKey]) === sig(p)) return;
-    p.ts = Date.now(); D.periods[curKey] = p;
+  function capture(){
+    if(!curKey)return;
+    const p=C.cleanPeriod(S);
+    if(!C.hasValues(p)){delete D.periods[curKey];return}
+    const prev=D.periods[curKey];
+    if(prev && C.sig(prev)===C.sig(p))return;
+    p.ts=Date.now();
+    D.periods[curKey]=p;
   }
-  function commit() {
-    var b = body();
-    if (!ready || b === savedBody) return;
-    savedBody = b; D.ts = Date.now(); D.rev = (D.rev || 0) + 1;
-    store();
+  function remember(){lastData=clone(D);savedBody=body()}
+  function newCopy(a,b){
+    return a.rev>b.rev || (a.rev===b.rev && (a.ts>b.ts || (a.ts===b.ts && body(a)!==body(b))));
   }
-  function writeNow() { if (!ready) return; capture(); commit(); }
-  function queueSave() { if (!ready) return; clearTimeout(saveT); saveT = setTimeout(writeNow, 250); }
-  function touch() { update(); queueSave(); }
-  function flush() { clearTimeout(saveT); writeNow(); }
-  function persist() {
-    try { if (navigator.storage && navigator.storage.persist && !askedPersist) { askedPersist = 1; navigator.storage.persist(); } } catch (e) {}
+  // Three-way comparison lets edits to separate periods survive overlapping tabs.
+  function reconcile(remote) {
+    const old=lastData;
+    if(!old||!newCopy(remote,old))return false;
+    const mine=D, merged=clone(remote);
+    const diff=(a,b)=>JSON.stringify(a)!==JSON.stringify(b);
+    let collision=false;
+    for(const k of new Set([...Object.keys(mine.periods),...Object.keys(old.periods)])){
+      const a=mine.periods[k], b=old.periods[k], c=remote.periods[k];
+      if(!diff(a,b))continue;
+      if(diff(c,b)&&diff(a,c)) collision=true;
+      if(a)merged.periods[k]=a;else delete merged.periods[k];
+    }
+    for(const f of ['ui','assets','sec'])if(diff(mine[f],old[f]))merged[f]=mine[f];
+    D=merged;lastData=clone(remote);savedBody=body(remote);
+    loadPeriod();applyPrivacy();
+    if(diff(mine.sec,D.sec)){
+      pinMode='view';renderPin();
+      if(D.sec)lockScreen();else{lockOv.hidden=true;setBlocked(false)}
+    }
+    if(collision){
+      conflictCopy={app:'fin-assistant-pwa',v:4,periods:remote.periods,assets:remote.assets,ui:remote.ui};
+      notice('یک ماه در دو برگه تغییر کرد. ویرایش این برگه حفظ شد. پیش از بستن، نسخهٔ دیگر را دریافت کن.');
+    }
+    return true;
   }
-  /* تغییرِ برگه دیگر، تا این برگه آن را رونویسی نکند */
-  window.addEventListener('storage', function (e) {
-    if (!ready || e.key !== KEY3 || !e.newValue) return;
-    try { clearTimeout(saveT); D = C.migrate(JSON.parse(e.newValue)); savedBody = body(); loadPeriod(); applyPrivacy(); } catch (x) {}
+  function commit(wipe=false){
+    if(!ready)return;
+    if(!wipe && body()===savedBody)return;
+    if(!wipe){
+      try{const r=readKey(KEY4);if(r)reconcile(C.migrate(r))}catch(e){failedLocal=true}
+    }
+    if(body()===savedBody && !wipe)return;
+    D.ts=Math.max(Date.now(),D.ts+1);D.rev++;
+    remember();store(wipe);
+  }
+  function writeNow(){if(!ready)return;capture();commit()}
+  function queueSave(){if(ready){clearTimeout(saveT);saveT=setTimeout(writeNow,250)}}
+  function touch(){update();queueSave()}
+  function flush(){clearTimeout(saveT);writeNow()}
+  function persist(){try{navigator.storage?.persist?.().catch(()=>{})}catch(e){}}
+  window.addEventListener('storage',e=>{
+    if(!ready || e.key!==KEY4 || !e.newValue)return;
+    try{
+      const latest=readKey(KEY4);
+      if(!latest)return;
+      clearTimeout(saveT);capture();
+      if(reconcile(C.migrate(latest))){
+        commit();
+        if(activeTab==='trend')renderTrend();
+      }else queueSave();
+    }catch(err){notice('به‌روزرسانی برگهٔ دیگر خوانده نشد. از اطلاعات این صفحه پشتیبان بگیر.')}
   });
+
 
   /* ---------- نمایش ---------- */
   function wBar(id, x, t) { var el = $(id); if (el) el.style.width = (t > 0 ? Math.max(x, 0) / t * 100 : 0) + '%'; }
 
-  function update() {
-    var c = C.compute(S);
-    var days = C.remainingDays(curKey, NOW);
-    var per = C.daily(c.usable, days);
-
-    setT('sumInc', C.fmt(c.income));
-    setT('sumInst', C.fmt(c.inst));
-    setT('sumInv', C.fmt(c.inv));
-    setT('sumEs', C.fmt(c.ess));
-    setT('sumOth', C.fmt(c.oth));
-    setT('lInst', C.fmt(c.inst)); setT('lInv', C.fmt(c.inv));
-    setT('lCh', C.fmt(c.ch)); setT('lEs', C.fmt(c.ess)); setT('lOth', C.fmt(c.oth));
-    setT('rExp', C.fmt(c.expense)); setT('rIncome', C.fmt(c.income));
-    setT('pInst', C.pctStr(c.inst, c.income)); setT('pInv', C.pctStr(c.inv, c.income));
-    setT('pCh', C.pctStr(c.ch, c.income)); setT('pEs', C.pctStr(c.ess, c.income));
-    setT('pOth', C.pctStr(c.oth, c.income)); setT('pExp', C.pctStr(c.expense, c.income));
-
-    var total = Math.max(c.income, c.expense);
-    wBar('bInst', c.inst, total); wBar('bInv', c.inv, total);
-    wBar('bCh', c.ch, total); wBar('bEs', c.ess, total); wBar('bOth', c.oth, total);
-    wBar('bLeft', Math.max(c.usable, 0), total);
-
-    var neg = c.usable < 0;
-    setT('rUsable', C.fmt(c.usable));
-    setT('dUsable', C.fmt(c.usable));
-    setT('dDaily', C.fmt(per));
-    setT('dockDaily', C.fmt(per));
-    setT('dDays', days > 0 ? (C.fmt(days) + ' روز مانده') : 'پایان ماه');
-    setT('dockDays', days > 0 ? (C.fmt(days) + ' روز مانده') : 'پایان ماه');
-    var ub = $('usableBox'); if (ub) ub.className = 'usable' + (neg ? ' neg' : '');
-    var dk = $('dock'); if (dk) dk.className = 'dock' + (neg ? ' neg' : '');
-    var dayline = $('dayline'); if (dayline) dayline.hidden = !(days > 0);
-
-    renderHealth(c);
-    renderBuckets(c);
+  const pct=C.percent,moneyText=C.toman;
+  const faNum=x=>new Intl.NumberFormat('fa-IR',{maximumFractionDigits:1}).format(x);
+  const titleOf=x=>x.name+' '+C.yearStr(x.y);
+  const displayKey=k=>{const p=C.parseKey(k);return C.monthName(p.m)+' '+C.yearStr(p.y)};
+  function selectedHistory(){
+    if(!curKey)return {count:0,score:null};
+    const end=C.fromOrd(Math.min(C.ord(curKey),C.ord(C.key(NOW.y,NOW.m))-1));
+    const ps={};
+    for(let i=0;i<6;i++){
+      const k=C.fromOrd(C.ord(end)-i);
+      if(k===curKey)ps[k]=S;
+      else if(D.periods[k])ps[k]=D.periods[k];
+    }
+    const tr=C.trend(ps);
+    return {...C.history(tr,end),end,prev:tr.find(x=>C.ord(x.k)===C.ord(curKey)-1)};
   }
+  function update(){
+    const c=C.compute(S), days=C.remainingDays(curKey,NOW),day=C.daily(c.available,days);
+    for(const [suffix,prop] of Object.entries({Inc:'income',Inst:'inst',Inv:'inv',Ch:'ch',Es:'ess',Oth:'oth',Extra:'extra'})){
+      const v=c[prop];
+      setT('sum'+suffix,C.fmt(v));setT('l'+suffix,C.fmt(v));
+      const source=suffix==='Inv'?c.ownInv:suffix==='Extra'?c.ownExtra:v;
+      setT('p'+suffix,v && c.income?pct(source/c.income*100):'');
+      wBar('b'+suffix,v,Math.max(c.income+c.outside+c.earlyOld,c.expense));
+    }
+    wBar('bLeft',Math.max(0,c.usable),Math.max(c.income+c.outside+c.earlyOld,c.expense));
+    $('extraLine').hidden=!c.extra;
+    for(const [id,value] of Object.entries({rExp:c.expense,spend:c.spend,surplus:c.surplus,rIncome:c.income,rUsable:c.usable,dUsable:c.usable,dDaily:day,dockDaily:day,futureGoal:c.goal}))setT(id,C.fmt(value));
+    setT('pSpend',c.income?pct(c.spend/c.income*100):'');
+    setT('pExp','');
+    const notes=[];
+    if(c.outside+c.earlyOld)notes.push(moneyText(c.outside+c.earlyOld)+' از منابع قبلی تأمین شده است. درصدها فقط سهم از درآمد این ماه‌اند.');
+    if(c.invalid)notes.push('سهم منابع قبلی بیش از مبلغ پرداخت است. تا اصلاح، حداکثر معادل پرداخت لحاظ شد.');
+    else if((c.inv && S.outside==null)||(c.extra && S.earlyOld==null))notes.push('پرداخت با منبع نامشخص فعلاً از درآمد همین ماه فرض می‌شود.');
+    if(c.deficit)notes.push('کسری مخارج '+moneyText(c.deficit));
+    if(c.allocationGap)notes.push('کمبود اضافه برای تخصیص‌ها '+moneyText(c.allocationGap));
+    if(c.due)notes.push('مانده پس از مخارج در پیش '+moneyText(c.available)+' است.');
+    if(days)notes.push(c.due==null?'برای برآورد دقیق‌تر روزانه، مخارج در پیش را در «شرایط و اهداف ماه» وارد کن.':'سهم روزانه از مانده پس از مخارج در پیش محاسبه می‌شود.');
+    setT('cashNote',notes.join(' '));
+    setT('performance',c.gain==null?'برای محاسبهٔ تغییر ارزش، سه مبلغ را کامل کن.':
+      'سود یا زیان دوره '+moneyText(c.gain)+' · خالص خرید '+moneyText(c.netInv)+
+      (c.returnRate==null?'':' · نسبت سود به مجموع ارزش آغاز و خرید '+pct(c.returnRate))+'؛ زمان ورود و برداشت پول در این نسبت ساده لحاظ نشده است.');
+    for(const id of ['dDays','dockDays'])setT(id,!curKey?'انتخاب ماه':days?C.fmt(days)+' روز مانده':'پایان ماه');
+    $('usableBox').classList.toggle('neg',c.usable<0);
+    $('dock').classList.toggle('neg',c.usable<0);
+    $('dayline').hidden=!days;
+    $('dock').hidden=!curKey || activeTab!=='main' || !lockOv.hidden;
+    $('outside').setAttribute('aria-invalid',String(S.outside>c.inv));
+    $('earlyOld').setAttribute('aria-invalid',String(S.earlyOld>c.extra));
+    renderHealth(c);renderBuckets(c);
+  }
+
+  function renderHealth(c){
+    const h=C.health(c),s=h.score,history=selectedHistory(),prev=history.prev;
+    const relative=C.ord(curKey)-C.ord(C.key(NOW.y,NOW.m));
+    let status=!curKey?'برای شروع، ماه و سال را انتخاب کن.':!c.comparable?'دادهٔ کافی برای امتیاز وجود ندارد.':
+      relative>0?'برآورد برنامهٔ آینده':relative===0?'امتیاز موقت ماه جاری':'برآورد بر اساس ارقام ثبت‌شده';
+    if(c.comparable){
+      const missing=[];
+      if(c.cover==null)missing.push('پوشش اضطراری');
+      if(c.due==null && relative>=0)missing.push('مخارج در پیش');
+      if(c.inv && S.outside==null)missing.push('منبع خرید');
+      if(c.extra && S.earlyOld==null)missing.push('منبع تسویه');
+      status+=' · '+(missing.length?'اطلاعات محدود، '+missing.join('، ')+' مشخص نیست.':'اطلاعات اصلی در دسترس است.');
+    }
+    setT('hStatus',status);
+    setT('hScore',s==null?'—':C.fmt(s));setT('hGrade',h.grade);
+    const ring=$('hRing');
+    ring.style.strokeDasharray=(2*Math.PI*36).toFixed(1);
+    ring.style.strokeDashoffset=ringOffset(s||0).toFixed(1);
+    ring.style.stroke=s<40?'var(--bad)':s<60?'#f59e0b':'var(--ok)';
+    setT('hDelta',s!=null && prev && prev.score!=null?(s===prev.score?'بدون تغییر نسبت به ماه قبل':C.fmt(Math.abs(s-prev.score))+' امتیاز '+(s>prev.score?'بیشتر':'کمتر')+' از ماه قبل'):'');
+    $('hParts').innerHTML=h.parts.map(p=>'<div class="r"><span>'+p.label+'</span><div class="tr"><i style="width:'+p.score+'%;background:'+(p.score<40?'var(--bad)':p.score<60?'#f59e0b':'var(--brand2)')+'"></i></div><b>'+ (p.loss>.049?'−'+faNum(p.loss):'۰')+'</b></div>').join('');
+    $('longHealth').hidden=!curKey;
+    setT('longHealth',history.score==null?'سلامت بلندمدت به حداقل سه ماه متوالیِ گذشته با درآمد و مخارج نیاز دارد. اکنون '+C.fmt(history.count)+' ماه در دسترس است.':
+      'سلامت بلندمدت '+C.fmt(history.score)+' از ۱۰۰ · '+history.grade+'\nمیانگین '+C.fmt(history.count)+' ماه متوالی تا '+displayKey(history.end)+' برابر '+faNum(history.base)+' و امتیاز ثبات '+faNum(history.stability)+' است.');
+    const tips=C.advise(c,S);
+    if(history.cv>.25 && c.comparable) tips.push({lv:'mid',t:'درآمد ماه‌های گذشته نوسان زیادی داشته است. تعهد ثابت تازه را با ماه کم‌درآمد هم بسنج.'});
+    if(c.comparable && c.inv && (!c.liquid || !c.costly)) tips.push({t:'برای ارزیابی دقیق‌تر، نقدشوندگی سرمایه‌گذاری و وضعیت بدهی پرهزینه را در جزئیات مشخص کن.'});
+    list('hTips',curKey?tips:[]);
+  }
+  function renderBuckets(c){
+    const I=c.income;
+    setT('basketTitle','سبد '+[c.n,c.w,c.goal].map(C.fmt).join('/'));
+    const rows=[
+      ['نیاز',c.need,c.n,'var(--c-es)','قسط الزامی '+C.fmt(c.inst)+' + ضروریات '+C.fmt(c.ess)+(c.fixed?' + خیریه '+C.fmt(c.fixed):'')],
+      ['خواسته',c.want,c.w,'var(--c-ch)','سایر هزینه‌ها '+C.fmt(c.oth)+(S.voluntary?' + خیریهٔ داوطلبانه '+C.fmt(c.ch):'')],
+      ['آینده',c.future,c.goal,'var(--c-inv)','ظرفیت فعلی '+moneyText(c.future)+'، شامل مازاد تخصیص‌نیافته.']
+    ];
+    $('bkRows').innerHTML=rows.map(([name,value,goal,col,desc],i)=>{
+      const x=I?value/I*100:0,diff=value-I*goal/100,bad=I && (i===2?c.goalGap>0:diff>0);
+      const msg=!I?'برای مقایسه، درآمد را وارد کن.':i===2?
+        (bad?'فاصله تا ظرفیت هدف با احتساب کسری '+moneyText(c.goalGap):'ظرفیت هدف فراهم است.'):
+        moneyText(Math.abs(diff))+(bad?' بالاتر از سهم راهنما':' تا سهم راهنما');
+      return '<div class="r"><span class="nm">'+name+'</span><div class="tr"><i style="width:'+Math.min(100,x)+'%;background:'+col+'"></i><u style="right:'+goal+'%"></u></div><b>'+(I?pct(x):'—')+'</b><em>'+pct(goal)+'</em></div><div class="d'+(bad?' bad':'')+'">'+desc+'<br>'+msg+'</div>';
+    }).join('')+(I?'<div class="tip private">'+[
+      'هدف آینده '+moneyText(c.target),
+      'خرید از درآمد ماه '+moneyText(c.ownInv),
+      'تسویهٔ اضافه از درآمد ماه '+moneyText(c.ownExtra),
+      'تأمین از مازاد '+moneyText(c.allocated)+' ('+pct(c.allocated/I*100)+' درآمد)',
+      'فاصلهٔ تخصیص تا هدف '+moneyText(c.remainingTarget),
+      'ماندهٔ آزاد '+moneyText(Math.max(0,c.usable)),
+      'ماندهٔ آزاد پس‌انداز قطعی محسوب نمی‌شود.'
+    ].join('<br>')+'</div>':'');
+  }
+
 
   function ringOffset(score) {
     var r = 36, circ = 2 * Math.PI * r;
@@ -1139,36 +1556,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = FinCore;
   function list(id, items) {
     var box = $(id); box.innerHTML = '';
     items.forEach(function (x) { var li = document.createElement('li'); li.textContent = x.t; if (x.lv) li.className = x.lv; box.appendChild(li); });
-  }
-  function renderHealth(c) {
-    var h = C.health(c), none = h.score === null, s = h.score || 0;
-    setT('hScore', none ? '—' : C.fmt(s));
-    setT('hGrade', h.grade);
-    var ring = $('hRing');
-    ring.style.strokeDasharray = (2 * Math.PI * 36).toFixed(1);
-    ring.style.strokeDashoffset = ringOffset(s).toFixed(1);
-    ring.style.stroke = s < 40 ? 'var(--bad)' : s < 60 ? '#f59e0b' : 'var(--ok)';
-    var prev = curKey && C.trend(D.periods).filter(function (x) { return C.ord(x.k) < C.ord(curKey) && x.score !== null; }).pop();
-    setT('hDelta', !none && prev ? 'نسبت به ' + prev.name + ': ' + (s > prev.score ? C.fmt(s - prev.score) + ' امتیاز بهتر' : s < prev.score ? C.fmt(prev.score - s) + ' امتیاز ضعیف‌تر' : 'بدون تغییر') : '');
-    $('hParts').innerHTML = h.parts.map(function (p) {
-      var col = p.score < 40 ? 'var(--bad)' : p.score < 60 ? '#f59e0b' : 'var(--brand2)';
-      return '<div class="r"><span>' + p.label + '</span><div class="tr"><i style="width:' + p.score + '%;background:' + col + '"></i></div><b>' + C.fmt(p.ratio * 100) + '٪</b></div>';
-    }).join('');
-    list('hTips', none ? [{ t: c.income ? 'هزینه‌های ماه را هم وارد کن تا امتیاز محاسبه شود.' : 'برای محاسبه امتیاز، درآمد ماه را وارد کن.' }] : C.advise(c, S));
-  }
-  function renderBuckets(c) {
-    var I = c.income;
-    $('bkRows').innerHTML = [
-      ['نیاز', c.need, 0.5, 'var(--c-es)', 'اقساط ' + C.fmt(c.inst) + ' + ضروری ' + C.fmt(c.ess) + ' + خیریه ' + C.fmt(c.ch)],
-      ['خواسته', c.want, 0.3, 'var(--c-ch)', 'سایر هزینه‌ها'],
-      ['آینده', c.future, 0.2, 'var(--c-inv)', 'سرمایه‌گذاری ' + C.fmt(c.inv) + (c.usable >= 0 ? ' + مانده خرج‌نشده ' + C.fmt(c.usable) : ' (' + C.fmt(-c.usable) + ' آن بیشتر از مانده درآمد است)'), 1]
-    ].map(function (r) {
-      var pc = I ? r[1] / I * 100 : 0, diff = r[1] - I * r[2], bad = I > 0 && (r[5] ? diff < 0 : diff > 0);
-      var msg = !I ? 'برای مقایسه، درآمد ماه را وارد کن' : r[5] ? (bad ? C.fmt(-diff) + ' تومان کمتر از هدف ' : 'به هدف رسیده‌ای؛ حداقل ') + C.fmt(I * r[2])
-        : (bad ? C.fmt(diff) + ' تومان بیشتر از سقف ' : C.fmt(-diff) + ' تومان جا داری؛ سقف ') + C.fmt(I * r[2]);
-      return '<div class="r"><span class="nm">' + r[0] + '</span><div class="tr"><i style="width:' + Math.min(100, pc) + '%;background:' + r[3] + '"></i><u style="right:' + r[2] * 100 + '%"></u></div><b>' + C.fmt(pc) + '٪</b><em>' + C.fmt(r[2] * 100) + '</em></div>' +
-        '<div class="d' + (bad ? ' bad' : '') + '">' + msg + '<br>' + r[4] + '</div>';
-    }).join('');
   }
 
   /* ---------- انتخاب ماه ---------- */
@@ -1184,7 +1571,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = FinCore;
     var p = D.periods[curKey];
     if (!p) return null;
     var o = clone(p);
-    ['inc', 'inst', 'inv', 'ess', 'oth'].forEach(function (k) { if (!o[k]) o[k] = []; });
+    C.groups.forEach(function (k) { if (!o[k]) o[k] = []; });
     o.ch = Number(o.ch) || 0;
     return o;
   }
@@ -1201,6 +1588,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = FinCore;
   function lock() {
     var on = curKey === null;
     document.querySelectorAll('.inputs input').forEach(function (f) { f.readOnly = on; });
+    document.querySelectorAll('.inputs select').forEach(f=>f.disabled=on);
     var box = document.querySelector('.inputs'); if (box) box.classList.toggle('locked', on);
   }
   document.addEventListener('focusin', function (e) {
@@ -1225,7 +1613,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = FinCore;
   function hasData(y, m) {
     var p = D && D.periods && D.periods[y + '-' + m];
     if (!p) return false;
-    return C.compute(p).income > 0 || C.compute(p).expense > 0;
+    return C.hasValues(p);
   }
   function cell(txt, cls, onPick, label) {
     var b = document.createElement('button');
@@ -1241,6 +1629,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = FinCore;
     popYr.setAttribute('aria-expanded', popMode === 'y' ? 'true' : 'false');
     pop.classList.toggle('ymode', popMode === 'y');
     popM.hidden = popMode !== 'm'; popY.hidden = popMode !== 'y';
+    if(popMode==='m')popY.replaceChildren();else popM.replaceChildren();
     $('popPrev').setAttribute('aria-label', popMode === 'm' ? 'سال قبل' : 'سال‌های قبل');
     $('popNext').setAttribute('aria-label', popMode === 'm' ? 'سال بعد' : 'سال‌های بعد');
     if (popMode === 'm') {
@@ -1280,6 +1669,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = FinCore;
     var r = popAnchor.getBoundingClientRect();
     var vw = (document.documentElement && document.documentElement.clientWidth) || window.innerWidth || 360;
     var vh = window.innerHeight || 640;
+    pop.style.width=Math.min(340,vw-24)+'px';
     var res = C.popPlace(r, { h: pop.offsetHeight || 300 }, { w: vw, h: vh },
                          { x: window.pageXOffset || 0, y: window.pageYOffset || 0 });
     pop.style.width = res.width + 'px';
@@ -1289,7 +1679,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = FinCore;
     pop.classList.toggle('up', res.up);
   }
   function openPop(anchor) {
-    if (!pop || !ready) return;
+    if (!pop || !ready || !lockOv.hidden) return;
+    refreshDate();
     popAnchor = anchor || chipM;
     popPrevFocus = document.activeElement;
     viewY = Number(selY.value) || NOW.y;
@@ -1389,7 +1780,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = FinCore;
   /* ---------- تب‌ها ---------- */
   var activeTab = 'main';
   function showTab(name) {
-    activeTab = name;
+    flush();activeTab = name;
+    $('dock').hidden=!curKey || name!=='main' || !lockOv.hidden;
     document.querySelectorAll('.tab').forEach(function (t) {
       var on = t.dataset.tab === name;
       t.classList.toggle('on', on);
@@ -1417,53 +1809,213 @@ if (typeof module !== 'undefined' && module.exports) module.exports = FinCore;
       box.appendChild(b);
     });
   }
-  function avg(a, f) { return a.length ? a.reduce(function (t, x) { return t + x[f]; }, 0) / a.length : 0; }
   function cells(a) { return a.map(function (k) { return '<div>' + k[0] + '<b>' + k[1] + '</b></div>'; }).join(''); }
   function short(v) {
     var a = Math.abs(v), t = a >= 1e9 ? fa1.format(a / 1e9) + ' مد' : a >= 1e6 ? fa1.format(a / 1e6) + ' م' : C.fmt(a);
     return (v < 0 ? '−' : '') + t;
   }
   function openMonth(x) { ensureYear(x.y); selY.value = String(x.y); selM.value = String(x.m); switchPeriod(); showTab('main'); }
-  function drawChart(tr) {
-    var box = $('trChart'), keep = box.scrollLeft, n = tr.length;
-    var vals = tr.map(function (x) { return x[trMetric] || 0; });
-    var max = Math.max.apply(null, vals.concat(0)), min = Math.min.apply(null, vals.concat(0));
-    if (max === min) max = min + 1;
-    var H = 160, W = Math.max(n * 48, 290), step = W / n;
-    var Y = function (v) { return 18 + (max - v) / (max - min) * (H - 40); };
-    var col = { usable: 'var(--brand2)', income: 'var(--c-inc)', spend: 'var(--c-ch)', inv: 'var(--c-inv)', score: 'var(--brand2)' }[trMetric];
-    var mean = vals.reduce(function (a, b) { return a + b; }, 0) / n;
-    var line = function (y, extra) { return '<line x1="0" x2="' + W + '" y1="' + y + '" y2="' + y + '" ' + extra + '/>'; };
-    var svg = '<svg width="' + W + '" height="' + H + '" role="img" aria-label="نمودار روند">' + line(Y(0), 'stroke="var(--field-b)"');
-    tr.forEach(function (x, i) {
-      var v = vals[i], cx = W - step * (i + 0.5), y = Math.min(Y(v), Y(0)), on = x.k === trSel;
-      var text = function (ty, size, t) { return '<text x="' + cx + '" y="' + ty + '" text-anchor="middle" font-size="' + size + '" fill="var(--' + (on ? 'text' : 'muted') + ')">' + t + '</text>'; };
-      svg += '<g data-k="' + x.k + '"><rect x="' + (cx - step / 2) + '" y="0" width="' + step + '" height="' + H + '" fill="transparent"/>' +
-        '<rect x="' + (cx - 12) + '" y="' + y + '" width="24" height="' + Math.max(2, Math.abs(Y(v) - Y(0))) + '" rx="4" fill="' + (v < 0 ? 'var(--bad)' : col) + '" opacity="' + (on ? 1 : 0.5) + '"/>' +
-        text(H - 6, 10, x.name) + (on && !D.ui.blur ? text(Math.max(11, y - 5), 11, short(v)) : '') + '</g>';
-    });
-    box.innerHTML = svg + line(Y(mean), 'stroke="var(--muted)" stroke-dasharray="4 4" pointer-events="none"') + '</svg>';
-    box.scrollLeft = keep;
-    box.querySelectorAll('g').forEach(function (g) { g.addEventListener('click', function () { trSel = g.getAttribute('data-k'); renderTrend(); }); });
+  let endKey='',lastScroll=null;
+  const metrics=[
+    ['usable','ماندهٔ آزاد'],['income','درآمد'],['spend','مخارج با اقساط'],['consumption','مخارج بدون قسط'],
+    ['inst','اقساط'],['extra','تسویهٔ اضافه'],['inv','سرمایه‌گذاری'],['invRate','نرخ سرمایه‌گذاری'],
+    ['surplus','مازاد درآمد'],['saveRate','نرخ پس‌انداز بالقوه'],['fundedRate','نرخ تأمین آینده'],
+    ['mix','ترکیب سبد'],['score','سلامت ماه'],['long','سلامت بلندمدت'],['gain','سود و زیان']
+  ];
+  function metricValue(x,k){
+    if(k==='mix')return x.income?[x.need,x.want,x.future].map(v=>pct(100*v/x.income)).join(' / '):'—';
+    return x[k]==null?'—':k.endsWith('Rate')?pct(x[k]):['score','long'].includes(k)?C.fmt(x[k]):moneyText(x[k]);
   }
-  function insights(tr) {
-    var out = [], last = tr[tr.length - 1], before = tr.slice(Math.max(0, tr.length - 4), -1);
-    if (tr.length < 2) return [{ t: 'برای تحلیل روند، دست‌کم دو ماه ثبت کن.' }];
-    [['income', 'درآمد', false], ['inst', 'اقساط', true], ['ess', 'هزینه‌های ضروری', true], ['oth', 'سایر هزینه‌ها', true], ['inv', 'سرمایه‌گذاری', false]].forEach(function (m) {
-      var base = avg(before, m[0]); if (!base) return;
-      var d = Math.round((last[m[0]] - base) / base * 100); if (Math.abs(d) < 5) return;
-      out.push({ lv: (d > 0) === m[2] ? 'mid' : '', t: m[1] + ' در ' + last.name + ' ' + C.fmt(Math.abs(d)) + '٪ ' + (d > 0 ? 'بیشتر' : 'کمتر') + ' از میانگین ' + (before.length > 1 ? C.fmt(before.length) + ' ماه قبل' : 'ماه قبل') + ' است.' });
+  function drawChart(tr){
+    const box=$('trChart'),k=trMetric, mix=k==='mix', group=tr.map(x=>mix?(x.income?(x.spend+x.future)/x.income*100:null):x[k]);
+    const valid=group.filter(v=>v!=null);
+    const max=Math.max(0,...valid),min=Math.min(0,...valid),scale=max-min||1;
+    const avg=valid.length?valid.reduce((s,n)=>s+n,0)/valid.length:null;
+    const pos=v=>100*(v-min)/scale;
+    const note=mix?'ترکیب از پایین به بالا، نیاز (آبی)، خواسته (صورتی)، ظرفیت آینده (بنفش). کسری می‌تواند مجموع را بالای ۱۰۰٪ ببرد.':
+      avg==null?'برای این شاخص هنوز داده‌ای نداریم.':'خط‌چین، میانگین '+metricValue({[k]:avg},k);
+    const oldScroll=box.scrollLeft, keep=lastScroll===trRange+'|'+endKey;
+    lastScroll=trRange+'|'+endKey;
+    box.replaceChildren();
+    tr.forEach((x,i)=>{
+      const v=group[i], btn=document.createElement('button');
+      btn.type='button';btn.className='col'+(x.k===trSel?' on':'');
+      btn.setAttribute('aria-pressed',String(x.k===trSel));
+      btn.setAttribute('aria-label',titleOf(x)+(D.ui.blur?'':'، '+metricValue(x,k)));
+      const plot=document.createElement('span');plot.className='plot';
+      function bar(from,to,color){
+        const el=document.createElement('i');
+        el.style.bottom=pos(Math.min(from,to))+'%';el.style.height=Math.abs(from-to)/scale*100+'%';
+        el.style.background=color;
+        plot.append(el);
+      }
+      function line(y,cls){
+        const el=document.createElement('i');el.className='line '+cls;
+        el.style.bottom=pos(y)+'%';plot.append(el);
+      }
+      if(v==null) plot.textContent='—';
+      else if(mix){
+        const n=x.need/x.income*100, s=x.spend/x.income*100;
+        bar(0,n,'var(--c-es)');bar(n,s,'var(--c-ch)');bar(s,v,'var(--c-inv)');
+      }else{
+        const col={income:'--c-inc',inv:'--c-inv',invRate:'--c-inv',spend:'--c-ch',inst:'--c-inst',extra:'--c-inst'};
+        bar(0,v,v<0?'var(--bad)':'var('+(col[k]||'--brand2')+')');
+        if(!v)plot.textContent='۰';
+      }
+      line(0,'zero');if(avg!=null && !mix)line(avg,'');
+      btn.append(plot,document.createTextNode(x.name),document.createElement('br'),document.createTextNode(C.yearStr(x.y)));
+      btn.onclick=()=>{trSel=x.k;renderTrend();box.children[i]?.focus({preventScroll:true})};
+      box.append(btn);
     });
-    var def = tr.filter(function (x) { return x.spend > x.income; }).length;
-    if (def) out.push({ lv: 'bad', t: C.fmt(def) + ' ماه از ' + C.fmt(tr.length) + ' ماه با کسری بسته شده است.' });
-    var streak = 0;
-    for (var i = tr.length - 1; i >= 0 && tr[i].income > 0 && tr[i].future >= tr[i].income * 0.2; i--) streak++;
-    if (streak > 1) out.push({ t: C.fmt(streak) + ' ماه پیاپی به پس‌انداز ۲۰٪ رسیده‌ای.' });
-    var best = tr.filter(function (x) { return x.income > 0; }).sort(function (a, b) { return b.future / b.income - a.future / a.income; })[0];
-    if (best) out.push({ t: 'بهترین ماه پس‌انداز: ' + best.name + ' ' + C.yearStr(best.y) + ' (' + C.fmt(best.future / best.income * 100) + '٪ درآمد).' });
-    out.push({ t: 'برای برنامه ماه بعد: میانگین هزینه سه ماه اخیر ' + C.fmt(avg(tr.slice(-3), 'spend')) + ' تومان است.' });
+    box.scrollLeft=keep?oldScroll:0;
+    const active=box.querySelector('.col.on');
+    if(active && box.clientWidth){
+      const a=active.getBoundingClientRect(), r=box.getBoundingClientRect();
+      if(a.left<r.left || a.right>r.right)box.scrollLeft+=a.left-r.left-(r.width-a.width)/2;
+    }
+    const noteExtra={
+      invRate:'سهم خرید تأمین‌شده از درآمد ماه، بدون منابع قبلی.',
+      saveRate:'مازاد تقسیم بر درآمد. ماه دارای کسری نرخ منفی دارد.',
+      fundedRate:'مقدار تخصیص‌یافته از مازاد به سرمایه‌گذاری و تسویهٔ اضافه، تقسیم بر درآمد.',
+      gain:'ارزش پایان به‌علاوهٔ برداشت، منهای ارزش آغاز و خریدها.',
+      long:'سه تا شش ماه متوالی گذشته. ماه در جریان داخل این امتیاز نیست.',
+      score:'فقط ماه‌های دارای درآمد و مخارج وارد میانگین می‌شوند.'
+    };
+    setT('chartNote',note+' '+(noteExtra[k]||'')+(valid.length<tr.length?' خط تیره یعنی دادهٔ ناکافی.':''));
+  }
+  function compare(a,b){
+    const change=b.usable-a.usable;
+    const deltas=[['income','درآمد'],['inst','اقساط'],['ess','هزینهٔ ضروری'],['oth','سایر هزینه‌ها'],['ch','خیریه'],['ownInv','سرمایه‌گذاری از درآمد'],['ownExtra','تسویهٔ اضافه از درآمد']];
+    const detail=deltas.filter(([f])=>b[f]!==a[f]).map(([f,label])=>label+' '+moneyText(Math.abs(b[f]-a[f]))+(b[f]>a[f]?' بیشتر':' کمتر'));
+    return 'نسبت به '+titleOf(a)+'، مانده '+(change?moneyText(Math.abs(change))+(change>0?' بیشتر':' کمتر'):'بدون تغییر')+' است.'+
+      (detail.length?' '+detail.join('، ')+'.':'')+(a.spend===b.spend?' مجموع مخارج تغییری نکرده.':'');
+  }
+  function insights(tr){
+    const out=[],a=tr.filter(x=>x.comparable),last=tr.at(-1),summary=C.aggregate(tr);
+    if(!a.length)return [{t:'تحلیل به درآمد و مخارج ثبت‌شده نیاز دارد.'}];
+    const add=(t,lv='')=>out.push({t,lv});
+    if(!last.comparable)add('آخرین رکورد برای مقایسهٔ تراز کافی نیست.','mid');
+    const before=a.filter(x=>C.ord(x.k)<C.ord(last.k) && C.ord(x.k)>=C.ord(last.k)-3);
+    if(last.comparable && before.length){
+      for(const [f,label,direction] of [['income','درآمد',-1],['spend','مخارج',1],['inst','اقساط',1],['ess','ضروریات',1],['oth','سایر هزینه‌ها',1],['inv','سرمایه‌گذاری',0]]){
+        const base=C.mean(before,f),delta=last[f]-base;
+        if(!delta || base && Math.abs(delta/base)<.05)continue;
+        add(label+' در '+titleOf(last)+' '+(base?pct(Math.abs(delta/base)*100):moneyText(Math.abs(delta)))+(delta>0?' بیشتر':' کمتر')+' از میانگین '+C.fmt(before.length)+' رکورد سه ماه قبل است.',direction*delta>0?'mid':'');
+      }
+      const rate=last.invRate-C.mean(before,'invRate');
+      add('سهم خرید از درآمد ماه '+(Math.abs(rate)<.05?'ثابت مانده':faNum(Math.abs(rate))+' واحد درصد '+(rate>0?'رشد':'کاهش')+' داشته')+' است.');
+      const gap=(last.income-C.mean(before,'income'))-(last.spend-C.mean(before,'spend'));
+      add('حاصل تغییر درآمد و مخارج، '+(gap?moneyText(Math.abs(gap))+(gap>0?' بهبود':' افت')+' در تراز است.':'تراز را تغییر نداده است.'),gap<0?'mid':'');
+    }
+    if(a.length>=2){
+      const best=a.slice().sort((x,y)=>y.saveRate-x.saveRate)[0];
+      add('بالاترین نرخ مازاد در '+titleOf(best)+' با '+pct(best.saveRate)+' ثبت شده است.');
+      const cv=C.history(tr,last.k);
+      if(cv.score!=null)add('نوسان نسبی درآمد '+pct(cv.cv*100)+' و پراکندگی نرخ مازاد '+faNum(cv.variability)+' واحد درصد در '+C.fmt(cv.count)+' ماه پیاپی است.');
+    }
+    const names=pred=>a.filter(pred).map(titleOf).join('، ');
+    if(summary.deficit)add('کسری مخارج در '+names(x=>x.deficit)+' دیده می‌شود.','bad');
+    if(summary.short)add('در '+names(x=>x.allocationGap)+' مازاد ماه برای تخصیص‌ها کافی نبوده است.','mid');
+    const s=C.streak(tr,x=>x.comparable && x.allocated>=x.target);
+    if(s>=2)add(C.fmt(s)+' ماه متوالی به هدف تأمین آینده رسیده‌ای.');
+    const runs=C.streak(tr,x=>x.comparable && x.inv>0);
+    add('خرید سرمایه در '+C.fmt(summary.invCount)+' ماه از '+C.fmt(a.length)+' ماه قابل مقایسه ثبت شده.'+(runs>1?' در پایان بازهٔ ثبت‌شده، '+C.fmt(runs)+' ماه پیوسته خرید داشته‌ای.':''));
+    const end=tr.slice(-3);
+    if(C.streak(end,x=>x.comparable)===3){
+      for(const [f,label] of [['want','خواسته‌ها'],['debtRate','سهم قسط از درآمد']]){
+        if(end[0][f]<end[1][f] && end[1][f]<end[2][f])add(label+' سه ماه پیاپی روند افزایشی دارد.','mid');
+      }
+    }
+    if(!before.length)add('برای مقایسهٔ تغییرات، ماه‌های قبلی را در بازه وارد کن.');
     return out;
   }
+
+  function renderTrend(){
+    const now=C.key(NOW.y,NOW.m), all=C.trend(D.periods).filter(x=>x.income||x.expense||x.gain!=null);
+    const past=all.filter(x=>C.ord(x.k)<=C.ord(now));
+    const later=all.filter(x=>C.ord(x.k)>C.ord(now));
+    if(!past.some(x=>x.k===endKey))endKey=now;
+    const end=$('trEnd');end.replaceChildren();opt(end,now,'ماه جاری');
+    past.slice().reverse().filter(x=>x.k!==now).forEach(x=>opt(end,x.k,titleOf(x)));
+    end.value=endKey;
+    end.onchange=()=>{endKey=end.value;trSel=null;renderTrend()};
+    const tr=C.windowOf(past,endKey,trRange);
+    const trBox=$('trendList'),plans=$('later');
+    seg('trRange',[[3,'۳ ماه'],[6,'۶ ماه'],[12,'۱۲ ماه'],[0,'همه']],trRange,v=>{trRange=v;trSel=null});
+    seg('trMetric',metrics,trMetric,v=>trMetric=v);
+    const rangeStart=trRange?C.fromOrd(C.ord(endKey)-trRange+1):tr[0]?.k;
+    const missing=rangeStart?C.ord(endKey)-C.ord(rangeStart)+1-tr.length:0;
+    setT('trRangeHint',(rangeStart?displayKey(rangeStart)+' تا ':'تا ')+displayKey(endKey)+' · '+C.fmt(tr.length)+' ماه ثبت‌شده'+(missing?' · '+C.fmt(missing)+' ماه بدون رکورد':'')+' · ماه جاری موقت است.');
+    trBox.replaceChildren();plans.replaceChildren();
+    if(later.length){
+      const header=document.createElement('h3');header.className='title3';header.textContent='برنامهٔ ماه‌های آینده · خارج از آمار';
+      plans.append(header);
+      later.forEach(x=>{
+        const b=document.createElement('button');b.type='button';b.className='btn full';b.textContent=titleOf(x);b.onclick=()=>openMonth(x);plans.append(b);
+      });
+    }
+    ['trKpi','trDetail','trTips','trTop','trChart','chartNote','trCompare','projection'].forEach(id=>$(id).replaceChildren());
+    if(!tr.length){
+      $('trChart').innerHTML='<div class="empty">در این بازه ماهی ثبت نشده است. دوره را تغییر بده یا «همه» را انتخاب کن.</div>';
+      setT('projection','برای برآورد به سه ماه متوالی گذشته نیاز است.');
+      return;
+    }
+    const pastIndex=new Map(past.map(x=>[C.ord(x.k),x]));
+    tr.forEach(x=>{
+      const stop=Math.min(C.ord(x.k),C.ord(now)-1);
+      const months=Array.from({length:6},(_,j)=>pastIndex.get(stop-5+j)).filter(Boolean);
+      x.long=C.history(months,C.fromOrd(stop)).score;
+    });
+    const a=C.aggregate(tr);
+    const val=x=>x==null?'—':C.fmt(x);
+    $('trKpi').innerHTML=cells([['میانگین درآمد',val(a.avgInc)],['میانگین مخارج',val(a.avgSpend)],
+      ['میانگین نرخ مازاد',pct(a.avgRate)],['نرخ مازاد کل دوره',pct(a.rate)],['نرخ تأمین آینده',pct(a.funded)],
+      ['جمع کل خریدها',val(a.inv)],['سهم خرید از درآمد',pct(a.invRate)],['ماه‌های کسری مخارج',val(a.deficit)]])+
+      '<p class="hint" style="grid-column:1/-1">مبالغ به تومان است. جمع خریدها همهٔ رکوردها را پوشش می‌دهد. سایر آمار بالا از '+C.fmt(a.count)+' ماه دارای درآمد و مخارج معتبر است. نرخ مازاد همان نرخ پس‌انداز بالقوه است. میانگین به ماه‌ها وزن برابر می‌دهد و نرخ کل، مجموع مازاد را بر مجموع درآمد تقسیم می‌کند.</p>';
+    let sel=tr.find(x=>x.k===trSel)||tr.at(-1);
+    trSel=sel.k;drawChart(tr);
+    const detail=[['درآمد',val(sel.income)],['نیاز',val(sel.need)],['خواسته',val(sel.want)],['مازاد',val(sel.surplus)],
+      ['کل سرمایه‌گذاری',val(sel.inv)],['سهم منابع قبلی در خرید',val(sel.outside)],['سهم منابع قبلی در تسویه',val(sel.earlyOld)],['سهم خرید از مازاد',pct(sel.useRate)],
+      ['تسویهٔ اضافه',val(sel.extra)],['تأمین از مازاد',val(sel.allocated)],['ماندهٔ آزاد',val(sel.usable)],['سلامت ماه',val(sel.score)],['سلامت بلندمدت',val(sel.long)]];
+    if(sel.gain!=null)detail.push(['سود یا زیان',val(sel.gain)],['نسبت سادهٔ سود',pct(sel.returnRate)]);
+    $('trDetail').innerHTML='<div class="readout"><b>'+titleOf(sel)+'</b> · '+metrics.find(m=>m[0]===trMetric)[1]+' '+metricValue(sel,trMetric)+'</div><div class="kpi">'+cells(detail)+'</div>';
+    const prev=past.find(x=>C.ord(x.k)===C.ord(sel.k)-1);
+    const comp=document.createElement('p');
+    comp.textContent=sel.invalid?'منبع پرداخت این ماه نیاز به اصلاح دارد.':(prev?.comparable && sel.comparable?compare(prev,sel):'اطلاعات برای مقایسه با ماه تقویمی قبل کافی نیست.');
+    $('trDetail').append(comp);
+    if(sel.inv && D.periods[sel.k].outside==null || sel.extra && D.periods[sel.k].earlyOld==null){
+      const msg=document.createElement('p');msg.className='hint';
+      msg.textContent='سهم نامشخصِ منابع قبلی در محاسبه صفر فرض شده است. در صورت نیاز منبع پرداخت را در فرم ماه مشخص کن.';
+      $('trDetail').append(msg);
+    }
+    const open=document.createElement('button');open.type='button';open.className='btn full';open.textContent='باز کردن '+titleOf(sel);open.onclick=()=>openMonth(sel);$('trDetail').append(open);
+    const compares=$('trCompare');
+    compares.innerHTML='<h3 class="title3">میانگین در بازه‌های منتهی به '+displayKey(endKey)+'</h3>';
+    for(const n of [3,6,12]){
+      const r=C.aggregate(C.windowOf(past,endKey,n));
+      const p=document.createElement('p');
+      p.textContent=C.fmt(n)+' ماهه · '+C.fmt(r.count)+' ماه معتبر'+(r.count?' · درآمد '+short(r.avgInc)+'، مخارج '+short(r.avgSpend)+'، مازاد کل '+pct(r.rate)+'، خرید از درآمد '+pct(r.invRate):'');
+      compares.append(p);
+    }
+    list('trTips',insights(tr)); renderTop(tr);
+    const cutoff=Math.min(C.ord(now)-1,C.ord(endKey));
+    const h=C.history(past,C.fromOrd(cutoff));
+    const predict=displayKey(C.fromOrd(C.ord(endKey)+1));
+    setT('projection',h.score==null?'برای برآورد، سه تا شش ماه متوالیِ گذشته با دادهٔ کافی لازم است.':
+      'برآورد '+predict+' با فرض تداوم میانگین '+val(h.count)+' ماه تا '+displayKey(C.fromOrd(cutoff))+
+      ' · درآمد '+moneyText(h.income)+'، مخارج '+moneyText(h.spend)+' و مازاد '+moneyText(h.projected)+
+      '. اگر تخصیص‌ها هم ثابت بمانند، ماندهٔ آزاد حدود '+moneyText(h.projected-h.plan)+' می‌شود. اطمینان نسبی '+h.confidence+' بر پایهٔ تعداد ماه‌ها و نوسان مبالغ است.');
+    tr.slice().reverse().forEach(x=>{
+      const prev=pastIndex.get(C.ord(x.k)-1);
+      const d=prev?.comparable && x.comparable?x.usable-prev.usable:null;
+      const b=document.createElement('button');b.type='button';b.className='trow';
+      b.innerHTML='<div class="m">'+titleOf(x)+'<small>درآمد '+val(x.income)+' · مخارج '+val(x.spend)+'</small></div>'+
+        '<div class="v'+(x.usable<0?' neg':'')+'">'+val(x.usable)+'</div><span class="dlt">'+(d==null?'—':(d>0?'▲ ':d<0?'▼ ':'')+short(Math.abs(d)))+'</span>';
+      b.onclick=()=>openMonth(x);trBox.append(b);
+    });
+  }
+
+
   function renderTop(tr) {
     var map = Object.create(null), box = $('trTop');
     var add = function (n, a) { if (a > 0) map[n] = (map[n] || 0) + a; };
@@ -1481,44 +2033,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = FinCore;
       box.appendChild(r);
     });
   }
-  function renderTrend() {
-    var all = C.trend(D.periods), tr = trRange ? all.slice(-trRange) : all, box = $('trendList');
-    seg('trRange', [[6, '۶ ماه اخیر'], [12, '۱۲ ماه اخیر'], [0, 'همه']], trRange, function (v) { trRange = v; });
-    seg('trMetric', [['usable', 'قابل استفاده'], ['income', 'درآمد'], ['spend', 'هزینه'], ['inv', 'سرمایه‌گذاری'], ['score', 'امتیاز سلامت']], trMetric, function (v) { trMetric = v; });
-    if (!tr.length) {
-      ['trKpi', 'trDetail', 'trTips', 'trTop', 'trendList'].forEach(function (id) { $(id).innerHTML = ''; });
-      $('trChart').innerHTML = '<div class="empty">هنوز ماهی ثبت نشده است. از تب «ماه» اطلاعات یک ماه را وارد کن.</div>';
-      return;
-    }
-    var wi = tr.filter(function (x) { return x.income > 0; });
-    var rate = wi.length ? wi.reduce(function (t, x) { return t + (x.income - x.spend) / x.income; }, 0) / wi.length * 100 : 0;
-    $('trKpi').innerHTML = cells([['میانگین درآمد', C.fmt(avg(wi, 'income'))], ['میانگین هزینه', C.fmt(avg(tr, 'spend'))],
-      ['میانگین نرخ پس‌انداز', C.fmt(rate) + '٪'], ['جمع سرمایه‌گذاری', C.fmt(avg(tr, 'inv') * tr.length)]]);
-    var sel = tr.filter(function (x) { return x.k === trSel; })[0] || tr[tr.length - 1];
-    trSel = sel.k;
-    drawChart(tr);
-    $('trDetail').innerHTML = '<div class="kpi">' + cells([['درآمد', C.fmt(sel.income)], ['نیاز', C.fmt(sel.need)], ['خواسته', C.fmt(sel.want)],
-      ['سرمایه‌گذاری', C.fmt(sel.inv)], ['قابل استفاده', C.fmt(sel.usable)], ['امتیاز سلامت', sel.score === null ? '—' : C.fmt(sel.score)]]) +
-      '</div><button type="button" class="btn full">باز کردن ' + sel.name + ' ' + C.yearStr(sel.y) + '</button>';
-    $('trDetail').querySelector('button').addEventListener('click', function () { openMonth(sel); });
-    list('trTips', insights(tr));
-    renderTop(tr);
-    box.innerHTML = '';
-    tr.slice().reverse().forEach(function (x) {
-      var prev = all[all.indexOf(x) - 1];
-      var d = prev ? x.usable - prev.usable : null;   /* مبلغ تغییر؛ درصد با عدد منفی گمراه‌کننده است */
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'trow';
-      b.innerHTML = '<div class="m">' + x.name + ' ' + C.yearStr(x.y) + '<small>درآمد ' + C.fmt(x.income) + ' · هزینه ' + C.fmt(x.spend) + '</small></div>' +
-        '<div class="v' + (x.usable < 0 ? ' neg' : '') + '">' + C.fmt(x.usable) + '</div>' +
-        '<span class="dlt' + (d > 0 ? ' good' : d < 0 ? ' bad' : '') + '">' + (d === null ? '—' : (d > 0 ? '▲ ' : d < 0 ? '▼ ' : '') + short(Math.abs(d))) + '</span>';
-      b.addEventListener('click', function () { openMonth(x); });
-      box.appendChild(b);
-    });
-  }
 
   /* ---------- پشتیبان‌گیری ---------- */
   function payload() {
-    return { app: 'fin-assistant-pwa', v: 3, exportedAt: new Date().toISOString(), periods: D.periods, assets: D.assets, ui: D.ui };
+    flush();
+    return { app: 'fin-assistant-pwa', v: 4, exportedAt: new Date().toISOString(), periods: D.periods, assets: D.assets, ui: D.ui };
   }
   function download(text, name, type) {
     try {
@@ -1526,7 +2045,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = FinCore;
       var u = URL.createObjectURL(b);
       var a = document.createElement('a'); a.href = u; a.download = name;
       document.body.appendChild(a); a.click();
-      setTimeout(function () { URL.revokeObjectURL(u); a.remove(); }, 800);
+      setTimeout(function () { URL.revokeObjectURL(u); a.remove(); }, 800);return true;
     } catch (e) { showToast('ساخت فایل ممکن نشد.', 1); }
   }
   function stamp() { var n = C.nowJalali(); return n.y + '-' + (n.m < 10 ? '0' + n.m : n.m) + '-' + (n.d < 10 ? '0' + n.d : n.d); }
@@ -1542,6 +2061,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = FinCore;
       .then(function (bits) { return b64(new Uint8Array(bits)); });
   }
   function encExport(pass) {
+    const bodyText=JSON.stringify(payload());
     var salt = crypto.getRandomValues(new Uint8Array(16));
     var iv = crypto.getRandomValues(new Uint8Array(12));
     var enc = new TextEncoder();
@@ -1549,7 +2069,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = FinCore;
       .then(function (k) {
         return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: salt, iterations: 150000, hash: 'SHA-256' }, k, { name: 'AES-GCM', length: 256 }, false, ['encrypt']);
       })
-      .then(function (key) { return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, enc.encode(JSON.stringify(payload()))); })
+      .then(function (key) { return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, enc.encode(bodyText)); })
       .then(function (ct) {
         return { app: 'fin-assistant-pwa', enc: true, v: 1, kdf: 'PBKDF2-SHA256', it: 150000, salt: b64(salt), iv: b64(iv), ct: b64(new Uint8Array(ct)) };
       });
@@ -1568,18 +2088,25 @@ if (typeof module !== 'undefined' && module.exports) module.exports = FinCore;
     var obj;
     try { obj = JSON.parse(text); } catch (e) { showToast('فایل معتبر نیست.', 1); return; }
     var go = function (data) {
-      if (!data || !data.periods) { showToast('این فایل پشتیبان این برنامه نیست.', 1); return; }
+      if(data && data.selYear && data.selMonth && !data.periods)data={periods:{[data.selYear+'-'+data.selMonth]:data}};
+      if (!data || !data.periods || (data.app && data.app!=='fin-assistant-pwa')) { showToast('این فایل پشتیبان این برنامه نیست.', 1); return; }
       try {
         flush();
-        if (!Object.keys(C.migrate(data).periods).length) { showToast('این فایل هیچ ماهی ندارد.', 1); return; }
-        var n = C.conflicts(D, data).length;
+        const incoming=C.migrate({...data,sec:null});
+        if (!Object.keys(incoming.periods).length) { showToast('این فایل هیچ ماهی ندارد.', 1); return; }
+        var n = C.conflicts(D, incoming).length;
         var prefer = n ? confirm(C.fmt(n) + ' ماه هم در برنامه و هم در فایل هست و با هم فرق دارد.\nتأیید: نسخه فایل جایگزین شود.\nلغو: نسخه فعلی برنامه بماند.\n(ماه‌های تازه فایل در هر دو حالت اضافه می‌شوند.)') : false;
-        D = C.mergeData(D, data, prefer);
+        const merged=C.mergeData(D,incoming,prefer);
+        if(data.assets && JSON.stringify(merged.assets)!==JSON.stringify(incoming.assets) &&
+          Object.values(incoming.assets).some(x=>Array.isArray(x)?x.length:x) &&
+          confirm('دارایی‌های قدیمی فایل با این دستگاه فرق دارد. نسخهٔ فایل جایگزین شود؟'))merged.assets=incoming.assets;
+        D=merged;
         loadPeriod(); commit(); renderTrend(); applyPrivacy(); /* اول صفحه از D پر شود، بعد ذخیره */
         showToast('پشتیبان بازیابی شد؛ ' + C.fmt(Object.keys(D.periods).length) + ' ماه در برنامه است.', 0);
       } catch (e) { showToast('بازیابی ممکن نشد.', 1); }
     };
     if (obj && obj.enc) {
+      if((obj.it!=null && (!Number.isInteger(obj.it)||obj.it<1||obj.it>2000000))||!obj.ct||!obj.iv||!obj.salt){showToast('فایل رمزدار معتبر نیست.',1);return}
       if (!hasCrypto()) { showToast('مرورگر از رمزگشایی پشتیبانی نمی‌کند.', 1); return; }
       if (!pass) { showToast('رمز فایل را در کادر رمز وارد کن و دوباره بزن.', 1); return; }
       encImport(obj, pass).then(go).catch(function () { showToast('رمز درست نیست یا فایل آسیب دیده است.', 1); });
@@ -1595,7 +2122,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = FinCore;
   var fileIn = $('fileIn'), importPass = '';
   var bExp = $('btnExport'), bImp = $('btnImport'), bEncE = $('btnEncExport'), bEncI = $('btnEncImport');
   if (bExp) bExp.addEventListener('click', function () {
-    download(JSON.stringify(payload(), null, 1), 'backup-' + stamp() + '.json');
+    if(!download(JSON.stringify(payload(), null, 1), 'backup-' + stamp() + '.json'))return;
     showToast('فایل پشتیبان ساخته شد.', 0);
   });
   if (bImp) bImp.addEventListener('click', function () { importPass = ''; fileIn.click(); });
@@ -1604,7 +2131,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = FinCore;
     if (!hasCrypto()) { showToast('مرورگر از رمزنگاری پشتیبانی نمی‌کند.', 1); return; }
     if (p.length < 4) { showToast('رمز حداقل ۴ نویسه باشد.', 1); return; }
     encExport(p).then(function (obj) {
-      download(JSON.stringify(obj), 'backup-locked-' + stamp() + '.json');
+      if(!download(JSON.stringify(obj), 'backup-locked-' + stamp() + '.json'))return;
       showToast('پشتیبان رمزدار ساخته شد؛ رمز را جای امن نگه دار.', 0);
     }).catch(function () { showToast('ساخت پشتیبان رمزدار ممکن نشد.', 1); });
   });
@@ -1615,17 +2142,17 @@ if (typeof module !== 'undefined' && module.exports) module.exports = FinCore;
   });
   if (fileIn) fileIn.addEventListener('change', function () {
     var f = fileIn.files && fileIn.files[0];
-    if (f) readFile(f, importPass);
+    if (f) readFile(f, importPass);importPass='';
     fileIn.value = '';
   });
   var btnWipe = $('btnWipe');
   if (btnWipe) btnWipe.addEventListener('click', function () {
     if (confirm('همه ماه‌ها و تنظیمات پاک شود؟ این کار برگشت‌پذیر نیست.')) {
-      var wn = D.ui.wn, rev = D.rev;
+      var wn = D.ui.wn, rev = D.rev; conflictCopy=null;notice('');
       clearTimeout(saveT);
       D = C.emptyData(); D.ui.wn = wn; D.rev = rev; curKey = null; selY.value = ''; selM.value = '';
-      try { localStorage.removeItem(KEY2); localStorage.removeItem(KEY1); } catch (e) {}
-      savedBody = ''; loadPeriod(); commit(); renderTrend(); renderPin(); applyPrivacy();
+      try { localStorage.removeItem(KEY3);localStorage.removeItem(KEY2); localStorage.removeItem(KEY1); } catch (e) {}
+      savedBody = ''; pinMode='view';endKey='';trSel=null;loadPeriod(); commit(true); renderTrend(); renderPin(); applyPrivacy();$('encPass').value='';importPass='';
       showToast('همه داده‌ها پاک شد.', 0);
     }
   });
@@ -1634,17 +2161,19 @@ if (typeof module !== 'undefined' && module.exports) module.exports = FinCore;
   var lockOv = $('lockOv'), lockIn = $('lockIn'), lockBtn = $('lockBtn');
   function lockScreen() {
     if (!D.sec || !lockOv) return;
-    lockOv.hidden = false;
+    if(popOpen())closePop(true);
+    lockOv.hidden = false; setBlocked(true); $('encPass').value='';importPass='';
+    if(wnBg && !wnBg.hidden)closeWhatsNew();
     if (lockIn) { lockIn.value = ''; setTimeout(function () { try { lockIn.focus(); } catch (e) {} }, 120); }
     setT('lockMsg', '');
   }
   function unlock() {
-    if (!lockOv || !lockIn) return;
+    if (!ready || !lockOv || !lockIn) return;
     var pin = C.toEn(lockIn.value).replace(/\D/g, '').slice(0, 4);
     if (!D.sec || pin.length !== 4) { setT('lockMsg', 'رمز ۴ رقمی را وارد کن'); return; }
     if (!hasCrypto()) { setT('lockMsg', 'قفل در این مرورگر پشتیبانی نمی‌شود'); return; }
     derive(pin, unb64(D.sec.s), D.sec.it).then(function (h) {
-      if (h === D.sec.h) { unlocked = 1; lockOv.hidden = true; resetIdle(); if (wnPending) showWhatsNew(); }
+      if (h === D.sec.h) { lockOv.hidden = true;setBlocked(false);resetIdle(); if (wnPending) showWhatsNew(); }
       else { setT('lockMsg', 'رمز اشتباه است'); lockIn.value = ''; }
     }).catch(function () { setT('lockMsg', 'خطا در بررسی رمز'); });
   }
@@ -1753,6 +2282,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = FinCore;
   /* ---------- دکمه‌های افزودن ---------- */
   document.querySelectorAll('[data-add]').forEach(function (b) {
     b.addEventListener('click', function () {
+      if(!curKey){showErr();return}
       var id = b.dataset.add;
       if (!S[id]) S[id] = [];
       S[id].push({ n: '', a: 0 });
@@ -1802,34 +2332,53 @@ if (typeof module !== 'undefined' && module.exports) module.exports = FinCore;
   if (wnClose) wnClose.addEventListener('click', closeWhatsNew);
   if (wnBg) wnBg.addEventListener('click', function (e) { if (e.target === wnBg) closeWhatsNew(); });
   document.addEventListener('keydown', function (e) {
-    if (!wnBg || wnBg.hidden) return;
+    if (!wnBg || wnBg.hidden || !lockOv.hidden) return;
     if (e.key === 'Escape') closeWhatsNew();
     else if (e.key === 'Tab') { e.preventDefault(); try { wnClose.focus(); } catch (x) {} }
   });
 
   /* ---------- راه‌اندازی ---------- */
-  function boot() {
-    var local = readLocal(), done = false;
-    D = C.migrate(local);
-    if (D.sec) lockScreen();   /* قفل پیش از هر کار دیگر */
-    function finish(backup) {
-      if (done) {              /* IndexedDB دیر رسید: ادغام، تا ماهی گم نشود */
-        if (backup) { flush(); D = C.mergeData(D, backup); loadPeriod(); commit(); }
-        return;
-      }
-      done = true;             /* تا اینجا هیچ چیزی روی حافظه نوشته نشده است */
-      D = C.migrate(C.pickData(local, backup));
-      ready = 1; savedBody = body(); store();   /* دو نسخه همگام شوند */
-      applyPrivacy();
-      selY.value = ''; selM.value = '';        /* هیچ ماهی از پیش انتخاب نیست */
-      loadPeriod(); renderPin();
-      if (D.sec && lockOv.hidden && !unlocked) lockScreen();
-      try { renderTrend(); } catch (e) {}
-      showWhatsNew(); persist();
+  function refreshDate(){
+    const n=C.nowJalali();
+    if(n.y===NOW.y && n.m===NOW.m && n.d===NOW.d)return;
+    NOW=n;
+    setT('popNowL',C.monthName(n.m)+' '+C.yearStr(n.y));
+    if(ready){
+      flush();update();if(popOpen())renderPop();
+      endKey='';if(activeTab==='trend')renderTrend();
     }
-    openDB(finish);
-    setTimeout(function () { if (!done) finish(null); }, 2500);
   }
+  function boot(){
+    setBlocked(true);
+    let local=null,readError=false;
+    try{local=readLocal()}catch(e){readError=e}
+    if(local?.data.sec){D=local.data;lockScreen()}
+    const pending=setTimeout(()=>{if(!ready)notice('در حال بررسی حافظهٔ دستگاه… برای حفظ داده‌ها کمی صبر کن.')},2500);
+    openDB(backup=>{
+      clearTimeout(pending);
+      if(!local && !backup && readError && brokenDB){
+        notice('خواندن اطلاعات ممکن نشد. دسترسی به حافظهٔ سایت را بررسی و صفحه را دوباره بارگذاری کن. هیچ داده‌ای بازنویسی نشد.');return;
+      }
+      if(!local && !backup && (readError||brokenDB)){
+        // An unavailable storage API is distinct from a corrupt stored document.
+        if(readError && !(readError instanceof DOMException) || dbMalformed){
+          notice('نسخهٔ معتبر پیدا نشد. اطلاعات موجود دست‌نخورده ماند. از داده‌های مرورگر یک نسخه نگه دار.');return;
+        }
+      }
+      if(local?.latest && !backup?.latest) D=local.data;
+      else if(backup?.latest && !local?.latest)D=backup.data;
+      else D=C.pickData(local?.data,backup?.data)||C.emptyData();
+      ready=1;remember();notice('');store();
+      selY.value='';selM.value='';
+      lockOv.hidden=true;
+      applyPrivacy();loadPeriod();renderPin();
+      if(D.sec)lockScreen();else setBlocked(false);
+      showWhatsNew();persist();
+      setInterval(refreshDate,60000);
+      document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDate()});
+    });
+  }
+
 
   selM.addEventListener('change', switchPeriod);
   selY.addEventListener('change', switchPeriod);
